@@ -1,0 +1,172 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import ProductCard from "@/components/store/product-card";
+import { ProductSortSelect } from "@/components/store/product-sort-select";
+import { getCategoryTree, listProducts } from "@/lib/services/product.service";
+import { formatSlugLabel } from "@/lib/format";
+
+export const revalidate = 60;
+
+type Props = {
+  params: Promise<{ slug: string[] }>;
+  searchParams: Promise<{ page?: string; sort?: string }>;
+};
+
+export default async function CategoryCatchAllPage({
+  params,
+  searchParams,
+}: Props) {
+  const { slug } = await params;
+  const resolvedSearch = await searchParams;
+  const category = decodeURIComponent(slug[0] || "");
+  const subCategory = slug[1] ? decodeURIComponent(slug[1]) : undefined;
+  const sort = resolvedSearch?.sort || "newest";
+  const page = Math.max(1, Number.parseInt(resolvedSearch?.page || "1", 10) || 1);
+
+  const [{ products, total, totalPages }, categoryTree] = await Promise.all([
+    listProducts({
+      category,
+      subCategory,
+      sort,
+      page,
+      limit: 12,
+    }),
+    getCategoryTree(),
+  ]);
+
+  const currentCat = categoryTree.find(
+    (c) => c.name.toLowerCase() === category.toLowerCase()
+  );
+  const siblingSubs = currentCat?.subCategories || [];
+
+  const basePath = subCategory
+    ? `/categories/${encodeURIComponent(category)}/${encodeURIComponent(subCategory)}`
+    : `/categories/${encodeURIComponent(category)}`;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-2 text-xs text-slate-500">
+        <Link href="/categories" className="text-blue-600 hover:underline font-medium">
+          Categories
+        </Link>
+        <span>/</span>
+        <Link
+          href={`/categories/${encodeURIComponent(category)}`}
+          className={
+            subCategory
+              ? "text-blue-600 hover:underline font-medium"
+              : "font-semibold text-slate-700"
+          }
+        >
+          {category}
+        </Link>
+        {subCategory && (
+          <>
+            <span>/</span>
+            <span className="font-semibold text-slate-700">
+              {formatSlugLabel(subCategory)}
+            </span>
+          </>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            {subCategory
+              ? `${category} — ${formatSlugLabel(subCategory)}`
+              : category}
+          </h1>
+          <p className="text-sm text-slate-500 tabular-nums">
+            {total} product{total === 1 ? "" : "s"} found
+          </p>
+        </div>
+
+        <Suspense
+          fallback={
+            <div className="h-9 w-36 rounded-xl bg-slate-100 animate-pulse" />
+          }
+        >
+          <ProductSortSelect currentSort={sort} />
+        </Suspense>
+      </div>
+
+      {siblingSubs.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/categories/${encodeURIComponent(category)}`}
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+              !subCategory
+                ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+            }`}
+          >
+            All {category}
+          </Link>
+          {siblingSubs.map((sub) => {
+            const active = subCategory?.toLowerCase() === sub.toLowerCase();
+            return (
+              <Link
+                key={sub}
+                href={`/categories/${encodeURIComponent(category)}/${encodeURIComponent(sub)}`}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                  active
+                    ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-700"
+                }`}
+              >
+                {formatSlugLabel(sub)}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      {products.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      ) : (
+        <div className="p-10 text-center border border-dashed border-slate-300 rounded-2xl bg-white space-y-3">
+          <p className="text-base font-bold text-slate-900">
+            No products in this category yet
+          </p>
+          <Link
+            href="/categories"
+            className="inline-block px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold"
+          >
+            ← Back to Categories
+          </Link>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+          <p className="text-xs text-slate-500">
+            Page {page} of {totalPages}
+          </p>
+          <div className="flex items-center gap-2">
+            {page > 1 && (
+              <Link
+                href={`${basePath}?sort=${encodeURIComponent(sort)}&page=${page - 1}`}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+              >
+                ← Previous
+              </Link>
+            )}
+            {page < totalPages && (
+              <Link
+                href={`${basePath}?sort=${encodeURIComponent(sort)}&page=${page + 1}`}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+              >
+                Next →
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
