@@ -1,0 +1,198 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth-helpers";
+import { getOrderForActor } from "@/lib/services/order.service";
+import ClearCartOnSuccess from "@/components/orders/clear-cart-on-success";
+
+export const dynamic = "force-dynamic";
+
+export default async function OrderSuccessPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const [user, { id }] = await Promise.all([requireUser("/orders"), params]);
+  const order = await getOrderForActor(id, user.id, user.role);
+
+  if (!order) {
+    notFound();
+  }
+
+  const placedDate = new Date(order.createdAt).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+  return (
+    <div className="max-w-3xl rounded-2xl border border-emerald-200 bg-white overflow-hidden shadow-xs">
+      <ClearCartOnSuccess />
+
+      <div className="bg-gradient-to-r from-emerald-50 via-teal-50/70 to-white border-b border-emerald-100 p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                  Status: Pending
+                </span>
+                <span className="text-xs text-slate-500">Placed {placedDate}</span>
+              </div>
+              <h1 className="text-2xl font-bold text-slate-900">
+                Order Placed Successfully!
+              </h1>
+              <p className="text-sm text-slate-600 mt-0.5">
+                Order Number:{" "}
+                <span className="font-mono font-bold text-slate-900">
+                  {order.orderNumber}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="rounded-xl border border-emerald-200 bg-white px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
+              Step 1 · Done
+            </p>
+            <p className="text-xs font-bold text-slate-900 mt-0.5">
+              Order Placed
+            </p>
+          </div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              Step 2 · Next
+            </p>
+            <p className="text-xs font-bold text-slate-900 mt-0.5">
+              Store Confirmation
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Step 3
+            </p>
+            <p className="text-xs font-bold text-slate-700 mt-0.5">
+              Pay on Delivery
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-6 sm:p-8 space-y-6">
+        <div className="rounded-xl bg-slate-50 border border-slate-200 divide-y divide-slate-200">
+          <div className="p-4 space-y-3">
+            {order.items.map((item, i) => (
+              <div
+                key={`${item.productId}-${item.variant}-${i}`}
+                className="flex items-center justify-between gap-3 text-sm"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-12 h-12 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0">
+                    
+                    <img
+                      src={item.image || "/images/logo.svg"}
+                      alt={item.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-slate-900 truncate">
+                      {item.name}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {item.variant} · Qty {item.quantity} × ${item.price.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+                <span className="font-bold text-slate-900 tabular-nums shrink-0">
+                  ${(item.price * item.quantity).toFixed(2)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-4 space-y-1.5 text-sm bg-white/60">
+            <div className="flex justify-between text-slate-600">
+              <span>Subtotal</span>
+              <span className="font-semibold text-slate-900 tabular-nums">
+                ${order.subtotal.toFixed(2)}
+              </span>
+            </div>
+            <div className="flex justify-between text-slate-600">
+              <span>Shipping</span>
+              <span className="font-semibold text-slate-900 tabular-nums">
+                {order.shippingFee === 0 ? (
+                  <span className="text-emerald-600">Free</span>
+                ) : (
+                  `$${order.shippingFee.toFixed(2)}`
+                )}
+              </span>
+            </div>
+            <div className="pt-2 border-t border-slate-200 flex justify-between text-base font-extrabold text-slate-900 tabular-nums">
+              <span>Total (Cash on Delivery)</span>
+              <span>${order.total.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
+            <p className="font-bold uppercase tracking-wider text-slate-400 text-[10px]">
+              Shipping Address
+            </p>
+            <p className="font-semibold text-slate-900 text-sm">
+              {order.shippingAddress.fullName}
+            </p>
+            <p>{order.shippingAddress.phone}</p>
+            <p>
+              {order.shippingAddress.addressLine}, {order.shippingAddress.city},{" "}
+              {order.shippingAddress.state} {order.shippingAddress.pincode}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
+            <p className="font-bold uppercase tracking-wider text-slate-400 text-[10px]">
+              Payment & Delivery
+            </p>
+            <p className="font-semibold text-slate-900 text-sm">
+              Cash on Delivery ({order.paymentMethod})
+            </p>
+            <p>
+              Pay <span className="font-bold text-slate-900">${order.total.toFixed(2)}</span> upon delivery.
+            </p>
+            <p className="text-slate-500">
+              You can cancel this order anytime before it is confirmed or shipped.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-3 pt-1">
+          <Link
+            href={`/orders/${order.id}`}
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition"
+          >
+            Track & Manage Order →
+          </Link>
+          <Link
+            href="/products"
+            className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition"
+          >
+            Continue Shopping
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
