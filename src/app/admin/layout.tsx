@@ -1,0 +1,70 @@
+import React from "react";
+import Link from "next/link";
+import { requireUser } from "@/lib/auth-helpers";
+import { AdminSidebar } from "@/components/admin/admin-sidebar";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const user = await requireUser("/admin");
+
+  if (user.role !== "ADMIN") {
+    return (
+      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
+        <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center space-y-4">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+            403 • Access Denied
+          </span>
+          <h1 className="text-2xl font-bold">Admin Access Required</h1>
+          <p className="text-sm text-slate-400">
+            Your account ({user.email}) does not have administrator privileges.
+          </p>
+          <div className="flex justify-center gap-3 pt-2">
+            <Link
+              href="/"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white"
+            >
+              Return to Storefront
+            </Link>
+            <Link
+              href="/orders"
+              className="px-4 py-2 rounded-xl border border-slate-700 text-sm font-semibold text-slate-200 hover:bg-slate-800"
+            >
+              My Orders
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+      <AdminSidebar userName={user.name} userEmail={user.email} />
+
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+              Admin Workspace
+            </span>
+          </div>
+          <div className="flex items-center gap-3 text-xs">
+            <Link
+              href="/admin/products/new"
+              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition"
+            >
+              + New Product
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">{children}</main>
+      </div>
+    </div>
+  );
+}

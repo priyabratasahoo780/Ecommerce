@@ -1,0 +1,201 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { getAdminStats } from "@/lib/services/stats.service";
+import { getStatusBadgeClasses } from "@/lib/order-status";
+
+export const dynamic = "force-dynamic";
+
+async function AdminDashboardContent() {
+  const stats = await getAdminStats();
+
+  const orderCards = [
+    { label: "Total Orders", value: stats.orders.total, tone: "text-slate-900" },
+    { label: "Pending Orders", value: stats.orders.pending, tone: "text-amber-600" },
+    { label: "In Progress", value: stats.orders.inProgress, tone: "text-blue-600" },
+    { label: "Delivered", value: stats.orders.delivered, tone: "text-emerald-600" },
+    { label: "Cancelled / Rejected", value: stats.orders.cancelledOrRejected, tone: "text-rose-600" },
+    { label: "Return Requests", value: stats.orders.returnRequested, tone: "text-purple-600" },
+  ];
+
+  const revenueCards = [
+    { label: "Today's Revenue", value: stats.revenue.today },
+    { label: "Yesterday's Revenue", value: stats.revenue.yesterday },
+    { label: "This Week", value: stats.revenue.thisWeek },
+    { label: "Last Week", value: stats.revenue.lastWeek },
+    { label: "This Month", value: stats.revenue.thisMonth },
+    { label: "Total Ledger Revenue", value: stats.revenue.total },
+  ];
+
+  return (
+    <div className="space-y-8">
+      
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+          Revenue Ledger (Delivered Sales − Refunds)
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {revenueCards.map((card) => (
+            <div
+              key={card.label}
+              className="p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs"
+            >
+              <p className="text-xs font-semibold text-slate-500">{card.label}</p>
+              <p className="text-2xl font-extrabold text-slate-900 mt-1">
+                ${card.value.toFixed(2)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+          Order &amp; Catalog Overview
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {orderCards.map((card) => (
+            <div
+              key={card.label}
+              className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs"
+            >
+              <p className="text-xs font-semibold text-slate-500">{card.label}</p>
+              <p className={`text-2xl font-extrabold mt-1 ${card.tone}`}>
+                {card.value}
+              </p>
+            </div>
+          ))}
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <p className="text-xs font-semibold text-slate-500">Active Products</p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+              {stats.counts.totalProducts}
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <p className="text-xs font-semibold text-slate-500">Customers</p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+              {stats.counts.totalCustomers}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900">Recent Orders</h2>
+            <Link
+              href="/admin/orders"
+              className="text-xs font-semibold text-indigo-600 hover:underline"
+            >
+              Manage Orders →
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs">
+              <thead className="border-b border-slate-200 text-slate-400 uppercase">
+                <tr>
+                  <th className="py-2 pr-3">Order</th>
+                  <th className="py-2 pr-3">Customer</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {stats.recentOrders.map((order) => {
+                  const customerName =
+                    typeof order.user === "object" ? order.user.name : "User";
+                  return (
+                    <tr key={order.id} className="hover:bg-slate-50">
+                      <td className="py-2.5 pr-3 font-mono font-bold">
+                        <Link
+                          href={`/admin/orders/${order.id}`}
+                          className="text-indigo-600 hover:underline"
+                        >
+                          {order.orderNumber}
+                        </Link>
+                      </td>
+                      <td className="py-2.5 pr-3 text-slate-700">{customerName}</td>
+                      <td className="py-2.5 pr-3">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadgeClasses(
+                            order.status
+                          )}`}
+                        >
+                          {order.status}
+                        </span>
+                      </td>
+                      <td className="py-2.5 text-right font-bold text-slate-900">
+                        ${order.total.toFixed(2)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900">
+              Low Stock (≤ 5)
+            </h2>
+            <Link
+              href="/admin/products"
+              className="text-xs font-semibold text-indigo-600 hover:underline"
+            >
+              Inventory →
+            </Link>
+          </div>
+
+          {stats.lowStockProducts.length === 0 ? (
+            <p className="text-xs text-slate-500">All products are well stocked.</p>
+          ) : (
+            <ul className="space-y-2.5">
+              {stats.lowStockProducts.map((p) => (
+                <li
+                  key={p.id}
+                  className="flex items-center justify-between gap-2 text-xs border-b border-slate-100 pb-2"
+                >
+                  <Link
+                    href={`/admin/products/${p.id}/edit`}
+                    className="font-semibold text-slate-800 hover:text-indigo-600 truncate"
+                  >
+                    {p.name}
+                  </Link>
+                  <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold shrink-0">
+                    {p.stock} left
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">Admin Dashboard</h1>
+        <p className="text-sm text-slate-500">
+          Real-time order pipeline, ledger revenue, and low-stock alerts.
+        </p>
+      </div>
+
+      <Suspense
+        fallback={
+          <div className="p-8 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500">
+            Calculating order &amp; revenue statistics...
+          </div>
+        }
+      >
+        <AdminDashboardContent />
+      </Suspense>
+    </div>
+  );
+}
