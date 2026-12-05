@@ -1,0 +1,174 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  deleteReviewAction,
+  submitReviewAction,
+} from "@/actions/review.actions";
+import { reviewSchema } from "@/lib/validations/order.schema";
+
+interface ReviewFormProps {
+  productId: string;
+  existingReview?: {
+    id: string;
+    rating: number;
+    comment: string;
+  } | null;
+}
+
+export default function ReviewForm({
+  productId,
+  existingReview,
+}: ReviewFormProps) {
+  const router = useRouter();
+  const [rating, setRating] = useState(existingReview?.rating ?? 5);
+  const [comment, setComment] = useState(existingReview?.comment ?? "");
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    const parsed = reviewSchema.safeParse({ rating, comment });
+    if (!parsed.success) {
+      setError(
+        parsed.error.issues[0]?.message || "Please enter a valid review."
+      );
+      return;
+    }
+
+    setPending(true);
+    const res = await submitReviewAction({
+      productId,
+      rating: parsed.data.rating,
+      comment: parsed.data.comment,
+    });
+    setPending(false);
+
+    if (!res.success) {
+      setError(res.message);
+      return;
+    }
+
+    setSuccess(res.message);
+    router.refresh();
+  }
+
+  async function handleDelete() {
+    if (!existingReview) return;
+    setPending(true);
+    const res = await deleteReviewAction(existingReview.id, productId);
+    setPending(false);
+    if (!res.success) {
+      setError(res.message);
+      return;
+    }
+    setComment("");
+    setRating(5);
+    setSuccess("Your review was deleted.");
+    router.refresh();
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-bold text-slate-900">
+          {existingReview ? "Edit Your Review" : "Write a Verified Buyer Review"}
+        </h3>
+        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Verified Purchase Eligible
+        </span>
+      </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+        >
+          {error}
+        </div>
+      )}
+      {success && (
+        <div
+          role="status"
+          className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700"
+        >
+          {success}
+        </div>
+      )}
+
+      <div>
+        <label
+          htmlFor="review-rating"
+          className="block text-xs font-semibold text-slate-700 mb-1"
+        >
+          Rating (1 to 5)
+        </label>
+        <select
+          id="review-rating"
+          value={rating}
+          onChange={(e) => setRating(Number(e.target.value))}
+          disabled={pending}
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+        >
+          {[5, 4, 3, 2, 1].map((n) => (
+            <option key={n} value={n}>
+              {"★".repeat(n)} ({n}/5)
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label
+          htmlFor="review-comment"
+          className="block text-xs font-semibold text-slate-700 mb-1"
+        >
+          Review Comment
+        </label>
+        <textarea
+          id="review-comment"
+          rows={3}
+          required
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+          disabled={pending}
+          placeholder="Share your experience with this product..."
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <button
+          type="submit"
+          disabled={pending}
+          className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition disabled:opacity-60 cursor-pointer"
+        >
+          {pending
+            ? "Saving..."
+            : existingReview
+            ? "Update Review"
+            : "Submit Review"}
+        </button>
+
+        {existingReview && (
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => void handleDelete()}
+            className="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 text-xs font-semibold transition cursor-pointer"
+          >
+            Delete Review
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
