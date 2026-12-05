@@ -7,9 +7,19 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const [featuredRes, newestRes, categories] = await Promise.all([
-    listProducts({ featuredOnly: true, sort: "rating_desc", limit: 4 }),
-    listProducts({ sort: "newest", limit: 6 }),
-    getCategoryTree(),
+    listProducts({ featuredOnly: true, sort: "rating_desc", limit: 4 }).catch(() => ({
+      products: [],
+      total: 0,
+      page: 1,
+      totalPages: 1,
+    })),
+    listProducts({ sort: "newest", limit: 6 }).catch(() => ({
+      products: [],
+      total: 0,
+      page: 1,
+      totalPages: 1,
+    })),
+    getCategoryTree().catch(() => []),
   ]);
 
   const featuredProducts = featuredRes.products;

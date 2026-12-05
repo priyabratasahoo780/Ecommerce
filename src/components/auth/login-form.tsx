@@ -9,11 +9,7 @@ import PasswordInput from "@/components/auth/password-input";
 import { loginSchema } from "@/lib/validations/auth.schema";
 import { getSafeCallbackUrl } from "@/lib/format";
 
-export default function LoginForm({
-  googleEnabled = false,
-}: {
-  googleEnabled?: boolean;
-}) {
+export default function LoginForm() {
   const router = useRouter();
   const { update: updateSession } = useSession();
   const searchParams = useSearchParams();
@@ -130,16 +126,6 @@ export default function LoginForm({
           {loading ? "Signing in..." : "Sign In"}
         </button>
       </form>
-
-      {googleEnabled && (
-        <button
-          type="button"
-          onClick={() => signIn("google", { callbackUrl: redirectTarget })}
-          className="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition cursor-pointer"
-        >
-          Continue with Google
-        </button>
-      )}
 
       <div className="pt-2 border-t border-gray-100 text-center text-sm text-gray-500">
         Don&apos;t have an account?{" "}

@@ -1,19 +1,13 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
 import { loginSchema } from "@/lib/validations/auth.schema";
 
-const hasGoogleCredentials = Boolean(
-  process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET
-);
-
-export const isGoogleAuthConfigured = hasGoogleCredentials;
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
+  secret: process.env.AUTH_SECRET,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
@@ -50,32 +44,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         };
       },
     }),
-    ...(hasGoogleCredentials
-      ? [
-          Google({
-            clientId: process.env.AUTH_GOOGLE_ID as string,
-            clientSecret: process.env.AUTH_GOOGLE_SECRET as string,
-          }),
-        ]
-      : []),
   ],
   callbacks: {
-    async signIn({ user, account }) {
-      if (account?.provider === "google" && user.email) {
-        await connectToDatabase();
-        const email = user.email.trim().toLowerCase();
-        const existing = await User.findOne({ email });
-        if (!existing) {
-          await User.create({
-            name: user.name?.trim() || email.split("@")[0],
-            email,
-            image: user.image || undefined,
-            role: "USER",
-          });
-        }
-      }
-      return true;
-    },
     async jwt({ token, user }) {
       if (user?.email) {
         await connectToDatabase();

@@ -8,7 +8,13 @@ export default async function ProductsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { categories, subCategories, brands } = await getStoreFilterFacets();
+  const { categories, subCategories, brands } = await getStoreFilterFacets().catch(
+    () => ({
+      categories: [],
+      subCategories: [],
+      brands: [],
+    })
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

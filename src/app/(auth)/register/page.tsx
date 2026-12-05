@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth-helpers";
-import { isGoogleAuthConfigured } from "@/auth";
 import RegisterForm from "@/components/auth/register-form";
 
 type Props = {
@@ -27,7 +26,7 @@ export default async function RegisterPage({ searchParams }: Props) {
         </div>
       }
     >
-      <RegisterForm googleEnabled={isGoogleAuthConfigured} />
+      <RegisterForm />
     </Suspense>
   );
 }

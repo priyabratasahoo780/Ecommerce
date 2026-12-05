@@ -32,7 +32,7 @@ A full-stack, mobile-responsive e-commerce storefront and admin control center b
 | -------------- | ----------------------------------------------------------------- |
 | Framework      | Next.js 16.3.8 (App Router), React 19, TypeScript, Tailwind CSS v4 |
 | Database       | MongoDB with Mongoose                                             |
-| Authentication | Auth.js (`next-auth@beta`) — Credentials + Google OAuth           |
+| Authentication | Auth.js (`next-auth@beta`) — Email & Password Credentials (`bcryptjs` + JWT) |
 | Client State   | Zustand (`persist` middleware for `localStorage`)                 |
 | Forms          | React Hook Form + `@hookform/resolvers/zod`, Native forms, Zod    |
 | Backend        | Next.js Server Actions + App Router Route Handlers (`src/app/api`) |
@@ -116,12 +116,10 @@ scripts/
    ```
 
 2. **Configure environment variables**:
-   Copy `.env.example` to `.env.local` and configure your values (`.env.local` is git-ignored; never expose secrets via `NEXT_PUBLIC_*`):
+   Create `.env.local` locally (git-ignored; never expose secrets via `NEXT_PUBLIC_*`):
    ```env
    MONGODB_URI=mongodb://127.0.0.1:27017/ecommercenextjs
    AUTH_SECRET=your-random-32-char-secret
-   AUTH_GOOGLE_ID=optional-google-oauth-client-id
-   AUTH_GOOGLE_SECRET=optional-google-oauth-client-secret
    NEXT_PUBLIC_STORE_NAME=NovaMart
    EXTRA_PRODUCTS_API_URL=
    EXTERNAL_PRODUCTS_API_KEY=
@@ -214,7 +212,13 @@ Because orders use Cash on Delivery, revenue is recorded as an immutable ledger 
 
 ---
 
-## Deployment & Submission
+## Deployment (Vercel + MongoDB Atlas)
 
-- **Live App (Vercel)**: Add your deployed Vercel URL here after deploying with MongoDB Atlas (`MONGODB_URI`, `AUTH_SECRET`, optional Google OAuth credentials).
-- **Screenshots**: Add storefront and admin dashboard screenshots before final repository submission.
+1. Push the repository to GitHub (`https://github.com/priyabratasahoo780/Ecommerce`).
+2. Import the repository on **Vercel** (`Framework Preset: Next.js`, `Build Command: npm run build`).
+3. Add the following **Environment Variables** in Vercel Project Settings:
+   - `MONGODB_URI`: Your MongoDB Atlas connection string
+   - `AUTH_SECRET`: A strong 32+ character random secret (`openssl rand -base64 32`)
+   - `NEXT_PUBLIC_STORE_NAME`: `NovaMart`
+4. Run `npm run seed` once against your MongoDB Atlas `MONGODB_URI` to populate products and test accounts (`admin@novamart.com` / `user@novamart.com`).
+5. Deploy — `/api/auth/*`, SSR, ISR (`revalidate = 60`), and Server Actions run natively on Vercel.

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth-helpers";
-import { isGoogleAuthConfigured } from "@/auth";
 import LoginForm from "@/components/auth/login-form";
 
 type Props = {
@@ -27,7 +26,7 @@ export default async function LoginPage({ searchParams }: Props) {
         </div>
       }
     >
-      <LoginForm googleEnabled={isGoogleAuthConfigured} />
+      <LoginForm />
     </Suspense>
   );
 }

@@ -5,7 +5,7 @@ import { getCategoryTree } from "@/lib/services/product.service";
 export const revalidate = 60;
 
 export default async function CategoriesPage() {
-  const categories = await getCategoryTree();
+  const categories = await getCategoryTree().catch(() => []);
   const totalProducts = categories.reduce((sum, c) => sum + c.count, 0);
 
   return (
