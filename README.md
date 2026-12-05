@@ -1,224 +1,215 @@
+<div align="center">
+
 # NovaMart — Full-Stack Next.js E-Commerce Web App
 
-A full-stack, mobile-responsive e-commerce storefront and admin control center built inside a single **Next.js 16 (App Router)** project with **TypeScript**, **Tailwind CSS v4**, **MongoDB + Mongoose**, **Auth.js (NextAuth v5)**, **Zustand**, **React Hook Form**, and **Zod**.
+**A responsive, full-stack e-commerce storefront and admin control center built inside one Next.js 16 App Router codebase.**
+
+![Next.js](https://img.shields.io/badge/Next.js-16.3.8-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+![Zustand](https://img.shields.io/badge/State-Zustand-443E38)
+![Auth.js](https://img.shields.io/badge/Auth.js-v5_Credentials-7C3AED)
+
+[Features](#features) · [Tech Stack](#tech-stack) · [Setup](#setup--environment-variables) · [Order Workflow](#order-status-transition-table) · [Architecture](#state-management-architecture) · [Deploy](#deployment-vercel--mongodb-atlas)
+
+</div>
 
 ---
 
 ## Features
 
-### Storefront (User Side)
-- **Home & Merchandising (`/`)**: Editorial hero search banner, value pillars strip, department showcase, Featured Picks spotlight, and New Arrivals.
-- **Catalog Filtering & Search (`/products`)**: URL-synced sidebar filters (keyword search, category, subcategory, brand, min/max price), instant sort selector, removable active filter chips, and numbered server-side pagination.
-- **Departments Directory (`/categories`, `/categories/[...slug]`)**: Live department/subcategory filter directory and nested category browsing with quick subcategory tabs.
-- **360° & Multi-Angle Product Viewer (`/products/[id]`)**: Amazon/Flipkart-style vertical angle thumbnail rail, interactive `360° View` drag/slider/auto-spin turntable, hover zoom pan, fullscreen lightbox modal, variant & quantity selector, Wishlist toggle, Suspense-streamed verified buyer reviews, and related products.
-- **Persistent Cart & Wishlist (`/cart`, `/wishlist`)**: Zustand `persist` middleware stores guest carts and wishlists in `localStorage` with hydration guards, free-shipping progress bar (`$50` threshold), and sticky summary.
-- **Automatic Cart Sync on Login**: Signing in merges guest `localStorage` cart items with the user's MongoDB cart via `PUT /api/cart` (`mode: "merge"`), caps at live stock, keeps MongoDB as the authenticated source of truth, and clears local cache on sign-out.
-- **Cash on Delivery Checkout (`/checkout`)**: Built with React Hook Form + Zod; server action reads DB cart items, validates active status and live stock, calculates server-side totals, creates a `PENDING` order, decrements stock atomically, clears the cart, and redirects to `/orders/[id]/success`.
-- **Order Tracking, Cancellation & Returns (`/orders`, `/orders/[id]`)**: Filter tabs (`All`, `Active`, `Delivered`, `Cancelled`, `Returns`), `statusHistory` timeline, user cancellation for `PENDING`/`CONFIRMED` orders (with reason), and 7-day return requests for `DELIVERED` orders.
-- **Verified Buyer Reviews**: Restricted to users with a `DELIVERED` order containing the product; supports creating, editing, and deleting one review per user per product with automatic rating recalculation.
+### 1. Storefront (User Side)
 
-### Admin Panel (`/admin`)
-- **Responsive Admin Workspace**: Collapsible mobile drawer navigation + sticky dark desktop sidebar (`Dashboard`, `Orders`, `Products`, `Users`, `Reviews`), visually separated from the storefront and protected by `ADMIN` role checks in layout, actions, and API handlers.
-- **Dashboard Analytics (`/admin`)**: MongoDB aggregation stats for orders by status, `RevenueEntry` ledger cards (**Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Total**), recent orders table, low-stock alerts (`stock <= 5`), and total products/customers.
-- **Order Management (`/admin/orders`, `/admin/orders/[id]`)**: Defaults to `PENDING` orders, status filter tabs, search by order number or customer email, pagination, and transition-enforced action controls.
-- **Product CRUD (`/admin/products`, `/admin/products/new`, `/admin/products/[id]/edit`)**: React Hook Form + Zod product creation/editing, category/keyword filtering, soft archive (`isActive: false`) when referenced by existing orders, and on-demand `revalidatePath()` updates.
-- **Users & Reviews (`/admin/users`, `/admin/reviews`)**: Customer directory with order counts and review moderation with automatic product rating recalculation.
+| # | Feature | Route(s) | Key Highlights |
+| :-: | :--- | :--- | :--- |
+| 1 | **Home & Merchandising** | `/` | Hero search banner, value strip, top categories, Featured Spotlight, and New Arrivals (ISR `60s`) |
+| 2 | **Catalog Filtering & Search** | `/products` | URL-synced sidebar filters (keyword, category, subcategory, brand, price range), instant sort, removable filter chips, numbered pagination |
+| 3 | **Departments Directory** | `/categories`, `/categories/[...slug]` | Live department/subcategory search filter and nested category browsing with quick subcategory tabs |
+| 4 | **360° & Multi-Angle Viewer** | `/products/[id]` | Vertical angle thumbnail rail, interactive `360° View` drag/slider/auto-spin turntable, hover zoom, fullscreen lightbox, variants, Suspense reviews & related items |
+| 5 | **Cart & Wishlist Persistence** | `/cart`, `/wishlist` | Zustand `persist` (`localStorage`) for guests, hydration-safe badges, `$50` free-shipping progress bar, sticky order summary |
+| 6 | **Auto Cart Sync on Login** | `/login`, `/api/cart` | Merges guest `localStorage` items into MongoDB (`mode: "merge"`), caps to live stock, clears local cache on sign-out |
+| 7 | **Cash on Delivery Checkout** | `/checkout` | React Hook Form + Zod; server action validates DB cart & stock, computes server totals, decrements stock atomically, redirects to `/orders/[id]/success` |
+| 8 | **Order Tracking & Returns** | `/orders`, `/orders/[id]` | Status filter tabs, `statusHistory` timeline, user cancellation (`PENDING`/`CONFIRMED` with reason), 7-day return requests (`DELIVERED`) |
+| 9 | **Verified Buyer Reviews** | `/products/[id]` | Only buyers with a `DELIVERED` order can create, edit, or delete their review; recalculates product rating & revalidates cache |
+
+### 2. Admin Panel (`/admin`)
+
+| # | Module | Route(s) | Capabilities |
+| :-: | :--- | :--- | :--- |
+| 1 | **Protected Admin Workspace** | `/admin/*` | Collapsible mobile drawer + sticky dark desktop sidebar, visually distinct UI, strict `ADMIN` role checks in layout, actions & APIs |
+| 2 | **Dashboard & Revenue Ledger** | `/admin` | MongoDB aggregations for order status counts, `RevenueEntry` metrics (**Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Total**), recent orders, low-stock alerts (`stock <= 5`) |
+| 3 | **Order Management** | `/admin/orders`, `/admin/orders/[id]` | Defaults to `PENDING`, status filter tabs, search by order number or customer email, pagination, state-machine-enforced transitions |
+| 4 | **Product CRUD** | `/admin/products`, `new`, `[id]/edit` | React Hook Form + Zod product forms, category/search filters, soft archive (`isActive: false`) if ordered, `revalidatePath()` updates |
+| 5 | **Users & Reviews Moderation** | `/admin/users`, `/admin/reviews` | User directory with order counts; moderate/delete reviews with automatic rating recalculation |
 
 ---
 
 ## Tech Stack
 
-| Area           | Technology                                                        |
-| -------------- | ----------------------------------------------------------------- |
-| Framework      | Next.js 16.3.8 (App Router), React 19, TypeScript, Tailwind CSS v4 |
-| Database       | MongoDB with Mongoose                                             |
-| Authentication | Auth.js (`next-auth@beta`) — Email & Password Credentials (`bcryptjs` + JWT) |
-| Client State   | Zustand (`persist` middleware for `localStorage`)                 |
-| Forms          | React Hook Form + `@hookform/resolvers/zod`, Native forms, Zod    |
-| Backend        | Next.js Server Actions + App Router Route Handlers (`src/app/api`) |
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | Next.js 16.3.8 (App Router), React 19 | Server Components, Streaming Suspense, Route Handlers, Server Actions, Static/ISR/Dynamic rendering |
+| **Language & Styling** | TypeScript 5, Tailwind CSS v4 | End-to-end type safety and responsive mobile-first UI |
+| **Database** | MongoDB + Mongoose 9 | Models (`User`, `Product`, `Cart`, `Order`, `Review`, `RevenueEntry`), indexes & aggregations |
+| **Authentication** | Auth.js v5 (`next-auth@beta`) | Email & Password Credentials (`bcryptjs` + JWT session carrying `userId` and `role`) |
+| **Client State** | Zustand 5 (`persist` middleware) | Persistent guest cart & wishlist in `localStorage` |
+| **Forms & Validation** | React Hook Form + Zod | Shared client/server validation schemas in `src/lib/validations/` |
 
 ---
 
-## Project Folder Structure
+## Project Structure
 
-All frontend and backend code lives inside this single Next.js repository (no separate external `backend/` folder):
+Everything lives inside one unified Next.js codebase (no separate external `backend/` folder).
+
+| Directory | Responsibility |
+| :--- | :--- |
+| `src/app/(store)/` | Public storefront pages (`/`, `/products`, `/categories`, `/cart`, `/about`, `/contact`, `/terms`) |
+| `src/app/(auth)/` | Authentication pages (`/login`, `/register`) |
+| `src/app/(account)/` | Protected customer routes (`/account`, `/checkout`, `/orders`, `/wishlist`) |
+| `src/app/admin/` | Protected admin workspace (`/admin`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/reviews`) |
+| `src/app/api/` | REST Route Handlers (`/api/auth`, `/api/products`, `/api/cart`, `/api/orders`, `/api/admin/stats`) |
+| `src/actions/` | Next.js Server Actions (`auth`, `cart`, `order`, `product`, `review`) |
+| `src/components/` | UI components organized by domain (`account`, `admin`, `auth`, `cart`, `orders`, `providers`, `store`, `ui`) |
+| `src/lib/` | `mongodb.ts`, `auth-helpers.ts`, `order-status.ts`, `date-ranges.ts`, `cart-utils.ts`, `format.ts`, `services/`, `validations/`, `stores/` |
+| `src/models/` | Mongoose schemas (`User`, `Product`, `Cart`, `Order`, `Review`, `RevenueEntry`) |
+| `scripts/` | `product.json` + `seed.ts` (imports unique multi-angle catalog & creates seeded accounts) |
+
+<details>
+<summary>Expand full directory tree</summary>
 
 ```text
 src/
 ├── app/
-│   ├── (store)/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   ├── products/
-│   │   │   ├── layout.tsx
-│   │   │   ├── page.tsx
-│   │   │   ├── loading.tsx / error.tsx
-│   │   │   └── [id]/ (page.tsx, loading.tsx, not-found.tsx)
-│   │   ├── categories/ (page.tsx, [...slug]/page.tsx)
-│   │   ├── cart/page.tsx
-│   │   ├── about/page.tsx
-│   │   ├── contact/page.tsx
-│   │   └── terms/page.tsx
-│   ├── (auth)/
-│   │   ├── login/page.tsx
-│   │   └── register/page.tsx
-│   ├── (account)/
-│   │   ├── layout.tsx
-│   │   ├── loading.tsx / error.tsx
-│   │   ├── account/page.tsx
-│   │   ├── checkout/page.tsx
-│   │   ├── orders/ (page.tsx, [id]/page.tsx, [id]/not-found.tsx, [id]/success/page.tsx)
-│   │   └── wishlist/page.tsx
-│   ├── admin/
-│   │   ├── layout.tsx
-│   │   ├── loading.tsx / error.tsx
-│   │   ├── page.tsx
-│   │   ├── orders/ (page.tsx, [id]/page.tsx)
-│   │   ├── products/ (page.tsx, new/page.tsx, [id]/edit/page.tsx)
-│   │   ├── users/page.tsx
-│   │   └── reviews/page.tsx
-│   ├── api/
-│   │   ├── auth/[...nextauth]/route.ts
-│   │   ├── products/ (route.ts, [id]/route.ts, [id]/reviews/route.ts)
-│   │   ├── cart/route.ts
-│   │   ├── orders/ (route.ts, [id]/route.ts)
-│   │   └── admin/stats/route.ts
+│   ├── (store)/        # page.tsx, layout.tsx, products/, categories/, cart/, about/, contact/, terms/
+│   ├── (auth)/         # login/, register/
+│   ├── (account)/      # layout.tsx, account/, checkout/, orders/, wishlist/
+│   ├── admin/          # layout.tsx, page.tsx, orders/, products/, users/, reviews/
+│   ├── api/            # auth/[...nextauth]/, products/, cart/, orders/, admin/stats/
 │   ├── globals.css
 │   └── layout.tsx
-├── actions/              # auth, cart, order, product, review Server Actions
-├── components/           # account/, admin/, auth/, cart/, orders/, providers/, store/, ui/
-├── hooks/                # use-cart-actions.ts
-├── lib/
-│   ├── mongodb.ts
-│   ├── auth-helpers.ts
-│   ├── order-status.ts
-│   ├── date-ranges.ts
-│   ├── cart-utils.ts
-│   ├── format.ts
-│   ├── services/         # business logic shared by actions & API routes
-│   ├── validations/      # shared Zod schemas
-│   └── stores/           # cart.store.ts, wishlist.store.ts
-├── models/               # User, Product, Cart, Order, Review, RevenueEntry
-├── types/
+├── actions/            # auth.actions.ts, cart.actions.ts, order.actions.ts, product.actions.ts, review.actions.ts
+├── components/         # account/, admin/, auth/, cart/, orders/, providers/, store/, ui/
+├── hooks/              # use-cart-actions.ts
+├── lib/                # mongodb.ts, auth-helpers.ts, order-status.ts, date-ranges.ts, cart-utils.ts, format.ts, services/, validations/, stores/
+├── models/             # User.ts, Product.ts, Cart.ts, Order.ts, Review.ts, RevenueEntry.ts
+├── types/              # index.ts, next-auth.d.ts
 └── auth.ts
 scripts/
 ├── product.json
-└── seed.ts               # imports product.json + DummyJSON + FakeStore + test accounts
+└── seed.ts
 ```
 
----
-
-## Setup Instructions
-
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Configure environment variables**:
-   Create `.env.local` locally (git-ignored; never expose secrets via `NEXT_PUBLIC_*`):
-   ```env
-   MONGODB_URI=mongodb://127.0.0.1:27017/ecommercenextjs
-   AUTH_SECRET=your-random-32-char-secret
-   NEXT_PUBLIC_STORE_NAME=NovaMart
-   EXTRA_PRODUCTS_API_URL=
-   EXTERNAL_PRODUCTS_API_KEY=
-   ```
-
-3. **Seed MongoDB**:
-   Imports deduplicated multi-angle products across Clothing, Electronics, Footwear, Accessories, Beauty, Home, and more (combining `scripts/product.json`, DummyJSON, FakeStoreAPI, and optional `EXTRA_PRODUCTS_API_URL`), plus seeded Admin/User accounts and a sample delivered order + review:
-   ```bash
-   npm run seed
-   ```
-
-4. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-
-5. **Lint, type-check & production build**:
-   ```bash
-   npm run lint
-   npx tsc --noEmit
-   npm run build
-   ```
+</details>
 
 ---
 
-## Test Accounts (Seeded)
+## Setup & Environment Variables
 
-| Role  | Email                | Password     |
-| ----- | -------------------- | ------------ |
-| Admin | `admin@novamart.com` | `Admin1234!` |
-| User  | `user@novamart.com`  | `User1234!`  |
+### 1. Environment Variables (`.env.local` / Vercel Settings)
+
+| Variable | Required | Description |
+| :--- | :-: | :--- |
+| `MONGODB_URI` | Yes | MongoDB local or MongoDB Atlas connection string |
+| `AUTH_SECRET` | Yes | Random 32+ character secret (`openssl rand -base64 32`) |
+| `NEXT_PUBLIC_STORE_NAME` | No | Public storefront brand name (defaults to `NovaMart`) |
+| `EXTRA_PRODUCTS_API_URL` | No | Optional extra product API URL used only by `scripts/seed.ts` |
+| `EXTERNAL_PRODUCTS_API_KEY` | No | Optional API key header for `EXTRA_PRODUCTS_API_URL` |
+
+### 2. Commands
+
+| Step | Command | Purpose |
+| :-: | :--- | :--- |
+| 1 | `npm install` | Install all project dependencies |
+| 2 | `npm run seed` | Seed MongoDB with deduplicated multi-angle products + test Admin/User accounts |
+| 3 | `npm run dev` | Run Next.js development server (`http://localhost:3000`) |
+| 4 | `npm run lint && npx tsc --noEmit` | Run ESLint and TypeScript type checking |
+| 5 | `npm run build` | Build production Next.js bundle |
+
+### 3. Test Accounts (Seeded)
+
+| Role | Email | Password | Access |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@novamart.com` | `Admin1234!` | Full Storefront + `/admin` Dashboard, Orders, Products, Users, Reviews |
+| **Customer** | `user@novamart.com` | `User1234!` | Storefront, Cart, Wishlist, Checkout, Orders, Verified Reviews |
 
 ---
 
-## Rendering Strategy & API Routes
+## Rendering Strategy & API Endpoints
 
-| Route / Endpoint                                      | Rendering / Access                             |
-| ----------------------------------------------------- | ---------------------------------------------- |
-| `/`, `/categories`                                    | ISR (`revalidate = 60`)                        |
-| `/about`, `/contact`, `/terms`, `/cart`               | Static / Client-Side Rendering (`cart`)        |
-| `/products`, `/categories/[...slug]`, `/products/[id]`| Server-rendered + `generateStaticParams` / ISR |
-| `/checkout`, `/orders`, `/orders/[id]`, `/wishlist`, `/account` | Dynamic (requires signed-in `USER`)   |
-| `/admin/...`                                          | Dynamic (requires `ADMIN` role)                |
-| `GET/POST /api/products`, `GET/PUT/PATCH/DELETE /api/products/[id]` | Public `GET`, Admin mutations   |
-| `GET /api/products/[id]/reviews`                      | Public                                         |
-| `GET/PUT /api/cart`                                   | Logged-in user                                 |
-| `GET /api/orders`, `GET /api/orders/[id]`             | User owns order or Admin                       |
-| `GET /api/admin/stats`                                | Admin only                                     |
+### Page Rendering Modes
+
+| Route(s) | Strategy | Notes |
+| :--- | :--- | :--- |
+| `/`, `/categories` | **ISR** (`60s`) | Cached with graceful build fallbacks & on-demand revalidation |
+| `/about`, `/contact`, `/terms`, `/cart` | **Static / CSR** | Static shell; `/cart` reads hydrated Zustand state |
+| `/products`, `/categories/[...slug]`, `/products/[id]` | **Dynamic / SSG + ISR** | Supports query params; `/products/[id]` uses `generateStaticParams` + Suspense |
+| `/checkout`, `/orders/*`, `/wishlist`, `/account` | **Dynamic** | Protected by `requireUser()` in `(account)/layout.tsx` |
+| `/admin/*` | **Dynamic** | Protected by `ADMIN` role check in `admin/layout.tsx` |
+
+### API Route Handlers
+
+| Endpoint | Methods | Authorization |
+| :--- | :--- | :--- |
+| `/api/auth/[...nextauth]` | `GET`, `POST` | Auth.js Credentials endpoints |
+| `/api/products` | `GET`, `POST` | Public `GET` · Admin `POST` |
+| `/api/products/[id]` | `GET`, `PUT`, `PATCH`, `DELETE` | Public `GET` · Admin mutations |
+| `/api/products/[id]/reviews` | `GET` | Public product reviews |
+| `/api/cart` | `GET`, `PUT` | Logged-in user only (`merge` / `replace`) |
+| `/api/orders` | `GET` | User → own orders · Admin → all orders |
+| `/api/orders/[id]` | `GET` | Order owner or Admin |
+| `/api/admin/stats` | `GET` | Admin only |
 
 ---
 
 ## Order Status Transition Table
 
-All transitions are defined once in `src/lib/order-status.ts` and enforced on both the server (status `409` on invalid transitions) and UI:
+All allowed state changes live in `src/lib/order-status.ts` and are enforced on both the server (returning `409` on invalid transitions) and the UI:
 
-| From               | To                 | Allowed Role    | Reason Required | Stock Effect       |
-| ------------------ | ------------------ | --------------- | --------------- | ------------------ |
-| `PENDING`          | `CONFIRMED`        | Admin           | No              | —                  |
-| `PENDING`          | `REJECTED`         | Admin           | Yes             | Restores stock     |
-| `PENDING`          | `CANCELLED`        | User or Admin   | Yes             | Restores stock     |
-| `CONFIRMED`        | `SHIPPED`          | Admin           | No              | —                  |
-| `CONFIRMED`        | `REJECTED`         | Admin           | Yes             | Restores stock     |
-| `CONFIRMED`        | `CANCELLED`        | User or Admin   | Yes             | Restores stock     |
-| `SHIPPED`          | `DELIVERED`        | Admin           | No              | Sets `deliveredAt` |
-| `DELIVERED`        | `RETURN_REQUESTED` | User (≤ 7 days) | Yes             | —                  |
-| `RETURN_REQUESTED` | `RETURNED`         | Admin           | No              | Restores stock     |
-| `RETURN_REQUESTED` | `RETURN_REJECTED`  | Admin           | Yes             | —                  |
+| From | To | Allowed Actor | Reason Required | Side Effects |
+| :--- | :--- | :--- | :-: | :--- |
+| `PENDING` | `CONFIRMED` | Admin | No | Appends `statusHistory` |
+| `PENDING` | `REJECTED` | Admin | Yes | Restores item stock |
+| `PENDING` | `CANCELLED` | User or Admin | Yes | Restores item stock |
+| `CONFIRMED` | `SHIPPED` | Admin | No | Appends `statusHistory` |
+| `CONFIRMED` | `REJECTED` | Admin | Yes | Restores item stock |
+| `CONFIRMED` | `CANCELLED` | User or Admin | Yes | Restores item stock |
+| `SHIPPED` | `DELIVERED` | Admin | No | Sets `deliveredAt`, creates `SALE` entry |
+| `DELIVERED` | `RETURN_REQUESTED` | User (≤ 7 days) | Yes | Validates return window |
+| `RETURN_REQUESTED` | `RETURNED` | Admin | No | Restores item stock, creates `REFUND` entry |
+| `RETURN_REQUESTED` | `RETURN_REJECTED` | Admin | Yes | Appends `statusHistory` |
 
-Terminal statuses (`CANCELLED`, `REJECTED`, `RETURNED`, `RETURN_REJECTED`) permit no further transitions.
+> Terminal statuses (`CANCELLED`, `REJECTED`, `RETURNED`, `RETURN_REJECTED`) permit no further transitions.
 
 ---
 
 ## Revenue Ledger Rules (`RevenueEntry`)
 
-Because orders use Cash on Delivery, revenue is recorded as an immutable ledger in `RevenueEntry`:
-- **`DELIVERED`**: Creates a `SALE` entry with `+order.total`.
-- **`RETURNED`**: Creates a `REFUND` entry with `-order.total`.
-- **`PENDING`, `CONFIRMED`, `SHIPPED`, `CANCELLED`, `REJECTED`**: Do **not** count toward revenue.
-- Dashboard widgets (**Today**, **Yesterday**, **This Week** starting Monday `00:00`, **Last Week**, **This Month**, and **Total**) aggregate `RevenueEntry.amount` using the shared date helpers in `src/lib/date-ranges.ts`.
+| Event | Ledger Type | Amount | Impact |
+| :--- | :--- | :--- | :--- |
+| Order marked `DELIVERED` | `SALE` | `+order.total` | Increases **Today / Week / Month / Total** revenue |
+| Return marked `RETURNED` | `REFUND` | `-order.total` | Deducts refund from ledger revenue |
+| `PENDING`, `CONFIRMED`, `SHIPPED`, `CANCELLED`, `REJECTED` | — | `$0.00` | Cash on Delivery orders count only after delivery |
 
 ---
 
 ## State Management Architecture
 
-- **Why Zustand for Cart & Wishlist**: Cart and wishlist items require instant client-side updates across the navbar badge, product cards, product detail pages, and `/cart` without forcing server round-trips for guests, while Zustand's `persist` middleware saves state in `localStorage`.
-- **Why No Custom Provider Is Needed for Zustand**: Zustand stores are module-level hooks (`useCartStore`, `useWishlistStore`), so components subscribe directly to needed slices without React Context boilerplate. Hydration mismatches are prevented via the `hasHydrated` flag.
-- **Why Local UI State Stays Local**: Transient state (dropdown open/closed, 360° spin angle, lightbox open, quantity selection before adding to cart, loading flags, confirmation modals) stays in local `useState` / React Hook Form.
-- **Why Backend Product Data Is Not Stored as Source of Truth in Zustand**: Product prices, stock counts, active flags, and totals live in MongoDB and are always re-read and validated on the server during `placeOrderFromDbCart` and `mergeOrSetUserCart`.
-- **How Cart Sync Works**: When a user signs in, `CartSync` sends guest items from Zustand to MongoDB via `PUT /api/cart` (`mode: "merge"`), stores the merged DB cart back into Zustand, persists subsequent authenticated changes to MongoDB (`mode: "replace"`), and clears local Zustand storage on sign-out while preserving the DB cart for future logins.
+| Topic | Architectural Decision |
+| :--- | :--- |
+| **Why Zustand for Cart & Wishlist** | Provides instant cross-component updates across Navbar badges, Product Cards, Product Details, and `/cart`, backed by `localStorage` via `persist`. |
+| **Why No Context Provider Is Needed** | Stores export module-level hooks (`useCartStore`, `useWishlistStore`); components subscribe directly to slices, avoiding provider boilerplate. Hydration mismatches are avoided using `hasHydrated`. |
+| **Why Local UI State Stays Local** | Transient states (dropdowns, 360° angle/zoom, lightbox modal, quantity pickers, loading/error banners) remain isolated in `useState` / React Hook Form. |
+| **Source of Truth for Prices & Stock** | MongoDB is always authoritative — `placeOrderFromDbCart` and `mergeOrSetUserCart` recompute totals and validate live stock on the server. |
+| **Login Cart Sync Flow** | `CartSync` calls `PUT /api/cart` (`mode: "merge"`) on sign-in, syncs edits via `mode: "replace"` while authenticated, and clears `localStorage` on logout while preserving the DB cart. |
 
 ---
 
 ## Deployment (Vercel + MongoDB Atlas)
 
-1. Push the repository to GitHub (`https://github.com/priyabratasahoo780/Ecommerce`).
-2. Import the repository on **Vercel** (`Framework Preset: Next.js`, `Build Command: npm run build`).
-3. Add the following **Environment Variables** in Vercel Project Settings:
-   - `MONGODB_URI`: Your MongoDB Atlas connection string
-   - `AUTH_SECRET`: A strong 32+ character random secret (`openssl rand -base64 32`)
-   - `NEXT_PUBLIC_STORE_NAME`: `NovaMart`
-4. Run `npm run seed` once against your MongoDB Atlas `MONGODB_URI` to populate products and test accounts (`admin@novamart.com` / `user@novamart.com`).
-5. Deploy — `/api/auth/*`, SSR, ISR (`revalidate = 60`), and Server Actions run natively on Vercel.
+| Step | Action |
+| :-: | :--- |
+| 1 | Push repository to GitHub and import into **Vercel** (`Framework Preset: Next.js`). |
+| 2 | Add `MONGODB_URI`, `AUTH_SECRET`, and `NEXT_PUBLIC_STORE_NAME=NovaMart` in **Vercel → Settings → Environment Variables**. |
+| 3 | Whitelist access in **MongoDB Atlas Network Access** and run `npm run seed` once against the Atlas URI. |
+| 4 | Deploy — SSR, ISR (`60s`), Server Actions, and `/api/*` routes run natively on Vercel. |
