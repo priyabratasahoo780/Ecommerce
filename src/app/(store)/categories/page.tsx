@@ -14,8 +14,17 @@ export default async function CategoriesPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coffee-950 via-coffee-900 to-coffee-700 text-white p-6 sm:p-9 shadow-lg">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <section className="relative overflow-hidden rounded-3xl bg-coffee-950 text-white p-6 sm:p-9 shadow-lg">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.02]"
+          style={{ backgroundImage: "url('/images/categories-hero-bg.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-coffee-950/92 via-coffee-900/78 to-coffee-950/55"
+        />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 border border-white/15 px-3 py-1 rounded-full text-coffee-200">
               <span className="w-1.5 h-1.5 rounded-full bg-coffee-300" />
@@ -48,7 +57,7 @@ export default async function CategoriesPage() {
         </div>
 
         {topHighlight.length > 0 && (
-          <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-2">
+          <div className="relative z-10 mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-coffee-200 mr-1">
               Popular:
             </span>
