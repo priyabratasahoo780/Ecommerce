@@ -43,8 +43,17 @@ export default function AboutPage() {
   return (
     <div className="space-y-10">
       
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coffee-950 via-coffee-900 to-coffee-800 text-white p-8 sm:p-12 shadow-lg">
-        <div className="max-w-3xl space-y-5">
+      <section className="relative overflow-hidden rounded-3xl bg-coffee-950 text-white p-8 sm:p-12 shadow-lg">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.02]"
+          style={{ backgroundImage: "url('/images/about-hero-bg.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-coffee-950/92 via-coffee-900/75 to-coffee-950/40"
+        />
+        <div className="relative z-10 max-w-3xl space-y-5">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 border border-white/15 px-3 py-1 rounded-full text-coffee-200">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             About NovaMart
