@@ -2,14 +2,14 @@ export const DEFAULT_PRODUCT_IMAGE =
   "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&auto=format&q=80";
 
 const CATEGORY_ACCENTS = [
-  "bg-coffee-100 text-coffee-800 border-coffee-200",
-  "bg-amber-50 text-amber-800 border-amber-200",
-  "bg-orange-50 text-orange-800 border-orange-200",
-  "bg-stone-100 text-stone-700 border-stone-200",
-  "bg-yellow-50 text-yellow-800 border-yellow-200",
-  "bg-emerald-50 text-emerald-800 border-emerald-200",
-  "bg-rose-50 text-rose-800 border-rose-200",
-  "bg-teal-50 text-teal-800 border-teal-200",
+  "bg-coffee-900 text-coffee-50 border-coffee-800",
+  "bg-coffee-700 text-coffee-50 border-coffee-600",
+  "bg-coffee-100 text-coffee-800 border-coffee-300",
+  "bg-amber-900 text-amber-50 border-amber-800",
+  "bg-coffee-800 text-coffee-100 border-coffee-700",
+  "bg-amber-100 text-amber-900 border-amber-300",
+  "bg-coffee-600 text-coffee-50 border-coffee-500",
+  "bg-stone-800 text-coffee-50 border-stone-700",
 ] as const;
 
 export function getCategoryAccent(index: number): string {
