@@ -76,10 +76,10 @@ export default function ReviewForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4"
+      className="p-5 rounded-2xl border border-coffee-200 bg-coffee-50/70 space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-slate-900">
+        <h3 className="text-sm font-bold text-coffee-950">
           {existingReview ? "Edit Your Review" : "Write a Verified Buyer Review"}
         </h3>
         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -107,7 +107,7 @@ export default function ReviewForm({
       <div>
         <label
           htmlFor="review-rating"
-          className="block text-xs font-semibold text-slate-700 mb-1"
+          className="block text-xs font-semibold text-coffee-800 mb-1"
         >
           Rating (1 to 5)
         </label>
@@ -116,7 +116,7 @@ export default function ReviewForm({
           value={rating}
           onChange={(e) => setRating(Number(e.target.value))}
           disabled={pending}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+          className="rounded-xl border border-coffee-300 bg-white px-3 py-2 text-sm text-coffee-950"
         >
           {[5, 4, 3, 2, 1].map((n) => (
             <option key={n} value={n}>
@@ -129,7 +129,7 @@ export default function ReviewForm({
       <div>
         <label
           htmlFor="review-comment"
-          className="block text-xs font-semibold text-slate-700 mb-1"
+          className="block text-xs font-semibold text-coffee-800 mb-1"
         >
           Review Comment
         </label>
@@ -141,7 +141,7 @@ export default function ReviewForm({
           onChange={(e) => setComment(e.target.value)}
           disabled={pending}
           placeholder="Share your experience with this product..."
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+          className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2 text-sm text-coffee-950 focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
         />
       </div>
 
@@ -149,7 +149,7 @@ export default function ReviewForm({
         <button
           type="submit"
           disabled={pending}
-          className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition disabled:opacity-60 cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-xs font-semibold transition disabled:opacity-60 cursor-pointer"
         >
           {pending
             ? "Saving..."

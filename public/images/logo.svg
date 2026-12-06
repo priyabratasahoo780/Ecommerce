@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <defs>
     <linearGradient id="novamart-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#4F46E5" />
+      <stop offset="0%" stop-color="#9B6B43" />
+      <stop offset="100%" stop-color="#331E11" />
     </linearGradient>
   </defs>
   <rect width="40" height="40" rx="12" fill="url(#novamart-grad)" />
   <path
     d="M14 16V13a6 6 0 0 1 12 0v3M10.5 16h19l1.2 13.5a2 2 0 0 1-2 2.2H11.3a2 2 0 0 1-2-2.2L10.5 16Z"
-    stroke="#FFFFFF"
+    stroke="#FAF6F1"
     stroke-width="2.2"
     stroke-linecap="round"
     stroke-linejoin="round"

@@ -17,10 +17,10 @@ export default function CollapsibleSidebar({
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="lg:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 shadow-2xs cursor-pointer"
+        className="lg:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-coffee-200 bg-white text-sm font-semibold text-coffee-900 shadow-2xs cursor-pointer"
       >
         <span>{title}</span>
-        <span className="text-xs font-bold text-blue-600">
+        <span className="text-xs font-bold text-coffee-700">
           {open ? "Hide Filters ▲" : "Show Filters ▼"}
         </span>
       </button>

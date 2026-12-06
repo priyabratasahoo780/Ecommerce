@@ -47,14 +47,14 @@ export default async function OrderSuccessPage({
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                   Status: Pending
                 </span>
-                <span className="text-xs text-slate-500">Placed {placedDate}</span>
+                <span className="text-xs text-stone-500">Placed {placedDate}</span>
               </div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="text-2xl font-bold text-coffee-950">
                 Order Placed Successfully!
               </h1>
-              <p className="text-sm text-slate-600 mt-0.5">
+              <p className="text-sm text-stone-600 mt-0.5">
                 Order Number:{" "}
-                <span className="font-mono font-bold text-slate-900">
+                <span className="font-mono font-bold text-coffee-950">
                   {order.orderNumber}
                 </span>
               </p>
@@ -67,7 +67,7 @@ export default async function OrderSuccessPage({
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
               Step 1 · Done
             </p>
-            <p className="text-xs font-bold text-slate-900 mt-0.5">
+            <p className="text-xs font-bold text-coffee-950 mt-0.5">
               Order Placed
             </p>
           </div>
@@ -75,15 +75,15 @@ export default async function OrderSuccessPage({
             <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
               Step 2 · Next
             </p>
-            <p className="text-xs font-bold text-slate-900 mt-0.5">
+            <p className="text-xs font-bold text-coffee-950 mt-0.5">
               Store Confirmation
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2.5">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-coffee-200 bg-white/70 px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
               Step 3
             </p>
-            <p className="text-xs font-bold text-slate-700 mt-0.5">
+            <p className="text-xs font-bold text-coffee-800 mt-0.5">
               Pay on Delivery
             </p>
           </div>
@@ -91,7 +91,7 @@ export default async function OrderSuccessPage({
       </div>
 
       <div className="p-6 sm:p-8 space-y-6">
-        <div className="rounded-xl bg-slate-50 border border-slate-200 divide-y divide-slate-200">
+        <div className="rounded-xl bg-coffee-50 border border-coffee-200 divide-y divide-coffee-200">
           <div className="p-4 space-y-3">
             {order.items.map((item, i) => (
               <div
@@ -99,7 +99,7 @@ export default async function OrderSuccessPage({
                 className="flex items-center justify-between gap-3 text-sm"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-lg border border-slate-200 bg-white overflow-hidden shrink-0">
+                  <div className="w-12 h-12 rounded-lg border border-coffee-200 bg-white overflow-hidden shrink-0">
                     
                     <img
                       src={item.image || "/images/logo.svg"}
@@ -108,15 +108,15 @@ export default async function OrderSuccessPage({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 truncate">
+                    <p className="font-semibold text-coffee-950 truncate">
                       {item.name}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       {item.variant} · Qty {item.quantity} × ${item.price.toFixed(2)}
                     </p>
                   </div>
                 </div>
-                <span className="font-bold text-slate-900 tabular-nums shrink-0">
+                <span className="font-bold text-coffee-950 tabular-nums shrink-0">
                   ${(item.price * item.quantity).toFixed(2)}
                 </span>
               </div>
@@ -124,15 +124,15 @@ export default async function OrderSuccessPage({
           </div>
 
           <div className="p-4 space-y-1.5 text-sm bg-white/60">
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-stone-600">
               <span>Subtotal</span>
-              <span className="font-semibold text-slate-900 tabular-nums">
+              <span className="font-semibold text-coffee-950 tabular-nums">
                 ${order.subtotal.toFixed(2)}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-stone-600">
               <span>Shipping</span>
-              <span className="font-semibold text-slate-900 tabular-nums">
+              <span className="font-semibold text-coffee-950 tabular-nums">
                 {order.shippingFee === 0 ? (
                   <span className="text-emerald-600">Free</span>
                 ) : (
@@ -140,7 +140,7 @@ export default async function OrderSuccessPage({
                 )}
               </span>
             </div>
-            <div className="pt-2 border-t border-slate-200 flex justify-between text-base font-extrabold text-slate-900 tabular-nums">
+            <div className="pt-2 border-t border-coffee-200 flex justify-between text-base font-extrabold text-coffee-950 tabular-nums">
               <span>Total (Cash on Delivery)</span>
               <span>${order.total.toFixed(2)}</span>
             </div>
@@ -148,11 +148,11 @@ export default async function OrderSuccessPage({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
-            <p className="font-bold uppercase tracking-wider text-slate-400 text-[10px]">
+          <div className="rounded-xl border border-coffee-200 p-4 text-xs text-stone-600 space-y-1">
+            <p className="font-bold uppercase tracking-wider text-stone-400 text-[10px]">
               Shipping Address
             </p>
-            <p className="font-semibold text-slate-900 text-sm">
+            <p className="font-semibold text-coffee-950 text-sm">
               {order.shippingAddress.fullName}
             </p>
             <p>{order.shippingAddress.phone}</p>
@@ -162,17 +162,17 @@ export default async function OrderSuccessPage({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
-            <p className="font-bold uppercase tracking-wider text-slate-400 text-[10px]">
+          <div className="rounded-xl border border-coffee-200 p-4 text-xs text-stone-600 space-y-1">
+            <p className="font-bold uppercase tracking-wider text-stone-400 text-[10px]">
               Payment & Delivery
             </p>
-            <p className="font-semibold text-slate-900 text-sm">
+            <p className="font-semibold text-coffee-950 text-sm">
               Cash on Delivery ({order.paymentMethod})
             </p>
             <p>
-              Pay <span className="font-bold text-slate-900">${order.total.toFixed(2)}</span> upon delivery.
+              Pay <span className="font-bold text-coffee-950">${order.total.toFixed(2)}</span> upon delivery.
             </p>
-            <p className="text-slate-500">
+            <p className="text-stone-500">
               You can cancel this order anytime before it is confirmed or shipped.
             </p>
           </div>
@@ -181,13 +181,13 @@ export default async function OrderSuccessPage({
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href={`/orders/${order.id}`}
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition"
+            className="px-5 py-2.5 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-sm font-semibold shadow-xs transition"
           >
             Track & Manage Order →
           </Link>
           <Link
             href="/products"
-            className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition"
+            className="px-5 py-2.5 rounded-xl border border-coffee-300 bg-white hover:bg-coffee-50 text-coffee-800 text-sm font-semibold transition"
           >
             Continue Shopping
           </Link>

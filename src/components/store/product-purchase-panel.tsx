@@ -63,7 +63,7 @@ export default function ProductPurchasePanel({
       
       {variants.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
             Select Variant
           </p>
           <div className="flex flex-wrap gap-2">
@@ -77,8 +77,8 @@ export default function ProductPurchasePanel({
                   onClick={() => setSelectedVariant(variant)}
                   className={`px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                     selected
-                      ? "bg-blue-600 text-white border-blue-600 shadow-xs ring-2 ring-blue-600/20"
-                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                      ? "bg-coffee-700 text-white border-coffee-700 shadow-xs ring-2 ring-coffee-700/20"
+                      : "bg-white text-coffee-800 border-coffee-300 hover:bg-coffee-50"
                   }`}
                 >
                   {variant}
@@ -90,17 +90,17 @@ export default function ProductPurchasePanel({
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="inline-flex items-center self-start sm:self-auto rounded-xl border border-slate-300 bg-white">
+        <div className="inline-flex items-center self-start sm:self-auto rounded-xl border border-coffee-300 bg-white">
           <button
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             disabled={outOfStock || quantity <= 1}
             aria-label="Decrease quantity"
-            className="px-3.5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 rounded-l-xl disabled:opacity-40 cursor-pointer"
+            className="px-3.5 py-2.5 text-sm font-bold text-coffee-800 hover:bg-coffee-50 rounded-l-xl disabled:opacity-40 cursor-pointer"
           >
             −
           </button>
-          <span className="px-4 py-2.5 text-sm font-bold text-slate-900 min-w-[2.5rem] text-center tabular-nums">
+          <span className="px-4 py-2.5 text-sm font-bold text-coffee-950 min-w-[2.5rem] text-center tabular-nums">
             {quantity}
           </span>
           <button
@@ -108,7 +108,7 @@ export default function ProductPurchasePanel({
             onClick={() => setQuantity((q) => Math.min(stock, q + 1))}
             disabled={outOfStock || quantity >= stock}
             aria-label="Increase quantity"
-            className="px-3.5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 rounded-r-xl disabled:opacity-40 cursor-pointer"
+            className="px-3.5 py-2.5 text-sm font-bold text-coffee-800 hover:bg-coffee-50 rounded-r-xl disabled:opacity-40 cursor-pointer"
           >
             +
           </button>
@@ -122,7 +122,7 @@ export default function ProductPurchasePanel({
             className={`flex-1 py-2.5 px-4 sm:px-5 rounded-xl text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               added
                 ? "bg-emerald-600 text-white"
-                : "bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                : "bg-coffee-700 hover:bg-coffee-800 text-white shadow-xs"
             }`}
           >
             {outOfStock
@@ -138,7 +138,7 @@ export default function ProductPurchasePanel({
             type="button"
             onClick={() => void handleAdd(true)}
             disabled={outOfStock || busy}
-            className="flex-1 sm:flex-initial py-2.5 px-4 sm:px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 sm:flex-initial py-2.5 px-4 sm:px-5 rounded-xl bg-coffee-950 hover:bg-coffee-900 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Buy Now
           </button>

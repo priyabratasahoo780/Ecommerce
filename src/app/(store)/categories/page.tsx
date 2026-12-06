@@ -10,12 +10,12 @@ export default async function CategoriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-coffee-200/80 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-coffee-950">
             Product Categories
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-stone-500">
             Explore {categories.length} departments and {totalProducts} curated
             products.
           </p>
@@ -23,7 +23,7 @@ export default async function CategoriesPage() {
 
         <Link
           href="/products"
-          className="text-xs font-semibold text-blue-600 hover:underline"
+          className="text-xs font-semibold text-coffee-700 hover:underline"
         >
           View all products →
         </Link>

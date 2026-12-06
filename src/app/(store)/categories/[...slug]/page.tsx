@@ -45,8 +45,8 @@ export default async function CategoryCatchAllPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link href="/categories" className="text-blue-600 hover:underline font-medium">
+      <div className="flex items-center gap-2 text-xs text-stone-500">
+        <Link href="/categories" className="text-coffee-700 hover:underline font-medium">
           Categories
         </Link>
         <span>/</span>
@@ -54,8 +54,8 @@ export default async function CategoryCatchAllPage({
           href={`/categories/${encodeURIComponent(category)}`}
           className={
             subCategory
-              ? "text-blue-600 hover:underline font-medium"
-              : "font-semibold text-slate-700"
+              ? "text-coffee-700 hover:underline font-medium"
+              : "font-semibold text-coffee-800"
           }
         >
           {category}
@@ -63,28 +63,28 @@ export default async function CategoryCatchAllPage({
         {subCategory && (
           <>
             <span>/</span>
-            <span className="font-semibold text-slate-700">
+            <span className="font-semibold text-coffee-800">
               {formatSlugLabel(subCategory)}
             </span>
           </>
         )}
       </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-coffee-200/80 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-coffee-950">
             {subCategory
               ? `${category} — ${formatSlugLabel(subCategory)}`
               : category}
           </h1>
-          <p className="text-sm text-slate-500 tabular-nums">
+          <p className="text-sm text-stone-500 tabular-nums">
             {total} product{total === 1 ? "" : "s"} found
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div className="h-9 w-36 rounded-xl bg-slate-100 animate-pulse" />
+            <div className="h-9 w-36 rounded-xl bg-coffee-100 animate-pulse" />
           }
         >
           <ProductSortSelect currentSort={sort} />
@@ -97,8 +97,8 @@ export default async function CategoryCatchAllPage({
             href={`/categories/${encodeURIComponent(category)}`}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
               !subCategory
-                ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                ? "bg-coffee-700 text-white border-coffee-700 shadow-2xs"
+                : "bg-white text-stone-600 border-coffee-200 hover:bg-coffee-50"
             }`}
           >
             All {category}
@@ -111,8 +111,8 @@ export default async function CategoryCatchAllPage({
                 href={`/categories/${encodeURIComponent(category)}/${encodeURIComponent(sub)}`}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
                   active
-                    ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-coffee-700 text-white border-coffee-700 shadow-2xs"
+                    : "bg-white text-stone-600 border-coffee-200 hover:bg-coffee-100 hover:text-coffee-800"
                 }`}
               >
                 {formatSlugLabel(sub)}
@@ -129,13 +129,13 @@ export default async function CategoryCatchAllPage({
           ))}
         </div>
       ) : (
-        <div className="p-10 text-center border border-dashed border-slate-300 rounded-2xl bg-white space-y-3">
-          <p className="text-base font-bold text-slate-900">
+        <div className="p-10 text-center border border-dashed border-coffee-300 rounded-2xl bg-white space-y-3">
+          <p className="text-base font-bold text-coffee-950">
             No products in this category yet
           </p>
           <Link
             href="/categories"
-            className="inline-block px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold"
+            className="inline-block px-4 py-2 rounded-xl bg-coffee-700 text-white text-xs font-semibold"
           >
             ← Back to Categories
           </Link>
@@ -143,15 +143,15 @@ export default async function CategoryCatchAllPage({
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-          <p className="text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-4 border-t border-coffee-200">
+          <p className="text-xs text-stone-500">
             Page {page} of {totalPages}
           </p>
           <div className="flex items-center gap-2">
             {page > 1 && (
               <Link
                 href={`${basePath}?sort=${encodeURIComponent(sort)}&page=${page - 1}`}
-                className="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                className="px-3.5 py-1.5 rounded-xl border border-coffee-300 bg-white text-xs font-semibold"
               >
                 ← Previous
               </Link>
@@ -159,7 +159,7 @@ export default async function CategoryCatchAllPage({
             {page < totalPages && (
               <Link
                 href={`${basePath}?sort=${encodeURIComponent(sort)}&page=${page + 1}`}
-                className="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                className="px-3.5 py-1.5 rounded-xl border border-coffee-300 bg-white text-xs font-semibold"
               >
                 Next →
               </Link>

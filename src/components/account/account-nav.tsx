@@ -34,8 +34,8 @@ export function AccountNav({ isAdmin }: AccountNavProps) {
             aria-current={active ? "page" : undefined}
             className={`px-3 py-2 rounded-xl text-sm transition ${
               active
-                ? "bg-blue-50 text-blue-700 font-semibold border border-blue-100"
-                : "font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+                ? "bg-coffee-100 text-coffee-800 font-semibold border border-coffee-200"
+                : "font-medium text-coffee-800 hover:bg-coffee-100 hover:text-coffee-950 border border-transparent"
             }`}
           >
             {item.label}
@@ -46,7 +46,7 @@ export function AccountNav({ isAdmin }: AccountNavProps) {
       {isAdmin && (
         <Link
           href="/admin"
-          className="lg:mt-2 px-3 py-2 rounded-xl text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition"
+          className="lg:mt-2 px-3 py-2 rounded-xl text-sm font-bold text-coffee-800 bg-coffee-100 hover:bg-coffee-200 transition"
         >
           Admin Panel →
         </Link>

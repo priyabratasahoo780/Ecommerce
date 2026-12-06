@@ -21,14 +21,14 @@ const POLICIES = [
 export default function TermsPage() {
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200/80 pb-5">
-        <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-bold uppercase tracking-wider mb-2">
+      <div className="border-b border-coffee-200/80 pb-5">
+        <span className="inline-block px-2.5 py-0.5 rounded-full bg-coffee-100 text-coffee-800 border border-coffee-200 text-[11px] font-bold uppercase tracking-wider mb-2">
           Store Policies
         </span>
-        <h1 className="text-3xl font-bold text-slate-900">
+        <h1 className="text-3xl font-bold text-coffee-950">
           Terms &amp; Conditions
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-stone-500 text-sm mt-1">
           Clear policies covering Cash on Delivery fulfillment, cancellations, 7-day returns, and verified buyer reviews.
         </p>
       </div>
@@ -38,16 +38,16 @@ export default function TermsPage() {
           {POLICIES.map((policy) => (
             <section
               key={policy.num}
-              className="p-6 border border-slate-200/80 rounded-2xl bg-white shadow-xs flex items-start gap-4"
+              className="p-6 border border-coffee-200/80 rounded-2xl bg-white shadow-xs flex items-start gap-4"
             >
-              <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 text-xs font-extrabold tabular-nums shrink-0">
+              <span className="px-2.5 py-1 rounded-lg bg-coffee-100 text-coffee-800 border border-coffee-200 text-xs font-extrabold tabular-nums shrink-0">
                 {policy.num}
               </span>
               <div className="space-y-1.5">
-                <h2 className="font-bold text-slate-900 text-base">
+                <h2 className="font-bold text-coffee-950 text-base">
                   {policy.title}
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-stone-600 leading-relaxed">
                   {policy.body}
                 </p>
               </div>
@@ -55,21 +55,21 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <aside className="lg:col-span-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-slate-900">Need Help?</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
+        <aside className="lg:col-span-4 rounded-2xl border border-coffee-200/80 bg-white p-6 shadow-xs space-y-4">
+          <h2 className="text-base font-bold text-coffee-950">Need Help?</h2>
+          <p className="text-xs text-stone-600 leading-relaxed">
             You can track orders, cancel unshipped purchases, or request returns right from your account dashboard.
           </p>
           <div className="flex flex-col gap-2">
             <Link
               href="/orders"
-              className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold text-center transition"
+              className="w-full py-2.5 px-4 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-xs font-semibold text-center transition"
             >
               Manage My Orders
             </Link>
             <Link
               href="/contact"
-              className="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold text-center transition"
+              className="w-full py-2.5 px-4 rounded-xl border border-coffee-200 hover:bg-coffee-50 text-coffee-800 text-xs font-semibold text-center transition"
             >
               Contact Support
             </Link>

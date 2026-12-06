@@ -12,16 +12,16 @@ export default async function AccountLayout({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside className="lg:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs space-y-4">
-          <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">
+        <aside className="lg:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-coffee-200/80 bg-white p-4 shadow-xs space-y-4">
+          <div className="flex items-center gap-3 pb-3 border-b border-coffee-100">
+            <div className="w-10 h-10 rounded-full bg-coffee-700 text-white font-bold flex items-center justify-center shrink-0">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900 truncate">
+              <p className="text-sm font-bold text-coffee-950 truncate">
                 {user.name}
               </p>
-              <p className="text-xs text-slate-500 truncate">{user.email}</p>
+              <p className="text-xs text-stone-500 truncate">{user.email}</p>
             </div>
           </div>
 

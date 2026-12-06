@@ -97,7 +97,7 @@ export default function RegisterForm() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="name" className="block text-sm font-medium text-coffee-800">
             Full name
           </label>
           <input
@@ -111,7 +111,7 @@ export default function RegisterForm() {
             placeholder="Jane Doe"
             aria-invalid={Boolean(fieldErrors.name?.[0])}
             aria-describedby={fieldErrors.name?.[0] ? "reg-name-err" : undefined}
-            className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:border-blue-600 focus:ring-blue-600/20"
+            className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2.5 text-sm text-coffee-950 focus:outline-none focus:ring-2 focus:border-coffee-700 focus:ring-coffee-700/20"
           />
           {fieldErrors.name?.[0] && (
             <p id="reg-name-err" className="text-xs text-red-600 font-medium">
@@ -121,7 +121,7 @@ export default function RegisterForm() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="email" className="block text-sm font-medium text-coffee-800">
             Email address
           </label>
           <input
@@ -135,7 +135,7 @@ export default function RegisterForm() {
             placeholder="you@example.com"
             aria-invalid={Boolean(fieldErrors.email?.[0])}
             aria-describedby={fieldErrors.email?.[0] ? "reg-email-err" : undefined}
-            className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:border-blue-600 focus:ring-blue-600/20"
+            className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2.5 text-sm text-coffee-950 focus:outline-none focus:ring-2 focus:border-coffee-700 focus:ring-coffee-700/20"
           />
           {fieldErrors.email?.[0] && (
             <p id="reg-email-err" className="text-xs text-red-600 font-medium">
@@ -156,7 +156,7 @@ export default function RegisterForm() {
             error={fieldErrors.password?.[0]}
             disabled={loading}
           />
-          <ul className="grid grid-cols-1 gap-1 text-xs text-gray-500">
+          <ul className="grid grid-cols-1 gap-1 text-xs text-stone-500">
             <li className={checks.minLength ? "text-emerald-700 font-medium" : ""}>
               {checks.minLength ? "✓" : "•"} At least 8 characters
             </li>
@@ -184,13 +184,13 @@ export default function RegisterForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-sm font-semibold shadow-xs transition disabled:opacity-60 cursor-pointer"
         >
           {loading ? "Creating account..." : "Create Account"}
         </button>
       </form>
 
-      <div className="pt-2 border-t border-gray-100 text-center text-sm text-gray-500">
+      <div className="pt-2 border-t border-coffee-100 text-center text-sm text-stone-500">
         Already have an account?{" "}
         <Link
           href={
@@ -198,7 +198,7 @@ export default function RegisterForm() {
               ? `/login?callbackUrl=${encodeURIComponent(callbackParam)}`
               : "/login"
           }
-          className="font-semibold text-blue-600 hover:underline"
+          className="font-semibold text-coffee-700 hover:underline"
         >
           Sign in
         </Link>

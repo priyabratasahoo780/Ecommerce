@@ -3,6 +3,18 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-coffee-50: #faf6f1;
+  --color-coffee-100: #f3eae0;
+  --color-coffee-200: #e6d5c3;
+  --color-coffee-300: #d2b69a;
+  --color-coffee-400: #b88c65;
+  --color-coffee-500: #9b6b43;
+  --color-coffee-600: #7c4f2d;
+  --color-coffee-700: #633d22;
+  --color-coffee-800: #4a2d19;
+  --color-coffee-900: #331e11;
+  --color-coffee-950: #1f1109;
 }
 
 html {
@@ -11,7 +23,7 @@ html {
 
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #faf6f1;
+  color: #231710;
   overflow-x: clip;
 }

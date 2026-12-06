@@ -75,16 +75,16 @@ export default function CheckoutForm({
 
   if (displayItems.length === 0) {
     return (
-      <div className="p-10 rounded-2xl border border-dashed border-slate-300 bg-white text-center space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">
+      <div className="p-10 rounded-2xl border border-dashed border-coffee-300 bg-white text-center space-y-3">
+        <h2 className="text-lg font-bold text-coffee-950">
           Your cart is empty
         </h2>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-stone-500">
           Add products to your cart before proceeding to checkout.
         </p>
         <Link
           href="/products"
-          className="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700"
+          className="inline-block px-5 py-2.5 rounded-xl bg-coffee-700 text-white text-sm font-semibold hover:bg-coffee-800"
         >
           Browse Products
         </Link>
@@ -98,14 +98,14 @@ export default function CheckoutForm({
       <form
         onSubmit={handleSubmit(onSubmit)}
         noValidate
-        className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs"
+        className="lg:col-span-7 rounded-2xl border border-coffee-200 bg-white p-6 space-y-4 shadow-xs"
       >
-        <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-slate-900">
+        <div className="border-b border-coffee-100 pb-3">
+          <h2 className="text-lg font-bold text-coffee-950">
             Delivery Address
           </h2>
-          <p className="text-xs text-slate-500">
-            Payment Method: <span className="font-semibold text-slate-700">Cash on Delivery (COD)</span>
+          <p className="text-xs text-stone-500">
+            Payment Method: <span className="font-semibold text-coffee-800">Cash on Delivery (COD)</span>
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function CheckoutForm({
         <div>
           <label
             htmlFor="checkout-fullName"
-            className="block text-xs font-semibold text-slate-700 mb-1"
+            className="block text-xs font-semibold text-coffee-800 mb-1"
           >
             Full Name
           </label>
@@ -131,7 +131,7 @@ export default function CheckoutForm({
             {...register("fullName")}
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? "err-fullName" : undefined}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+            className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.fullName && (
             <p id="err-fullName" className="text-xs text-rose-600 mt-1">
@@ -143,7 +143,7 @@ export default function CheckoutForm({
         <div>
           <label
             htmlFor="checkout-phone"
-            className="block text-xs font-semibold text-slate-700 mb-1"
+            className="block text-xs font-semibold text-coffee-800 mb-1"
           >
             Phone Number
           </label>
@@ -154,7 +154,7 @@ export default function CheckoutForm({
             placeholder="+91 98765 43210"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "err-phone" : undefined}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+            className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.phone && (
             <p id="err-phone" className="text-xs text-rose-600 mt-1">
@@ -166,7 +166,7 @@ export default function CheckoutForm({
         <div>
           <label
             htmlFor="checkout-addressLine"
-            className="block text-xs font-semibold text-slate-700 mb-1"
+            className="block text-xs font-semibold text-coffee-800 mb-1"
           >
             Address Line
           </label>
@@ -177,7 +177,7 @@ export default function CheckoutForm({
             placeholder="House / Flat, Street, Landmark"
             aria-invalid={Boolean(errors.addressLine)}
             aria-describedby={errors.addressLine ? "err-addressLine" : undefined}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+            className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.addressLine && (
             <p id="err-addressLine" className="text-xs text-rose-600 mt-1">
@@ -190,7 +190,7 @@ export default function CheckoutForm({
           <div>
             <label
               htmlFor="checkout-city"
-              className="block text-xs font-semibold text-slate-700 mb-1"
+              className="block text-xs font-semibold text-coffee-800 mb-1"
             >
               City
             </label>
@@ -200,7 +200,7 @@ export default function CheckoutForm({
               {...register("city")}
               aria-invalid={Boolean(errors.city)}
               aria-describedby={errors.city ? "err-city" : undefined}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.city && (
               <p id="err-city" className="text-xs text-rose-600 mt-1">
@@ -212,7 +212,7 @@ export default function CheckoutForm({
           <div>
             <label
               htmlFor="checkout-state"
-              className="block text-xs font-semibold text-slate-700 mb-1"
+              className="block text-xs font-semibold text-coffee-800 mb-1"
             >
               State
             </label>
@@ -222,7 +222,7 @@ export default function CheckoutForm({
               {...register("state")}
               aria-invalid={Boolean(errors.state)}
               aria-describedby={errors.state ? "err-state" : undefined}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.state && (
               <p id="err-state" className="text-xs text-rose-600 mt-1">
@@ -234,7 +234,7 @@ export default function CheckoutForm({
           <div>
             <label
               htmlFor="checkout-pincode"
-              className="block text-xs font-semibold text-slate-700 mb-1"
+              className="block text-xs font-semibold text-coffee-800 mb-1"
             >
               Pincode
             </label>
@@ -244,7 +244,7 @@ export default function CheckoutForm({
               {...register("pincode")}
               aria-invalid={Boolean(errors.pincode)}
               aria-describedby={errors.pincode ? "err-pincode" : undefined}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.pincode && (
               <p id="err-pincode" className="text-xs text-rose-600 mt-1">
@@ -257,7 +257,7 @@ export default function CheckoutForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-xs transition disabled:opacity-60 cursor-pointer"
+          className="w-full py-3 px-4 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-sm font-bold shadow-xs transition disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting
             ? "Placing Order..."
@@ -265,39 +265,39 @@ export default function CheckoutForm({
         </button>
       </form>
 
-      <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
-        <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
-        <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+      <div className="lg:col-span-5 rounded-2xl border border-coffee-200 bg-white p-6 space-y-4 shadow-xs">
+        <h2 className="text-lg font-bold text-coffee-950">Order Summary</h2>
+        <div className="divide-y divide-coffee-100 max-h-72 overflow-y-auto">
           {displayItems.map((item) => (
             <div
               key={`${item.productId}-${item.variant}`}
               className="py-2.5 flex items-center justify-between gap-3 text-sm"
             >
               <div className="min-w-0">
-                <p className="font-semibold text-slate-900 truncate">
+                <p className="font-semibold text-coffee-950 truncate">
                   {item.name}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-stone-500">
                   {item.variant} • Qty {item.quantity}
                 </p>
               </div>
-              <span className="font-bold text-slate-900 shrink-0">
+              <span className="font-bold text-coffee-950 shrink-0">
                 ${(item.price * item.quantity).toFixed(2)}
               </span>
             </div>
           ))}
         </div>
 
-        <div className="pt-3 border-t border-slate-100 space-y-2 text-sm">
-          <div className="flex justify-between text-slate-600">
+        <div className="pt-3 border-t border-coffee-100 space-y-2 text-sm">
+          <div className="flex justify-between text-stone-600">
             <span>Subtotal</span>
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-coffee-950">
               ${subtotal.toFixed(2)}
             </span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-stone-600">
             <span>Shipping</span>
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-coffee-950">
               {shippingFee === 0 ? (
                 <span className="text-emerald-600">Free</span>
               ) : (
@@ -305,7 +305,7 @@ export default function CheckoutForm({
               )}
             </span>
           </div>
-          <div className="pt-2 border-t border-slate-100 flex justify-between text-base font-extrabold text-slate-900">
+          <div className="pt-2 border-t border-coffee-100 flex justify-between text-base font-extrabold text-coffee-950">
             <span>Total</span>
             <span>${total.toFixed(2)}</span>
           </div>

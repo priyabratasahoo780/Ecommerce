@@ -77,9 +77,9 @@ export default function UserOrderActions({
       {activeTarget && (
         <form
           onSubmit={handleConfirm}
-          className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3"
+          className="p-4 rounded-2xl border border-coffee-200 bg-coffee-50 space-y-3"
         >
-          <p className="text-xs font-bold text-slate-900">
+          <p className="text-xs font-bold text-coffee-950">
             Confirm {activeTarget === "CANCELLED" ? "Cancellation" : "Return Request"}
           </p>
 
@@ -92,7 +92,7 @@ export default function UserOrderActions({
           <div>
             <label
               htmlFor="order-action-reason"
-              className="block text-xs font-semibold text-slate-700 mb-1"
+              className="block text-xs font-semibold text-coffee-800 mb-1"
             >
               Reason (required)
             </label>
@@ -108,7 +108,7 @@ export default function UserOrderActions({
                   ? "Why are you cancelling this order?"
                   : "Why are you returning this item?"
               }
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-coffee-300 bg-white px-3 py-2 text-sm"
             />
           </div>
 
@@ -116,7 +116,7 @@ export default function UserOrderActions({
             <button
               type="submit"
               disabled={pending}
-              className="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+              className="px-4 py-1.5 rounded-xl bg-coffee-950 hover:bg-coffee-900 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
             >
               {pending ? "Submitting..." : "Confirm"}
             </button>
@@ -126,7 +126,7 @@ export default function UserOrderActions({
                 setActiveTarget(null);
                 setReason("");
               }}
-              className="px-4 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 cursor-pointer"
+              className="px-4 py-1.5 rounded-xl border border-coffee-300 bg-white text-xs font-semibold text-coffee-800 cursor-pointer"
             >
               Close
             </button>

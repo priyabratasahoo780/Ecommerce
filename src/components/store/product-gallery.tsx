@@ -302,8 +302,8 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                 aria-pressed={isActive}
                 className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl border bg-white overflow-hidden shrink-0 transition cursor-pointer ${
                   isActive
-                    ? "border-blue-600 ring-2 ring-blue-600/25 shadow-xs"
-                    : "border-slate-200 hover:border-blue-400 opacity-85 hover:opacity-100"
+                    ? "border-coffee-700 ring-2 ring-coffee-700/25 shadow-xs"
+                    : "border-coffee-200 hover:border-coffee-400 opacity-85 hover:opacity-100"
                 }`}
               >
                 <div
@@ -337,7 +337,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="absolute bottom-0 inset-x-0 bg-slate-900/65 text-white text-[9px] font-semibold text-center py-0.5 leading-none backdrop-blur-2xs">
+                <span className="absolute bottom-0 inset-x-0 bg-coffee-950/65 text-white text-[9px] font-semibold text-center py-0.5 leading-none backdrop-blur-2xs">
                   {frame.label}
                 </span>
               </button>
@@ -350,8 +350,8 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
             aria-pressed={spinMode}
             className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl border flex flex-col items-center justify-center gap-0.5 shrink-0 transition cursor-pointer ${
               spinMode
-                ? "border-indigo-600 bg-indigo-600 text-white shadow-xs ring-2 ring-indigo-600/25"
-                : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700"
+                ? "border-coffee-700 bg-coffee-700 text-white shadow-xs ring-2 ring-coffee-700/25"
+                : "border-coffee-200 bg-coffee-50 text-coffee-800 hover:border-coffee-400 hover:bg-coffee-100 hover:text-coffee-800"
             }`}
           >
             <span className="text-xs font-extrabold leading-none">360°</span>
@@ -371,9 +371,9 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
               if (!spinMode) setZoomHover(true);
             }}
             onMouseLeave={() => setZoomHover(false)}
-            className={`relative aspect-square rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs select-none ${
+            className={`relative aspect-square rounded-2xl border border-coffee-200 bg-white overflow-hidden shadow-xs select-none ${
               spinMode
-                ? "cursor-grab active:cursor-grabbing bg-gradient-to-b from-white to-slate-50"
+                ? "cursor-grab active:cursor-grabbing bg-gradient-to-b from-white to-coffee-50"
                 : "cursor-zoom-in"
             }`}
           >
@@ -401,8 +401,8 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
             </div>
 
             {typeof stock === "number" && stock <= 0 && (
-              <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
-                <span className="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+              <div className="absolute inset-0 bg-coffee-950/40 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
+                <span className="px-4 py-1.5 rounded-full bg-white text-coffee-950 text-xs font-bold uppercase tracking-wider shadow-sm">
                   Out of Stock
                 </span>
               </div>
@@ -417,8 +417,8 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                 }}
                 className={`pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs backdrop-blur-xs transition cursor-pointer ${
                   spinMode
-                    ? "bg-indigo-600 text-white"
-                    : "bg-white/90 text-slate-800 border border-slate-200 hover:bg-white"
+                    ? "bg-coffee-700 text-white"
+                    : "bg-white/90 text-coffee-900 border border-coffee-200 hover:bg-white"
                 }`}
               >
                 <span>↻</span>
@@ -433,7 +433,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                     setLightboxOpen(true);
                   }}
                   aria-label="Open fullscreen zoom"
-                  className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-slate-700 hover:bg-white text-[11px] font-semibold shadow-xs backdrop-blur-xs transition cursor-pointer"
+                  className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/90 border border-coffee-200 text-coffee-800 hover:bg-white text-[11px] font-semibold shadow-xs backdrop-blur-xs transition cursor-pointer"
                 >
                   Zoom ⤢
                 </button>
@@ -451,7 +451,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                     );
                   }}
                   aria-label="Previous product angle"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-xs transition cursor-pointer"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
                 >
                   ‹
                 </button>
@@ -462,7 +462,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                     selectThumbnail((activeFrameIndex + 1) % frames.length);
                   }}
                   aria-label="Next product angle"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-xs transition cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
                 >
                   ›
                 </button>
@@ -471,19 +471,19 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
 
             {spinMode ? (
               <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none">
-                <span className="px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs">
+                <span className="px-2.5 py-1 rounded-full bg-coffee-950/75 text-white text-[11px] font-semibold backdrop-blur-xs">
                   {getAngleLabel(normalizedDeg)} · {Math.round(normalizedDeg)}°
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-white/90 text-slate-700 text-[10px] font-semibold border border-slate-200">
+                <span className="px-2.5 py-1 rounded-full bg-white/90 text-coffee-800 text-[10px] font-semibold border border-coffee-200">
                   Drag left/right to rotate
                 </span>
               </div>
             ) : (
               <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none">
-                <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-slate-600 text-[10px] font-medium">
+                <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/90 border border-coffee-200 text-stone-600 text-[10px] font-medium">
                   Hover to zoom · Click to expand
                 </span>
-                <span className="ml-auto px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs tabular-nums">
+                <span className="ml-auto px-2.5 py-1 rounded-full bg-coffee-950/75 text-white text-[11px] font-semibold backdrop-blur-xs tabular-nums">
                   {activeFrame.label} ({activeFrameIndex + 1}/{frames.length})
                 </span>
               </div>
@@ -491,15 +491,15 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
           </div>
 
           {spinMode && (
-            <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-2.5">
+            <div className="rounded-xl border border-coffee-200 bg-coffee-100/70 p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-indigo-900 tabular-nums">
+                <span className="text-xs font-bold text-coffee-800 tabular-nums">
                   360° Turntable · {Math.round(normalizedDeg)}°
                 </span>
                 <button
                   type="button"
                   onClick={() => setAutoSpin((s) => !s)}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-100 text-[11px] font-bold transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-coffee-200 text-coffee-800 hover:bg-coffee-200 text-[11px] font-bold transition cursor-pointer"
                 >
                   {autoSpin ? "Pause ❚❚" : "Auto Spin ↻"}
                 </button>
@@ -515,7 +515,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                   setAutoSpin(false);
                   setAngleDeg(Number(e.target.value));
                 }}
-                className="w-full accent-indigo-600 cursor-pointer"
+                className="w-full accent-coffee-700 cursor-pointer"
               />
 
               <div className="grid grid-cols-4 gap-1.5">
@@ -527,7 +527,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                       setAutoSpin(false);
                       setAngleDeg(preset.deg);
                     }}
-                    className="py-1 rounded-lg bg-white border border-indigo-100 hover:border-indigo-400 text-[11px] font-semibold text-slate-700 transition cursor-pointer"
+                    className="py-1 rounded-lg bg-white border border-coffee-200 hover:border-coffee-400 text-[11px] font-semibold text-coffee-800 transition cursor-pointer"
                   >
                     {preset.label} ({preset.deg}°)
                   </button>
@@ -544,7 +544,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
           aria-modal="true"
           aria-label={`${name} fullscreen gallery`}
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex flex-col items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-coffee-950/90 backdrop-blur-xs flex flex-col items-center justify-center p-4"
         >
           <button
             type="button"
@@ -588,7 +588,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                 onClick={() => setSelectedIndex(idx)}
                 className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 transition cursor-pointer ${
                   idx === activeFrameIndex
-                    ? "border-blue-500 scale-105"
+                    ? "border-coffee-600 scale-105"
                     : "border-white/30 opacity-70 hover:opacity-100"
                 }`}
               >

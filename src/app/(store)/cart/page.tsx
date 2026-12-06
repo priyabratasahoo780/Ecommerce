@@ -23,35 +23,35 @@ export default function CartPage() {
   if (!hasHydrated) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="border-b border-slate-200 pb-4 flex justify-between items-end">
+        <div className="border-b border-coffee-200 pb-4 flex justify-between items-end">
           <div className="space-y-2">
-            <div className="h-7 w-40 rounded-lg bg-slate-200" />
-            <div className="h-4 w-28 rounded-lg bg-slate-100" />
+            <div className="h-7 w-40 rounded-lg bg-coffee-200" />
+            <div className="h-4 w-28 rounded-lg bg-coffee-100" />
           </div>
-          <div className="h-4 w-28 rounded-lg bg-slate-100" />
+          <div className="h-4 w-28 rounded-lg bg-coffee-100" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-3">
             {[1, 2].map((n) => (
               <div
                 key={n}
-                className="p-4 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-4"
+                className="p-4 rounded-2xl border border-coffee-200 bg-white flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-20 h-20 rounded-xl bg-slate-200" />
+                  <div className="w-20 h-20 rounded-xl bg-coffee-200" />
                   <div className="space-y-2">
-                    <div className="h-4 w-44 rounded bg-slate-200" />
-                    <div className="h-3 w-24 rounded bg-slate-100" />
+                    <div className="h-4 w-44 rounded bg-coffee-200" />
+                    <div className="h-3 w-24 rounded bg-coffee-100" />
                   </div>
                 </div>
-                <div className="h-8 w-24 rounded-xl bg-slate-200" />
+                <div className="h-8 w-24 rounded-xl bg-coffee-200" />
               </div>
             ))}
           </div>
-          <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-            <div className="h-6 w-36 rounded bg-slate-200" />
-            <div className="h-20 rounded-xl bg-slate-100" />
-            <div className="h-11 rounded-xl bg-slate-200" />
+          <div className="lg:col-span-4 rounded-2xl border border-coffee-200 bg-white p-6 space-y-4">
+            <div className="h-6 w-36 rounded bg-coffee-200" />
+            <div className="h-20 rounded-xl bg-coffee-100" />
+            <div className="h-11 rounded-xl bg-coffee-200" />
           </div>
         </div>
       </div>
@@ -93,17 +93,17 @@ export default function CartPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-coffee-200 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Shopping Cart</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-bold text-coffee-950">Shopping Cart</h1>
+          <p className="text-sm text-stone-500">
             {totalQuantity} item{totalQuantity === 1 ? "" : "s"} in your cart
           </p>
         </div>
 
         <Link
           href="/products"
-          className="text-xs font-semibold text-blue-600 hover:underline"
+          className="text-xs font-semibold text-coffee-700 hover:underline"
         >
           ← Continue Shopping
         </Link>
@@ -132,12 +132,12 @@ export default function CartPage() {
             {items.map((item) => (
               <div
                 key={`${item.productId}-${item.variant}`}
-                className="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
+                className="p-4 rounded-2xl border border-coffee-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <Link
                     href={`/products/${item.productId}`}
-                    className="w-20 h-20 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden shrink-0"
+                    className="w-20 h-20 rounded-xl bg-coffee-50 border border-coffee-200 overflow-hidden shrink-0"
                   >
                     <img
                       src={item.image || DEFAULT_PRODUCT_IMAGE}
@@ -148,31 +148,31 @@ export default function CartPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/products/${item.productId}`}
-                      className="text-sm font-bold text-slate-900 hover:text-blue-600 truncate block"
+                      className="text-sm font-bold text-coffee-950 hover:text-coffee-700 truncate block"
                     >
                       {item.name}
                     </Link>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-stone-500 mt-0.5">
                       Variant: <span className="font-semibold">{item.variant}</span>
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       ${item.price.toFixed(2)} each
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                  <div className="inline-flex items-center rounded-xl border border-slate-300 bg-slate-50">
+                  <div className="inline-flex items-center rounded-xl border border-coffee-300 bg-coffee-50">
                     <button
                       type="button"
                       onClick={() => void decreaseQty(item.productId, item.variant)}
                       disabled={item.quantity <= 1}
                       aria-label="Decrease quantity"
-                      className="px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200/70 rounded-l-xl disabled:opacity-40 cursor-pointer"
+                      className="px-2.5 py-1 text-sm font-bold text-coffee-800 hover:bg-coffee-200/70 rounded-l-xl disabled:opacity-40 cursor-pointer"
                     >
                       −
                     </button>
-                    <span className="px-3 py-1 text-xs font-bold text-slate-900">
+                    <span className="px-3 py-1 text-xs font-bold text-coffee-950">
                       {item.quantity}
                     </span>
                     <button
@@ -180,14 +180,14 @@ export default function CartPage() {
                       onClick={() => void increaseQty(item.productId, item.variant)}
                       disabled={item.quantity >= item.stock}
                       aria-label="Increase quantity"
-                      className="px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200/70 rounded-r-xl disabled:opacity-40 cursor-pointer"
+                      className="px-2.5 py-1 text-sm font-bold text-coffee-800 hover:bg-coffee-200/70 rounded-r-xl disabled:opacity-40 cursor-pointer"
                     >
                       +
                     </button>
                   </div>
 
                   <div className="text-right min-w-[76px]">
-                    <p className="text-sm font-extrabold text-slate-900">
+                    <p className="text-sm font-extrabold text-coffee-950">
                       ${(item.price * item.quantity).toFixed(2)}
                     </p>
                     <button
@@ -203,32 +203,32 @@ export default function CartPage() {
             ))}
           </div>
 
-          <div className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
-            <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
+          <div className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-coffee-200 bg-white p-6 space-y-4 shadow-xs">
+            <h2 className="text-lg font-bold text-coffee-950">Order Summary</h2>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-2">
+            <div className="rounded-xl bg-coffee-50 border border-coffee-200/80 p-3 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span
                   className={
                     subtotal >= FREE_SHIPPING_THRESHOLD
                       ? "text-emerald-700"
-                      : "text-blue-700"
+                      : "text-coffee-800"
                   }
                 >
                   {subtotal >= FREE_SHIPPING_THRESHOLD
                     ? "You unlocked FREE shipping!"
                     : `Add $${(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} more for free shipping`}
                 </span>
-                <span className="text-slate-500 tabular-nums">
+                <span className="text-stone-500 tabular-nums">
                   {shippingProgress}%
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-coffee-200 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     subtotal >= FREE_SHIPPING_THRESHOLD
                       ? "bg-emerald-500"
-                      : "bg-blue-600"
+                      : "bg-coffee-700"
                   }`}
                   style={{ width: `${shippingProgress}%` }}
                 />
@@ -236,15 +236,15 @@ export default function CartPage() {
             </div>
 
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>Subtotal ({totalQuantity} items)</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
+                <span className="font-semibold text-coffee-950 tabular-nums">
                   ${subtotal.toFixed(2)}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>Shipping</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
+                <span className="font-semibold text-coffee-950 tabular-nums">
                   {shippingFee === 0 ? (
                     <span className="text-emerald-600">Free</span>
                   ) : (
@@ -252,7 +252,7 @@ export default function CartPage() {
                   )}
                 </span>
               </div>
-              <div className="pt-3 border-t border-slate-100 flex justify-between text-base font-extrabold text-slate-900 tabular-nums">
+              <div className="pt-3 border-t border-coffee-100 flex justify-between text-base font-extrabold text-coffee-950 tabular-nums">
                 <span>Total</span>
                 <span>${total.toFixed(2)}</span>
               </div>
@@ -262,12 +262,12 @@ export default function CartPage() {
               type="button"
               disabled={checkingOut}
               onClick={() => void handleProceedToCheckout()}
-              className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-bold shadow-xs transition cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-coffee-700 hover:bg-coffee-800 disabled:opacity-60 text-white text-sm font-bold shadow-xs transition cursor-pointer"
             >
               {checkingOut ? "Preparing Checkout..." : "Proceed to Checkout →"}
             </button>
 
-            <p className="text-[11px] text-center text-slate-500">
+            <p className="text-[11px] text-center text-stone-500">
               Cash on Delivery available · 7-day easy returns
             </p>
           </div>

@@ -27,7 +27,7 @@ export function ProductSortSelect({ currentSort }: ProductSortSelectProps) {
     <div className="flex items-center gap-2">
       <label
         htmlFor="catalog-sort"
-        className="text-xs font-semibold text-slate-500 shrink-0"
+        className="text-xs font-semibold text-stone-500 shrink-0"
       >
         Sort by
       </label>
@@ -37,7 +37,7 @@ export function ProductSortSelect({ currentSort }: ProductSortSelectProps) {
         value={currentSort}
         onChange={(e) => handleSortChange(e.target.value)}
         aria-label="Sort products"
-        className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition cursor-pointer"
+        className="rounded-xl border border-coffee-200 bg-white px-3 py-2 text-xs font-semibold text-coffee-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700 transition cursor-pointer"
       >
         <option value="newest">Newest</option>
         <option value="price_asc">Price: Low to High</option>

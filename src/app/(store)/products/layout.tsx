@@ -22,11 +22,11 @@ export default async function ProductsLayout({
         <CollapsibleSidebar title="Filters & Categories">
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 animate-pulse">
-                <div className="h-4 w-28 bg-slate-200 rounded" />
-                <div className="h-9 bg-slate-100 rounded-xl" />
-                <div className="h-9 bg-slate-100 rounded-xl" />
-                <div className="h-9 bg-slate-100 rounded-xl" />
+              <div className="rounded-2xl border border-coffee-200 bg-white p-5 space-y-4 animate-pulse">
+                <div className="h-4 w-28 bg-coffee-200 rounded" />
+                <div className="h-9 bg-coffee-100 rounded-xl" />
+                <div className="h-9 bg-coffee-100 rounded-xl" />
+                <div className="h-9 bg-coffee-100 rounded-xl" />
               </div>
             }
           >

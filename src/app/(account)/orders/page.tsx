@@ -26,15 +26,15 @@ export default async function MyOrdersPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Orders</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-bold text-coffee-950">My Orders</h1>
+          <p className="text-sm text-stone-500">
             View your order history, status timeline, and manage cancellations or returns.
           </p>
         </div>
 
         <Link
           href="/products"
-          className="text-xs font-semibold text-blue-600 hover:underline"
+          className="text-xs font-semibold text-coffee-700 hover:underline"
         >
           Continue Shopping →
         </Link>
@@ -49,8 +49,8 @@ export default async function MyOrdersPage({
               href={tab.key === "ALL" ? "/orders" : `/orders?status=${tab.key}`}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
                 active
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  ? "bg-coffee-700 text-white border-coffee-700"
+                  : "bg-white text-stone-600 border-coffee-200 hover:bg-coffee-50"
               }`}
             >
               {tab.label}
@@ -60,14 +60,14 @@ export default async function MyOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="p-10 rounded-2xl border border-dashed border-slate-300 bg-white text-center space-y-3">
-          <p className="text-base font-bold text-slate-900">No orders found</p>
-          <p className="text-sm text-slate-500">
+        <div className="p-10 rounded-2xl border border-dashed border-coffee-300 bg-white text-center space-y-3">
+          <p className="text-base font-bold text-coffee-950">No orders found</p>
+          <p className="text-sm text-stone-500">
             Orders matching this filter will appear here.
           </p>
           <Link
             href="/products"
-            className="inline-block px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold"
+            className="inline-block px-4 py-2 rounded-xl bg-coffee-700 text-white text-xs font-semibold"
           >
             Explore Products
           </Link>
@@ -80,14 +80,14 @@ export default async function MyOrdersPage({
               <Link
                 key={order.id}
                 href={`/orders/${order.id}`}
-                className="block p-5 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm transition"
+                className="block p-5 rounded-2xl border border-coffee-200 bg-white hover:border-coffee-300 hover:shadow-sm transition"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="space-y-1">
-                    <p className="font-mono text-sm font-bold text-slate-900">
+                    <p className="font-mono text-sm font-bold text-coffee-950">
                       {order.orderNumber}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       {new Date(order.createdAt).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "short",
@@ -105,7 +105,7 @@ export default async function MyOrdersPage({
                     >
                       {order.status}
                     </span>
-                    <span className="text-base font-extrabold text-slate-900">
+                    <span className="text-base font-extrabold text-coffee-950">
                       ${order.total.toFixed(2)}
                     </span>
                   </div>

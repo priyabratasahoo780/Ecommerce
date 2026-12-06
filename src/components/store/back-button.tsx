@@ -9,7 +9,7 @@ export default function BackButton({ label = "← Back" }: { label?: string }) {
     <button
       type="button"
       onClick={() => router.back()}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-300 text-xs font-semibold rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-coffee-300 text-xs font-semibold rounded-lg text-coffee-800 bg-white hover:bg-coffee-50 transition"
     >
       {label}
     </button>

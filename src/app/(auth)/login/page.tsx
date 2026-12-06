@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="py-16 text-center text-sm text-slate-500">
+        <div className="py-16 text-center text-sm text-stone-500">
           Loading sign in...
         </div>
       }

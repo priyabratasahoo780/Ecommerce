@@ -40,19 +40,19 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 min-w-0">
-          <Link href="/products" className="text-blue-600 hover:underline font-medium">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 min-w-0">
+          <Link href="/products" className="text-coffee-700 hover:underline font-medium">
             Products
           </Link>
           <span>/</span>
           <Link
             href={`/categories/${encodeURIComponent(product.category)}`}
-            className="text-blue-600 hover:underline font-medium"
+            className="text-coffee-700 hover:underline font-medium"
           >
             {product.category}
           </Link>
           <span>/</span>
-          <span className="text-slate-700 font-semibold truncate max-w-[140px] sm:max-w-[260px]">
+          <span className="text-coffee-800 font-semibold truncate max-w-[140px] sm:max-w-[260px]">
             {product.name}
           </span>
         </div>
@@ -69,22 +69,22 @@ export default async function ProductDetailPage({ params }: Props) {
           />
         </div>
 
-        <div className="md:col-span-6 space-y-5 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs">
+        <div className="md:col-span-6 space-y-5 bg-white border border-coffee-200/80 rounded-2xl p-6 shadow-xs">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/categories/${encodeURIComponent(product.category)}`}
-                className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200"
+                className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-coffee-100 text-coffee-800 border border-coffee-200"
               >
                 {product.category}
               </Link>
               <Link
                 href={`/categories/${encodeURIComponent(product.category)}/${encodeURIComponent(product.subCategory)}`}
-                className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700"
+                className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-coffee-100 text-coffee-800"
               >
                 {product.subCategory}
               </Link>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-coffee-100 text-coffee-800">
                 {product.brand}
               </span>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
@@ -93,16 +93,16 @@ export default async function ProductDetailPage({ params }: Props) {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold text-coffee-950">
               {product.name}
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {product.description}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-3xl font-extrabold text-slate-900">
+          <div className="p-4 rounded-xl bg-coffee-50 border border-coffee-200 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-3xl font-extrabold text-coffee-950">
               ${product.price.toFixed(2)}
             </span>
 
@@ -129,25 +129,25 @@ export default async function ProductDetailPage({ params }: Props) {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5">
+            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
               <span className="text-emerald-600 text-base shrink-0">✓</span>
               <div>
-                <p className="text-xs font-bold text-slate-900">Free Shipping</p>
-                <p className="text-[11px] text-slate-500">Orders over $50</p>
+                <p className="text-xs font-bold text-coffee-950">Free Shipping</p>
+                <p className="text-[11px] text-stone-500">Orders over $50</p>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5">
-              <span className="text-blue-600 text-base shrink-0">💵</span>
+            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
+              <span className="text-coffee-700 text-base shrink-0">💵</span>
               <div>
-                <p className="text-xs font-bold text-slate-900">Cash on Delivery</p>
-                <p className="text-[11px] text-slate-500">Pay at your door</p>
+                <p className="text-xs font-bold text-coffee-950">Cash on Delivery</p>
+                <p className="text-[11px] text-stone-500">Pay at your door</p>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5">
-              <span className="text-indigo-600 text-base shrink-0">↺</span>
+            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
+              <span className="text-coffee-700 text-base shrink-0">↺</span>
               <div>
-                <p className="text-xs font-bold text-slate-900">Easy Returns</p>
-                <p className="text-[11px] text-slate-500">On delivered items</p>
+                <p className="text-xs font-bold text-coffee-950">Easy Returns</p>
+                <p className="text-[11px] text-stone-500">On delivered items</p>
               </div>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
       <Suspense
         fallback={
-          <div className="p-6 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500">
+          <div className="p-6 rounded-2xl border border-coffee-200 bg-white text-sm text-stone-500">
             Loading verified customer reviews...
           </div>
         }
@@ -170,7 +170,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
       <Suspense
         fallback={
-          <div className="p-6 rounded-2xl border border-slate-200 bg-white text-sm text-slate-500">
+          <div className="p-6 rounded-2xl border border-coffee-200 bg-white text-sm text-stone-500">
             Loading related products...
           </div>
         }

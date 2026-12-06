@@ -27,7 +27,7 @@ export default function WishlistToggleButton({
         className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border text-sm font-semibold transition cursor-pointer ${
           active
             ? "border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100"
-            : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            : "border-coffee-300 bg-white text-coffee-800 hover:bg-coffee-50"
         }`}
       >
         <svg
@@ -57,7 +57,7 @@ export default function WishlistToggleButton({
       className={`p-2 rounded-full border shadow-xs transition cursor-pointer ${
         active
           ? "bg-rose-50 border-rose-200 text-rose-600"
-          : "bg-white/90 border-slate-200 text-slate-500 hover:text-rose-600"
+          : "bg-white/90 border-coffee-200 text-stone-500 hover:text-rose-600"
       }`}
     >
       <svg

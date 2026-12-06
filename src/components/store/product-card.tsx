@@ -33,9 +33,9 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
   }
 
   return (
-    <div className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-300 transition-all duration-200">
+    <div className="group flex flex-col justify-between rounded-2xl border border-coffee-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-coffee-300 transition-all duration-200">
       <div>
-        <div className="relative aspect-[4/3] bg-slate-50 overflow-hidden">
+        <div className="relative aspect-[4/3] bg-coffee-50 overflow-hidden">
           <Link href={`/products/${product.id}`} className="block w-full h-full">
             
             <img
@@ -51,11 +51,11 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
           </div>
 
           {outOfStock ? (
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/85 text-white shadow-xs backdrop-blur-xs">
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coffee-950/85 text-white shadow-xs backdrop-blur-xs">
               Out of Stock
             </span>
           ) : product.isFeatured ? (
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-600 text-white shadow-xs">
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coffee-700 text-white shadow-xs">
               Featured
             </span>
           ) : null}
@@ -75,7 +75,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <Link
               href={`/products?category=${encodeURIComponent(product.category)}`}
-              className="font-semibold uppercase tracking-wide text-blue-600 hover:underline truncate"
+              className="font-semibold uppercase tracking-wide text-coffee-700 hover:underline truncate"
             >
               {product.category}
             </Link>
@@ -84,27 +84,27 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
                 ★ {product.rating.toFixed(1)} ({product.numReviews})
               </span>
             ) : (
-              <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold shrink-0 text-[10px]">
+              <span className="px-1.5 py-0.5 rounded-md bg-coffee-100 text-stone-600 font-semibold shrink-0 text-[10px]">
                 New
               </span>
             )}
           </div>
 
           <Link href={`/products/${product.id}`} className="block">
-            <h3 className="text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-blue-600 transition-colors">
+            <h3 className="text-sm font-bold text-coffee-950 line-clamp-1 group-hover:text-coffee-700 transition-colors">
               {product.name}
             </h3>
           </Link>
 
-          <p className="text-xs text-slate-500 line-clamp-2 min-h-[2rem]">
+          <p className="text-xs text-stone-500 line-clamp-2 min-h-[2rem]">
             {product.description}
           </p>
         </div>
       </div>
 
-      <div className="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3">
+      <div className="px-4 pb-4 pt-3 border-t border-coffee-100 space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-base font-extrabold text-slate-900 tabular-nums">
+          <span className="text-base font-extrabold text-coffee-950 tabular-nums">
             ${product.price.toFixed(2)}
           </span>
           <span
@@ -132,7 +132,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
             className={`py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               added
                 ? "bg-emerald-600 text-white"
-                : "bg-slate-900 hover:bg-slate-800 text-white"
+                : "bg-coffee-950 hover:bg-coffee-900 text-white"
             }`}
           >
             {outOfStock
@@ -146,7 +146,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
 
           <Link
             href={`/products/${product.id}`}
-            className="text-center py-1.5 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+            className="text-center py-1.5 px-3 rounded-lg bg-coffee-700 hover:bg-coffee-800 text-white text-xs font-semibold transition"
           >
             Details
           </Link>

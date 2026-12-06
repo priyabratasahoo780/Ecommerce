@@ -45,10 +45,10 @@ export default function WishlistPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-coffee-200 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Wishlist</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-bold text-coffee-950">My Wishlist</h1>
+          <p className="text-sm text-stone-500">
             {!hasHydrated
               ? "Loading your saved products..."
               : `${productIds.length} saved product${productIds.length === 1 ? "" : "s"}`}
@@ -57,7 +57,7 @@ export default function WishlistPage() {
 
         <Link
           href="/products"
-          className="text-xs font-semibold text-blue-600 hover:underline"
+          className="text-xs font-semibold text-coffee-700 hover:underline"
         >
           Browse More Products →
         </Link>
@@ -68,16 +68,16 @@ export default function WishlistPage() {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
+              className="rounded-2xl border border-coffee-200 bg-white overflow-hidden"
             >
-              <div className="aspect-[4/3] bg-slate-200" />
+              <div className="aspect-[4/3] bg-coffee-200" />
               <div className="p-4 space-y-2.5">
-                <div className="h-3 w-20 rounded bg-slate-200" />
-                <div className="h-4 w-3/4 rounded bg-slate-200" />
-                <div className="h-3 w-full rounded bg-slate-100" />
+                <div className="h-3 w-20 rounded bg-coffee-200" />
+                <div className="h-4 w-3/4 rounded bg-coffee-200" />
+                <div className="h-3 w-full rounded bg-coffee-100" />
                 <div className="pt-2 grid grid-cols-2 gap-2">
-                  <div className="h-8 rounded-lg bg-slate-200" />
-                  <div className="h-8 rounded-lg bg-slate-200" />
+                  <div className="h-8 rounded-lg bg-coffee-200" />
+                  <div className="h-8 rounded-lg bg-coffee-200" />
                 </div>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function WishlistPage() {
               <button
                 type="button"
                 onClick={() => removeItem(product.id)}
-                className="w-full py-2 rounded-xl border border-slate-200 bg-white hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 text-xs font-semibold text-slate-500 transition cursor-pointer"
+                className="w-full py-2 rounded-xl border border-coffee-200 bg-white hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 text-xs font-semibold text-stone-500 transition cursor-pointer"
               >
                 Remove from Wishlist
               </button>

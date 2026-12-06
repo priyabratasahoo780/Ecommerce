@@ -25,13 +25,13 @@ export default async function ReviewSection({
     : null;
 
   return (
-    <section className="space-y-5 pt-6 border-t border-slate-200">
+    <section className="space-y-5 pt-6 border-t border-coffee-200">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-coffee-950">
             Customer Reviews ({numReviews})
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-stone-500">
             Average rating:{" "}
             <span className="font-bold text-amber-600">
               ★ {averageRating.toFixed(1)} / 5
@@ -43,7 +43,7 @@ export default async function ReviewSection({
       {canReview ? (
         <ReviewForm productId={productId} existingReview={userExistingReview} />
       ) : (
-        <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
+        <div className="p-4 rounded-xl border border-coffee-200 bg-coffee-50 text-xs text-stone-600">
           {user
             ? "Reviews are limited to verified buyers who have a delivered order containing this product."
             : "Sign in with an account that has received this product to write a verified buyer review."}
@@ -55,11 +55,11 @@ export default async function ReviewSection({
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="p-4 rounded-2xl border border-slate-200 bg-white space-y-2 shadow-2xs"
+              className="p-4 rounded-2xl border border-coffee-200 bg-white space-y-2 shadow-2xs"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-slate-900">
+                  <span className="text-sm font-bold text-coffee-950">
                     {review.userName}
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -70,10 +70,10 @@ export default async function ReviewSection({
                   ★ {review.rating}/5
                 </span>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-stone-600 leading-relaxed">
                 {review.comment}
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-stone-400">
                 {new Date(review.createdAt).toLocaleDateString("en-US", {
                   year: "numeric",
                   month: "short",
@@ -84,7 +84,7 @@ export default async function ReviewSection({
           ))}
         </div>
       ) : (
-        <p className="text-sm text-slate-500 italic">
+        <p className="text-sm text-stone-500 italic">
           No customer reviews yet for this product.
         </p>
       )}

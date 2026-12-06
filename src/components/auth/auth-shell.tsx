@@ -25,7 +25,7 @@ export default function AuthShell({
       <div className="w-full max-w-md space-y-6">
         
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20 mx-auto">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-coffee-700 to-coffee-700 text-white shadow-md shadow-coffee-700/20 mx-auto">
             <svg
               className="w-6 h-6"
               fill="none"
@@ -41,16 +41,16 @@ export default function AuthShell({
               />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h1 className="text-2xl font-bold tracking-tight text-coffee-950">
             {title}
           </h1>
-          <p className="text-sm text-gray-500">{subtitle}</p>
+          <p className="text-sm text-stone-500">{subtitle}</p>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="bg-white border border-coffee-200 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
           
           <div
-            className="grid grid-cols-2 p-1 bg-gray-100 rounded-xl"
+            className="grid grid-cols-2 p-1 bg-coffee-100 rounded-xl"
             role="tablist"
             aria-label="Authentication mode"
           >
@@ -60,8 +60,8 @@ export default function AuthShell({
               aria-selected={mode === "login"}
               className={`py-2 text-center text-sm font-semibold rounded-lg transition-all ${
                 mode === "login"
-                  ? "bg-white text-gray-900 shadow-xs"
-                  : "text-gray-500 hover:text-gray-900"
+                  ? "bg-white text-coffee-950 shadow-xs"
+                  : "text-stone-500 hover:text-coffee-950"
               }`}
             >
               Sign In
@@ -72,8 +72,8 @@ export default function AuthShell({
               aria-selected={mode === "register"}
               className={`py-2 text-center text-sm font-semibold rounded-lg transition-all ${
                 mode === "register"
-                  ? "bg-white text-gray-900 shadow-xs"
-                  : "text-gray-500 hover:text-gray-900"
+                  ? "bg-white text-coffee-950 shadow-xs"
+                  : "text-stone-500 hover:text-coffee-950"
               }`}
             >
               Create Account
@@ -83,11 +83,11 @@ export default function AuthShell({
           {children}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-          <Link href="/" className="text-slate-500 hover:text-slate-800 font-medium">
+        <div className="flex items-center justify-between text-xs text-stone-400 px-1">
+          <Link href="/" className="text-stone-500 hover:text-coffee-900 font-medium">
             ← Back to NovaMart
           </Link>
-          <Link href="/terms" className="text-slate-500 hover:text-slate-800 underline">
+          <Link href="/terms" className="text-stone-500 hover:text-coffee-900 underline">
             Terms & Privacy
           </Link>
         </div>
