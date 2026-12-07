@@ -12,10 +12,8 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [admin, { id }] = await Promise.all([
-    requireAdmin("/admin/orders"),
-    params,
-  ]);
+  const { id } = await params;
+  const admin = await requireAdmin(`/admin/orders/${id}`);
 
   const order = await getOrderForActor(id, admin.id, admin.role);
   if (!order) {

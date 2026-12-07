@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth-helpers";
 import { listAllReviewsForAdmin } from "@/lib/services/review.service";
 import AdminDeleteReviewButton from "@/components/admin/delete-review-button";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminReviewsPage() {
+  await requireAdmin("/admin/reviews");
   const reviews = await listAllReviewsForAdmin();
 
   return (

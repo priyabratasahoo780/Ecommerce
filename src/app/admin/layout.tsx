@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { requireUser } from "@/lib/auth-helpers";
+import { redirect } from "next/navigation";
+import { getRequestPathname, getSessionUser } from "@/lib/auth-helpers";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,14 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await requireUser("/admin");
+  const user = await getSessionUser();
+  if (!user) {
+    const currentPath = await getRequestPathname();
+    if (currentPath) {
+      redirect(`/login?callbackUrl=${encodeURIComponent(currentPath)}`);
+    }
+    return <>{children}</>;
+  }
 
   if (user.role !== "ADMIN") {
     return (

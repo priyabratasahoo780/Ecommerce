@@ -18,6 +18,10 @@ export default async function RegisterPage({ searchParams }: Props) {
     redirect(user.role === "ADMIN" ? "/admin" : "/orders");
   }
 
+  const googleEnabled = Boolean(
+    process.env.AUTH_GOOGLE_ID?.trim() && process.env.AUTH_GOOGLE_SECRET?.trim()
+  );
+
   return (
     <Suspense
       fallback={
@@ -26,7 +30,7 @@ export default async function RegisterPage({ searchParams }: Props) {
         </div>
       }
     >
-      <RegisterForm />
+      <RegisterForm googleEnabled={googleEnabled} />
     </Suspense>
   );
 }

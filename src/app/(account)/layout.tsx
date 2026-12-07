@@ -1,5 +1,6 @@
 import React from "react";
-import { requireUser } from "@/lib/auth-helpers";
+import { redirect } from "next/navigation";
+import { getRequestPathname, getSessionUser } from "@/lib/auth-helpers";
 import { AccountNav } from "@/components/account/account-nav";
 
 export default async function AccountLayout({
@@ -7,7 +8,14 @@ export default async function AccountLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await requireUser("/orders");
+  const user = await getSessionUser();
+  if (!user) {
+    const currentPath = await getRequestPathname();
+    if (currentPath) {
+      redirect(`/login?callbackUrl=${encodeURIComponent(currentPath)}`);
+    }
+    return <>{children}</>;
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

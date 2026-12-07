@@ -13,7 +13,8 @@ export default async function OrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [user, { id }] = await Promise.all([requireUser("/orders"), params]);
+  const { id } = await params;
+  const user = await requireUser(`/orders/${id}`);
   const order = await getOrderForActor(id, user.id, user.role);
 
   if (!order) {

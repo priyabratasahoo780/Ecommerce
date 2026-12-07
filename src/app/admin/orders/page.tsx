@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth-helpers";
 import { listAdminOrders } from "@/lib/services/order.service";
 import { getStatusBadgeClasses } from "@/lib/order-status";
 
@@ -21,6 +22,7 @@ export default async function AdminOrdersPage({
 }: {
   searchParams: Promise<{ status?: string; search?: string; page?: string }>;
 }) {
+  await requireAdmin("/admin/orders");
   const resolved = await searchParams;
   
   const status = resolved?.status?.toUpperCase() || "PENDING";

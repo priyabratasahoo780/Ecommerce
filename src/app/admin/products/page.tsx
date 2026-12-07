@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth-helpers";
 import {
   getStoreFilterFacets,
   listProducts,
@@ -14,6 +15,7 @@ export default async function AdminProductsPage({
 }: {
   searchParams: Promise<{ search?: string; category?: string; page?: string }>;
 }) {
+  await requireAdmin("/admin/products");
   const resolved = await searchParams;
   const search = resolved?.search?.trim() || "";
   const category = resolved?.category?.trim() || "";

@@ -1,7 +1,11 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth-helpers";
 import ProductForm from "@/components/admin/product-form";
 
-export default function NewProductPage() {
+export const dynamic = "force-dynamic";
+
+export default async function NewProductPage() {
+  await requireAdmin("/admin/products/new");
   return (
     <div className="space-y-6">
       <div>

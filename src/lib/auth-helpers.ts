@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 
@@ -29,6 +30,16 @@ export async function requireUser(callbackUrl = "/account"): Promise<SessionUser
     redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }
   return user;
+}
+
+export async function getRequestPathname(): Promise<string | null> {
+  const h = await headers();
+  const raw =
+    h.get("x-pathname") || h.get("x-invoke-path") || h.get("next-url");
+  if (raw && raw.startsWith("/") && !raw.startsWith("//")) {
+    return raw;
+  }
+  return null;
 }
 
 export async function requireAdmin(callbackUrl = "/admin"): Promise<SessionUser> {

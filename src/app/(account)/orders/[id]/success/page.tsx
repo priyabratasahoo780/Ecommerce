@@ -12,7 +12,8 @@ export default async function OrderSuccessPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [user, { id }] = await Promise.all([requireUser("/orders"), params]);
+  const { id } = await params;
+  const user = await requireUser(`/orders/${id}/success`);
   const order = await getOrderForActor(id, user.id, user.role);
 
   if (!order) {

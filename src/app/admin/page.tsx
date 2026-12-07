@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth-helpers";
 import { getAdminStats } from "@/lib/services/stats.service";
 import { getStatusBadgeClasses } from "@/lib/order-status";
 
@@ -177,7 +178,9 @@ async function AdminDashboardContent() {
   );
 }
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  await requireAdmin("/admin");
+
   return (
     <div className="space-y-6">
       <div>

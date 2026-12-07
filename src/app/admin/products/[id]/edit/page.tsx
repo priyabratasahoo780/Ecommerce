@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requireAdmin } from "@/lib/auth-helpers";
 import { getProductByIdOrSlug } from "@/lib/services/product.service";
 import ProductForm from "@/components/admin/product-form";
 
@@ -11,6 +12,7 @@ export default async function EditProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireAdmin(`/admin/products/${id}/edit`);
   const product = await getProductByIdOrSlug(id, true);
 
   if (!product) {

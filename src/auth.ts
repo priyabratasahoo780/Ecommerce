@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
@@ -13,6 +14,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: "/login",
   },
   providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID || "configure-auth-google-id",
+      clientSecret:
+        process.env.AUTH_GOOGLE_SECRET || "configure-auth-google-secret",
+    }),
     Credentials({
       name: "Credentials",
       credentials: {
@@ -46,6 +52,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        if (!user.email) return false;
+        await connectToDatabase();
+        const normalizedEmail = user.email.trim().toLowerCase();
+        const existing = await User.findOne({ email: normalizedEmail });
+        if (!existing) {
+          await User.create({
+            name:
+              user.name?.trim() ||
+              normalizedEmail.split("@")[0] ||
+              "Customer",
+            email: normalizedEmail,
+            image: user.image || undefined,
+            role: "USER",
+          });
+        } else if (user.image && !existing.image) {
+          existing.image = user.image;
+          await existing.save();
+        }
+      }
+      return true;
+    },
     async jwt({ token, user }) {
       if (user?.email) {
         await connectToDatabase();

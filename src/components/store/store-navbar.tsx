@@ -362,6 +362,13 @@ export default function StoreNavbar() {
                   My Orders
                 </Link>
                 <Link
+                  href="/wishlist"
+                  onClick={() => setMenuOpen(false)}
+                  className="px-3 py-2 rounded-xl text-sm font-medium text-coffee-800"
+                >
+                  Wishlist
+                </Link>
+                <Link
                   href="/account"
                   onClick={() => setMenuOpen(false)}
                   className="px-3 py-2 rounded-xl text-sm font-medium text-coffee-800"

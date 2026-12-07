@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth-helpers";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
 import Order from "@/models/Order";
@@ -5,6 +6,7 @@ import Order from "@/models/Order";
 export const dynamic = "force-dynamic";
 
 export default async function AdminUsersPage() {
+  await requireAdmin("/admin/users");
   await connectToDatabase();
 
   const [users, orderCounts] = await Promise.all([
