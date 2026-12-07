@@ -59,6 +59,7 @@ export default function AdminOrderActions({
     <div className="space-y-3">
       {error && (
         <div
+          id="admin-order-action-error"
           role="alert"
           className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"
         >
@@ -120,6 +121,7 @@ export default function AdminOrderActions({
               type="text"
               required
               minLength={3}
+              aria-describedby={error ? "admin-order-action-error" : undefined}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Enter reason for this status change..."

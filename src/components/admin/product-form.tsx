@@ -89,11 +89,12 @@ export default function ProductForm({
         <input
           id="prod-name"
           type="text"
+          aria-describedby={errors.name ? "prod-name-error" : undefined}
           {...register("name")}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
         />
         {errors.name && (
-          <p className="text-xs text-rose-600 mt-1">{errors.name.message}</p>
+          <p id="prod-name-error" role="alert" className="text-xs text-rose-600 mt-1">{errors.name.message}</p>
         )}
       </div>
 
@@ -104,11 +105,12 @@ export default function ProductForm({
         <textarea
           id="prod-desc"
           rows={3}
+          aria-describedby={errors.description ? "prod-desc-error" : undefined}
           {...register("description")}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
         />
         {errors.description && (
-          <p className="text-xs text-rose-600 mt-1">
+          <p id="prod-desc-error" role="alert" className="text-xs text-rose-600 mt-1">
             {errors.description.message}
           </p>
         )}
@@ -123,11 +125,12 @@ export default function ProductForm({
             id="prod-price"
             type="number"
             step="0.01"
+            aria-describedby={errors.price ? "prod-price-error" : undefined}
             {...register("price")}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           {errors.price && (
-            <p className="text-xs text-rose-600 mt-1">{errors.price.message}</p>
+            <p id="prod-price-error" role="alert" className="text-xs text-rose-600 mt-1">{errors.price.message}</p>
           )}
         </div>
 
@@ -138,11 +141,12 @@ export default function ProductForm({
           <input
             id="prod-stock"
             type="number"
+            aria-describedby={errors.stock ? "prod-stock-error" : undefined}
             {...register("stock")}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           {errors.stock && (
-            <p className="text-xs text-rose-600 mt-1">{errors.stock.message}</p>
+            <p id="prod-stock-error" role="alert" className="text-xs text-rose-600 mt-1">{errors.stock.message}</p>
           )}
         </div>
       </div>
@@ -155,11 +159,12 @@ export default function ProductForm({
           <input
             id="prod-cat"
             type="text"
+            aria-describedby={errors.category ? "prod-cat-error" : undefined}
             {...register("category")}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           {errors.category && (
-            <p className="text-xs text-rose-600 mt-1">
+            <p id="prod-cat-error" role="alert" className="text-xs text-rose-600 mt-1">
               {errors.category.message}
             </p>
           )}
@@ -172,11 +177,12 @@ export default function ProductForm({
           <input
             id="prod-subcat"
             type="text"
+            aria-describedby={errors.subCategory ? "prod-subcat-error" : undefined}
             {...register("subCategory")}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           {errors.subCategory && (
-            <p className="text-xs text-rose-600 mt-1">
+            <p id="prod-subcat-error" role="alert" className="text-xs text-rose-600 mt-1">
               {errors.subCategory.message}
             </p>
           )}
@@ -189,11 +195,12 @@ export default function ProductForm({
           <input
             id="prod-brand"
             type="text"
+            aria-describedby={errors.brand ? "prod-brand-error" : undefined}
             {...register("brand")}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
           />
           {errors.brand && (
-            <p className="text-xs text-rose-600 mt-1">{errors.brand.message}</p>
+            <p id="prod-brand-error" role="alert" className="text-xs text-rose-600 mt-1">{errors.brand.message}</p>
           )}
         </div>
       </div>
@@ -205,11 +212,12 @@ export default function ProductForm({
         <textarea
           id="prod-images"
           rows={2}
+          aria-describedby={errors.imagesText ? "prod-images-error" : undefined}
           {...register("imagesText")}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono"
         />
         {errors.imagesText && (
-          <p className="text-xs text-rose-600 mt-1">
+          <p id="prod-images-error" role="alert" className="text-xs text-rose-600 mt-1">
             {errors.imagesText.message}
           </p>
         )}
@@ -222,11 +230,12 @@ export default function ProductForm({
         <input
           id="prod-variants"
           type="text"
+          aria-describedby={errors.variantsText ? "prod-variants-error" : undefined}
           {...register("variantsText")}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
         />
         {errors.variantsText && (
-          <p className="text-xs text-rose-600 mt-1">
+          <p id="prod-variants-error" role="alert" className="text-xs text-rose-600 mt-1">
             {errors.variantsText.message}
           </p>
         )}

@@ -10,12 +10,19 @@ import { productApiSchema } from "@/lib/validations/product.schema";
 type Context = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, context: Context) {
-  const { id } = await context.params;
-  const product = await getProductByIdOrSlug(id);
-  if (!product) {
-    return Response.json({ error: "Product not found." }, { status: 404 });
+  try {
+    const { id } = await context.params;
+    const product = await getProductByIdOrSlug(id);
+    if (!product) {
+      return Response.json({ error: "Product not found." }, { status: 404 });
+    }
+    return Response.json({ product });
+  } catch {
+    return Response.json(
+      { error: "Failed to load product." },
+      { status: 500 }
+    );
   }
-  return Response.json({ product });
 }
 
 async function handleUpdate(request: Request, context: Context, partial: boolean) {
@@ -46,18 +53,25 @@ async function handleUpdate(request: Request, context: Context, partial: boolean
     );
   }
 
-  const { id } = await context.params;
-  const updated = await updateProduct(id, parsed.data);
-  if (!updated) {
-    return Response.json({ error: "Product not found." }, { status: 404 });
+  try {
+    const { id } = await context.params;
+    const updated = await updateProduct(id, parsed.data);
+    if (!updated) {
+      return Response.json({ error: "Product not found." }, { status: 404 });
+    }
+
+    revalidatePath("/");
+    revalidatePath("/products");
+    revalidatePath(`/products/${id}`);
+    revalidatePath("/admin/products");
+
+    return Response.json({ product: updated });
+  } catch {
+    return Response.json(
+      { error: "Failed to update product." },
+      { status: 500 }
+    );
   }
-
-  revalidatePath("/");
-  revalidatePath("/products");
-  revalidatePath(`/products/${id}`);
-  revalidatePath("/admin/products");
-
-  return Response.json({ product: updated });
 }
 
 export async function PUT(request: Request, context: Context) {
@@ -69,27 +83,34 @@ export async function PATCH(request: Request, context: Context) {
 }
 
 export async function DELETE(_request: Request, context: Context) {
-  const user = await getSessionUser();
-  if (!user) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  if (user.role !== "ADMIN") {
-    return Response.json({ error: "Forbidden" }, { status: 403 });
-  }
+  try {
+    const user = await getSessionUser();
+    if (!user) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (user.role !== "ADMIN") {
+      return Response.json({ error: "Forbidden" }, { status: 403 });
+    }
 
-  const { id } = await context.params;
-  const res = await deleteOrArchiveProduct(id);
-  if (res.notFound) {
-    return Response.json({ error: "Product not found." }, { status: 404 });
-  }
+    const { id } = await context.params;
+    const res = await deleteOrArchiveProduct(id);
+    if (res.notFound) {
+      return Response.json({ error: "Product not found." }, { status: 404 });
+    }
 
-  revalidatePath("/");
-  revalidatePath("/products");
-  revalidatePath(`/products/${id}`);
-  revalidatePath("/admin/products");
+    revalidatePath("/");
+    revalidatePath("/products");
+    revalidatePath(`/products/${id}`);
+    revalidatePath("/admin/products");
 
-  if (res.deleted) {
-    return new Response(null, { status: 204 });
+    if (res.deleted) {
+      return new Response(null, { status: 204 });
+    }
+    return Response.json({ archived: true });
+  } catch {
+    return Response.json(
+      { error: "Failed to delete product." },
+      { status: 500 }
+    );
   }
-  return Response.json({ archived: true });
 }

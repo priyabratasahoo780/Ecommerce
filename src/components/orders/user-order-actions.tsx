@@ -84,7 +84,7 @@ export default function UserOrderActions({
           </p>
 
           {error && (
-            <p role="alert" className="text-xs font-medium text-rose-600">
+            <p id="order-action-error" role="alert" className="text-xs font-medium text-rose-600">
               {error}
             </p>
           )}
@@ -101,6 +101,7 @@ export default function UserOrderActions({
               type="text"
               required
               minLength={3}
+              aria-describedby={error ? "order-action-error" : undefined}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder={

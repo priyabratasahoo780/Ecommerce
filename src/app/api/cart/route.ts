@@ -1,23 +1,10 @@
-import { z } from "zod";
 import { getSessionUser } from "@/lib/auth-helpers";
 import {
   calculateCartTotals,
   getUserCart,
   mergeOrSetUserCart,
 } from "@/lib/services/cart.service";
-
-const cartPutSchema = z.object({
-  mode: z.enum(["merge", "replace"]).default("merge"),
-  items: z
-    .array(
-      z.object({
-        productId: z.string().min(1),
-        variant: z.string().optional().default("Standard"),
-        quantity: z.coerce.number().int().min(1),
-      })
-    )
-    .default([]),
-});
+import { cartSyncSchema } from "@/lib/validations/cart.schema";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -25,11 +12,18 @@ export async function GET() {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const items = await getUserCart(user.id);
-  return Response.json({
-    items,
-    ...calculateCartTotals(items),
-  });
+  try {
+    const items = await getUserCart(user.id);
+    return Response.json({
+      items,
+      ...calculateCartTotals(items),
+    });
+  } catch {
+    return Response.json(
+      { error: "Unable to load cart." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function PUT(request: Request) {
@@ -45,7 +39,7 @@ export async function PUT(request: Request) {
     return Response.json({ error: "Malformed JSON payload." }, { status: 400 });
   }
 
-  const parsed = cartPutSchema.safeParse(body);
+  const parsed = cartSyncSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
       {
@@ -56,13 +50,20 @@ export async function PUT(request: Request) {
     );
   }
 
-  const items = await mergeOrSetUserCart(
-    user.id,
-    parsed.data.items,
-    parsed.data.mode
-  );
-  return Response.json({
-    items,
-    ...calculateCartTotals(items),
-  });
+  try {
+    const items = await mergeOrSetUserCart(
+      user.id,
+      parsed.data.items,
+      parsed.data.mode
+    );
+    return Response.json({
+      items,
+      ...calculateCartTotals(items),
+    });
+  } catch {
+    return Response.json(
+      { error: "Unable to update cart." },
+      { status: 500 }
+    );
+  }
 }
