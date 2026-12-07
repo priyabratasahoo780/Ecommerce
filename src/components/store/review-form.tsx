@@ -15,11 +15,13 @@ interface ReviewFormProps {
     rating: number;
     comment: string;
   } | null;
+  onChanged?: () => void;
 }
 
 export default function ReviewForm({
   productId,
   existingReview,
+  onChanged,
 }: ReviewFormProps) {
   const router = useRouter();
   const [rating, setRating] = useState(existingReview?.rating ?? 5);
@@ -55,6 +57,7 @@ export default function ReviewForm({
     }
 
     setSuccess(res.message);
+    onChanged?.();
     router.refresh();
   }
 
@@ -70,6 +73,7 @@ export default function ReviewForm({
     setComment("");
     setRating(5);
     setSuccess("Your review was deleted.");
+    onChanged?.();
     router.refresh();
   }
 

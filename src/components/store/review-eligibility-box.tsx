@@ -26,6 +26,8 @@ export function ReviewEligibilityBox({ productId }: ReviewEligibilityBoxProps) {
     userReview: null,
   });
 
+  const [refreshTick, setRefreshTick] = useState(0);
+
   useEffect(() => {
     if (status !== "authenticated") return;
     let active = true;
@@ -59,13 +61,15 @@ export function ReviewEligibilityBox({ productId }: ReviewEligibilityBoxProps) {
     return () => {
       active = false;
     };
-  }, [productId, status]);
+  }, [productId, status, refreshTick]);
 
   if (status === "authenticated" && state.canReview) {
     return (
       <ReviewForm
+        key={`${state.userReview?.id ?? "new"}-${state.userReview?.rating ?? 5}-${state.userReview?.comment ?? ""}`}
         productId={productId}
         existingReview={state.userReview}
+        onChanged={() => setRefreshTick((t) => t + 1)}
       />
     );
   }
