@@ -16,7 +16,22 @@ export {
   type CartClientItem,
 };
 
+let legacyCartIndexChecked = false;
+
+async function ensureCartIndexClean() {
+  if (legacyCartIndexChecked) return;
+  try {
+    const indexes = await Cart.collection.indexes();
+    if (indexes.some((idx) => idx.name === "userId_1")) {
+      await Cart.collection.dropIndex("userId_1");
+    }
+    legacyCartIndexChecked = true;
+  } catch {
+  }
+}
+
 export async function getUserCart(userId: string): Promise<CartClientItem[]> {
+  if (!mongoose.Types.ObjectId.isValid(userId)) return [];
   await connectToDatabase();
   const cart = await Cart.findOne({ user: userId })
     .populate("items.product", "name price images stock isActive")
@@ -56,7 +71,9 @@ export async function mergeOrSetUserCart(
   incomingItems: Array<{ productId: string; variant?: string; quantity: number }>,
   mode: "merge" | "replace"
 ): Promise<CartClientItem[]> {
+  if (!mongoose.Types.ObjectId.isValid(userId)) return [];
   await connectToDatabase();
+  await ensureCartIndexClean();
 
   const validIds = incomingItems
     .map((i) => i.productId)
@@ -127,6 +144,7 @@ export async function mergeOrSetUserCart(
 }
 
 export async function clearUserCart(userId: string) {
+  if (!mongoose.Types.ObjectId.isValid(userId)) return;
   await connectToDatabase();
   await Cart.findOneAndUpdate({ user: userId }, { $set: { items: [] } });
 }
