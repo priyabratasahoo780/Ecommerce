@@ -190,13 +190,16 @@ export async function getCategoryTree() {
     _id: string;
     count: number;
     subCategories: string[];
+    image?: string;
   }>([
     { $match: { isActive: true } },
+    { $sort: { createdAt: -1 } },
     {
       $group: {
         _id: "$category",
         count: { $sum: 1 },
         subCategories: { $addToSet: "$subCategory" },
+        image: { $first: { $arrayElemAt: ["$images", 0] } },
       },
     },
     { $sort: { _id: 1 } },
@@ -207,6 +210,7 @@ export async function getCategoryTree() {
     slug: slugify(r._id),
     count: r.count,
     subCategories: r.subCategories.filter(Boolean).sort(),
+    image: r.image || "",
   }));
 }
 

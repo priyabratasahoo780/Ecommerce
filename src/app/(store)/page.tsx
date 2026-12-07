@@ -2,7 +2,7 @@ import Link from "next/link";
 import ProductCard from "@/components/store/product-card";
 import { SafeProductImage } from "@/components/ui/safe-product-image";
 import { getCategoryTree, listProducts } from "@/lib/services/product.service";
-import { DEFAULT_PRODUCT_IMAGE, getCategoryAccent } from "@/lib/format";
+import { DEFAULT_PRODUCT_IMAGE } from "@/lib/format";
 
 export const revalidate = 60;
 
@@ -179,37 +179,38 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
-          {topCategories.map((cat, idx) => {
-            const accent = getCategoryAccent(idx);
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {topCategories.map((cat) => (
+            <Link
+              key={cat.name}
+              href={`/categories/${encodeURIComponent(cat.name)}`}
+              className="group rounded-2xl border border-coffee-200 bg-white p-2 shadow-xs hover:border-coffee-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-b from-coffee-50 to-coffee-100">
+                <SafeProductImage
+                  src={cat.image}
+                  alt={cat.name}
+                  loading="lazy"
+                  className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
+                />
 
-            return (
-              <Link
-                key={cat.name}
-                href={`/categories/${encodeURIComponent(cat.name)}`}
-                className="group p-3.5 sm:p-4 rounded-2xl border border-coffee-200/80 bg-white hover:border-coffee-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between gap-3"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div
-                    className={`w-10 h-10 rounded-xl border flex items-center justify-center text-sm font-extrabold shrink-0 ${accent}`}
-                  >
-                    {cat.name.slice(0, 2).toUpperCase()}
-                  </div>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-coffee-950/85 via-coffee-950/45 to-transparent p-3.5 pt-10 flex items-end justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-coffee-900 group-hover:text-coffee-700 truncate transition-colors">
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-tight truncate">
                       {cat.name}
-                    </p>
-                    <p className="text-[11px] text-stone-500">
-                      {cat.count} products
+                    </h3>
+                    <p className="text-[11px] text-coffee-100/90 mt-0.5 tabular-nums">
+                      {cat.count} product{cat.count === 1 ? "" : "s"}
                     </p>
                   </div>
+
+                  <span className="w-8 h-8 rounded-full bg-white text-coffee-900 group-hover:bg-coffee-700 group-hover:text-white flex items-center justify-center text-sm font-bold shadow-xs shrink-0 transition-colors">
+                    →
+                  </span>
                 </div>
-                <span className="text-coffee-300 group-hover:text-coffee-700 group-hover:translate-x-0.5 transition-all text-sm shrink-0">
-                  →
-                </span>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
