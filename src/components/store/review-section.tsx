@@ -1,9 +1,5 @@
-import { getSessionUser } from "@/lib/auth-helpers";
-import {
-  canUserReviewProduct,
-  listProductReviews,
-} from "@/lib/services/review.service";
-import ReviewForm from "@/components/store/review-form";
+import { listProductReviews } from "@/lib/services/review.service";
+import { ReviewEligibilityBox } from "@/components/store/review-eligibility-box";
 
 export default async function ReviewSection({
   productId,
@@ -14,15 +10,7 @@ export default async function ReviewSection({
   averageRating: number;
   numReviews: number;
 }) {
-  const [user, reviews] = await Promise.all([
-    getSessionUser(),
-    listProductReviews(productId),
-  ]);
-
-  const canReview = user ? await canUserReviewProduct(user.id, productId) : false;
-  const userExistingReview = user
-    ? reviews.find((r) => r.userId === user.id) ?? null
-    : null;
+  const reviews = await listProductReviews(productId);
 
   return (
     <section className="space-y-5 pt-6 border-t border-coffee-200">
@@ -40,15 +28,7 @@ export default async function ReviewSection({
         </div>
       </div>
 
-      {canReview ? (
-        <ReviewForm productId={productId} existingReview={userExistingReview} />
-      ) : (
-        <div className="p-4 rounded-xl border border-coffee-200 bg-coffee-50 text-xs text-stone-600">
-          {user
-            ? "Reviews are limited to verified buyers who have a delivered order containing this product."
-            : "Sign in with an account that has received this product to write a verified buyer review."}
-        </div>
-      )}
+      <ReviewEligibilityBox productId={productId} />
 
       {reviews.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
