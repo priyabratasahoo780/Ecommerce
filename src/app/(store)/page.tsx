@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/store/product-card";
+import { StoreHighlights } from "@/components/store/store-highlights";
 import { SafeProductImage } from "@/components/ui/safe-product-image";
 import { getCategoryTree, listProducts } from "@/lib/services/product.service";
 import { DEFAULT_PRODUCT_IMAGE } from "@/lib/format";
@@ -133,35 +134,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="flex items-center gap-3.5 rounded-2xl border border-coffee-200/80 bg-white px-4 py-3.5 shadow-2xs">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold shrink-0">
-            🚚
-          </div>
-          <div>
-            <p className="text-sm font-bold text-coffee-950">Free Shipping</p>
-            <p className="text-xs text-stone-500">On orders over $50</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3.5 rounded-2xl border border-coffee-200/80 bg-white px-4 py-3.5 shadow-2xs">
-          <div className="w-10 h-10 rounded-xl bg-coffee-100 text-coffee-700 flex items-center justify-center font-bold shrink-0">
-            💵
-          </div>
-          <div>
-            <p className="text-sm font-bold text-coffee-950">Cash on Delivery</p>
-            <p className="text-xs text-stone-500">Pay safely at your doorstep</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3.5 rounded-2xl border border-coffee-200/80 bg-white px-4 py-3.5 shadow-2xs">
-          <div className="w-10 h-10 rounded-xl bg-coffee-100 text-coffee-700 flex items-center justify-center font-bold shrink-0">
-            ★
-          </div>
-          <div>
-            <p className="text-sm font-bold text-coffee-950">Verified Reviews</p>
-            <p className="text-xs text-stone-500">Ratings from real buyers</p>
-          </div>
-        </div>
-      </section>
+      <StoreHighlights variant="home" />
 
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">

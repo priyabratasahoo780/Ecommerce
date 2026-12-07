@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BackButton from "@/components/store/back-button";
 import { ProductGallery } from "@/components/store/product-gallery";
 import ProductPurchasePanel from "@/components/store/product-purchase-panel";
+import { StoreHighlights } from "@/components/store/store-highlights";
 import ReviewSection from "@/components/store/review-section";
 import RelatedProductsSection from "@/components/store/related-products-section";
 import {
@@ -128,29 +129,7 @@ export default async function ProductDetailPage({ params }: Props) {
             variants={product.variants}
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
-              <span className="text-emerald-600 text-base shrink-0">✓</span>
-              <div>
-                <p className="text-xs font-bold text-coffee-950">Free Shipping</p>
-                <p className="text-[11px] text-stone-500">Orders over $50</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
-              <span className="text-coffee-700 text-base shrink-0">💵</span>
-              <div>
-                <p className="text-xs font-bold text-coffee-950">Cash on Delivery</p>
-                <p className="text-[11px] text-stone-500">Pay at your door</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-xl border border-coffee-200 bg-coffee-50/70 px-3 py-2.5">
-              <span className="text-coffee-700 text-base shrink-0">↺</span>
-              <div>
-                <p className="text-xs font-bold text-coffee-950">Easy Returns</p>
-                <p className="text-[11px] text-stone-500">On delivered items</p>
-              </div>
-            </div>
-          </div>
+          <StoreHighlights variant="compact" />
         </div>
       </div>
 
