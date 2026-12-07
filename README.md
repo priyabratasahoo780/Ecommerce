@@ -9,7 +9,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
 ![Zustand](https://img.shields.io/badge/State-Zustand-443E38)
-![Auth.js](https://img.shields.io/badge/Auth.js-v5_Credentials-7C3AED)
+![Auth.js](https://img.shields.io/badge/Auth.js-v5_Credentials_%2B_Google-7C3AED)
 
 [Features](#features) · [Tech Stack](#tech-stack) · [Setup](#setup--environment-variables) · [Order Workflow](#order-status-transition-table) · [Architecture](#state-management-architecture) · [Deploy](#deployment-vercel--mongodb-atlas)
 
@@ -52,7 +52,7 @@
 | **Framework** | Next.js 16.3.8 (App Router), React 19 | Server Components, Streaming Suspense, Route Handlers, Server Actions, Static/ISR/Dynamic rendering |
 | **Language & Styling** | TypeScript 5, Tailwind CSS v4 | End-to-end type safety and responsive mobile-first UI |
 | **Database** | MongoDB + Mongoose 9 | Models (`User`, `Product`, `Cart`, `Order`, `Review`, `RevenueEntry`), indexes & aggregations |
-| **Authentication** | Auth.js v5 (`next-auth@beta`) | Email & Password Credentials (`bcryptjs` + JWT session carrying `userId` and `role`) |
+| **Authentication** | Auth.js v5 (`next-auth@beta`) | Email & Password Credentials (`bcryptjs`) + Google OAuth (`JWT` session carrying `userId` and `role`) |
 | **Client State** | Zustand 5 (`persist` middleware) | Persistent guest cart & wishlist in `localStorage` |
 | **Forms & Validation** | React Hook Form + Zod | Shared client/server validation schemas in `src/lib/validations/` |
 
@@ -65,9 +65,9 @@ Everything lives inside one unified Next.js codebase (no separate external `back
 | Directory | Responsibility |
 | :--- | :--- |
 | `src/app/(store)/` | Public storefront pages (`/`, `/products`, `/categories`, `/cart`, `/about`, `/contact`, `/terms`) |
-| `src/app/(auth)/` | Authentication pages (`/login`, `/register`) |
+| `src/app/(auth)/` | Guest-only authentication pages (`/login`, `/register`) |
 | `src/app/(account)/` | Protected customer routes (`/account`, `/checkout`, `/orders`, `/wishlist`) |
-| `src/app/admin/` | Protected admin workspace (`/admin`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/reviews`) |
+| `src/app/admin/` | Protected admin workspace (`/admin`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/reviews`, `/admin/access-denied`) |
 | `src/app/api/` | REST Route Handlers (`/api/auth`, `/api/products`, `/api/cart`, `/api/orders`, `/api/admin/stats`) |
 | `src/actions/` | Next.js Server Actions (`auth`, `cart`, `order`, `product`, `review`) |
 | `src/components/` | UI components organized by domain (`account`, `admin`, `auth`, `cart`, `orders`, `providers`, `store`, `ui`) |
@@ -112,6 +112,8 @@ scripts/
 | :--- | :-: | :--- |
 | `MONGODB_URI` | Yes | MongoDB local or MongoDB Atlas connection string |
 | `AUTH_SECRET` | Yes | Random 32+ character secret (`openssl rand -base64 32`) |
+| `AUTH_GOOGLE_ID` | For Google OAuth | Google Cloud OAuth 2.0 Client ID (refer to `.env.example`) |
+| `AUTH_GOOGLE_SECRET` | For Google OAuth | Google Cloud OAuth 2.0 Client Secret (refer to `.env.example`) |
 | `NEXT_PUBLIC_STORE_NAME` | No | Public storefront brand name (defaults to `NovaMart`) |
 | `EXTRA_PRODUCTS_API_URL` | No | Optional extra product API URL used only by `scripts/seed.ts` |
 | `EXTERNAL_PRODUCTS_API_KEY` | No | Optional API key header for `EXTRA_PRODUCTS_API_URL` |
@@ -144,20 +146,20 @@ scripts/
 | `/`, `/categories` | **ISR** (`60s`) | Cached with graceful build fallbacks & on-demand revalidation |
 | `/about`, `/contact`, `/terms`, `/cart` | **Static / CSR** | Static shell; `/cart` reads hydrated Zustand state |
 | `/products`, `/categories/[...slug]`, `/products/[id]` | **Dynamic / SSG + ISR** | Supports query params; `/products/[id]` uses `generateStaticParams` + Suspense |
-| `/checkout`, `/orders/*`, `/wishlist`, `/account` | **Dynamic** | Protected by `requireUser()` in `(account)/layout.tsx` |
-| `/admin/*` | **Dynamic** | Protected by `ADMIN` role check in `admin/layout.tsx` |
+| `/checkout`, `/orders/*`, `/wishlist`, `/account` | **Dynamic** | Protected by `getSessionUser()` in `(account)/layout.tsx` and `requireUser()` per page (`callbackUrl=<current path>`) |
+| `/admin/*` | **Dynamic** | Protected by `ADMIN` checks in `admin/layout.tsx`, `requireAdmin()` per page, and `/admin/access-denied` |
 
 ### API Route Handlers
 
 | Endpoint | Methods | Authorization |
 | :--- | :--- | :--- |
-| `/api/auth/[...nextauth]` | `GET`, `POST` | Auth.js Credentials endpoints |
+| `/api/auth/[...nextauth]` | `GET`, `POST` | Auth.js Credentials & Google OAuth endpoints |
 | `/api/products` | `GET`, `POST` | Public `GET` · Admin `POST` |
-| `/api/products/[id]` | `GET`, `PUT`, `PATCH`, `DELETE` | Public `GET` · Admin mutations |
+| `/api/products/[id]` | `GET`, `PUT`, `PATCH`, `DELETE` | Public `GET` · Admin mutations (`204` on hard delete) |
 | `/api/products/[id]/reviews` | `GET` | Public product reviews |
 | `/api/cart` | `GET`, `PUT` | Logged-in user only (`merge` / `replace`) |
 | `/api/orders` | `GET` | User → own orders · Admin → all orders |
-| `/api/orders/[id]` | `GET` | Order owner or Admin |
+| `/api/orders/[id]` | `GET`, `PATCH` | `GET`: Owner or Admin · `PATCH`: State-machine validated status transitions |
 | `/api/admin/stats` | `GET` | Admin only |
 
 ---
@@ -176,7 +178,7 @@ All allowed state changes live in `src/lib/order-status.ts` and are enforced on 
 | `CONFIRMED` | `CANCELLED` | User or Admin | Yes | Restores item stock |
 | `SHIPPED` | `DELIVERED` | Admin | No | Sets `deliveredAt`, creates `SALE` entry |
 | `DELIVERED` | `RETURN_REQUESTED` | User (≤ 7 days) | Yes | Validates return window |
-| `RETURN_REQUESTED` | `RETURNED` | Admin | No | Restores item stock, creates `REFUND` entry |
+| `RETURN_REQUESTED` | `RETURNED` | Admin | Yes | Restores item stock, creates `REFUND` entry |
 | `RETURN_REQUESTED` | `RETURN_REJECTED` | Admin | Yes | Appends `statusHistory` |
 
 > Terminal statuses (`CANCELLED`, `REJECTED`, `RETURNED`, `RETURN_REJECTED`) permit no further transitions.
@@ -210,6 +212,6 @@ All allowed state changes live in `src/lib/order-status.ts` and are enforced on 
 | Step | Action |
 | :-: | :--- |
 | 1 | Push repository to GitHub and import into **Vercel** (`Framework Preset: Next.js`). |
-| 2 | Add `MONGODB_URI`, `AUTH_SECRET`, and `NEXT_PUBLIC_STORE_NAME=NovaMart` in **Vercel → Settings → Environment Variables**. |
+| 2 | Add `MONGODB_URI`, `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `NEXT_PUBLIC_STORE_NAME=NovaMart` in **Vercel → Settings → Environment Variables**. |
 | 3 | Whitelist access in **MongoDB Atlas Network Access** and run `npm run seed` once against the Atlas URI. |
 | 4 | Deploy — SSR, ISR (`60s`), Server Actions, and `/api/*` routes run natively on Vercel. |
