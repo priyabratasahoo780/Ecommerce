@@ -91,7 +91,7 @@ export const ALLOWED_TRANSITIONS: Record<
     {
       to: "RETURNED",
       roles: ["ADMIN"],
-      requiresReason: false,
+      requiresReason: true,
       label: "Approve Return",
     },
     {
