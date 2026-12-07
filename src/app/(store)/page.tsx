@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/store/product-card";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 import { getCategoryTree, listProducts } from "@/lib/services/product.service";
 import { DEFAULT_PRODUCT_IMAGE, getCategoryAccent } from "@/lib/format";
 
@@ -103,10 +104,10 @@ export default async function HomePage() {
                 </div>
 
                 <div className="aspect-[4/3] rounded-xl bg-coffee-50 overflow-hidden mb-4">
-                  
-                  <img
+                  <SafeProductImage
                     src={spotlight.images[0] || DEFAULT_PRODUCT_IMAGE}
                     alt={spotlight.name}
+                    loading="eager"
                     className="w-full h-full object-cover"
                   />
                 </div>

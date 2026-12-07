@@ -408,7 +408,7 @@ async function main() {
     ...jsonNormalized,
   ];
 
-  const selected: NormalizedProductSeed[] = [];
+  const deduped: NormalizedProductSeed[] = [];
   const seenSlugs = new Set<string>();
   const seenNames = new Set<string>();
   const seenPrimaryImages = new Set<string>();
@@ -432,7 +432,40 @@ async function main() {
     seenSlugs.add(cleanSlugKey);
     seenNames.add(cleanNameKey);
     seenPrimaryImages.add(primaryImg);
-    selected.push(candidate);
+    deduped.push(candidate);
+  }
+
+  async function isImageReachable(url: string): Promise<boolean> {
+    try {
+      const head = await fetch(url, {
+        method: "HEAD",
+        signal: AbortSignal.timeout(4500),
+      });
+      if (head.ok) return true;
+      if (head.status === 405) {
+        const getRes = await fetch(url, {
+          headers: { Range: "bytes=0-0" },
+          signal: AbortSignal.timeout(4500),
+        });
+        return getRes.ok;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  const selected: NormalizedProductSeed[] = [];
+  for (let i = 0; i < deduped.length; i += 25) {
+    const batch = deduped.slice(i, i + 25);
+    const checks = await Promise.all(
+      batch.map((item) => isImageReachable(item.images[0]))
+    );
+    batch.forEach((item, idx) => {
+      if (checks[idx]) {
+        selected.push(item);
+      }
+    });
   }
 
   const hasMobile = selected.some(
@@ -471,6 +504,21 @@ async function main() {
     _id: { $nin: Array.from(protectedIds).map((id) => new mongoose.Types.ObjectId(id)) },
     slug: { $nin: Array.from(selectedSlugsSet) },
   });
+
+  if (protectedIds.size > 0) {
+    const fallbackImg =
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop&auto=format&q=80";
+    const protectedDocs = await Product.find({
+      _id: { $in: Array.from(protectedIds).map((id) => new mongoose.Types.ObjectId(id)) },
+    });
+    for (const pDoc of protectedDocs) {
+      const ok = pDoc.images?.[0] ? await isImageReachable(pDoc.images[0]) : false;
+      if (!ok) {
+        pDoc.images = [fallbackImg];
+        await pDoc.save();
+      }
+    }
+  }
 
   const orderedSelected = [...selected].sort(
     (a, b) => a.images.length - b.images.length

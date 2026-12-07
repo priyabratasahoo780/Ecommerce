@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth-helpers";
 import { getOrderForActor } from "@/lib/services/order.service";
 import { getStatusBadgeClasses } from "@/lib/order-status";
 import UserOrderActions from "@/components/orders/user-order-actions";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 
 export const dynamic = "force-dynamic";
 
@@ -61,12 +62,8 @@ export default async function OrderDetailPage({
                 className="py-3 flex items-center justify-between gap-3 text-sm"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  
-                  <img
-                    src={
-                      item.image ||
-                      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120&h=120&fit=crop&auto=format&q=80"
-                    }
+                  <SafeProductImage
+                    src={item.image}
                     alt={item.name}
                     className="w-14 h-14 rounded-xl object-cover border border-coffee-200 shrink-0"
                   />

@@ -4,6 +4,7 @@ import {
   listProducts,
 } from "@/lib/services/product.service";
 import DeleteProductButton from "@/components/admin/delete-product-button";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 import { DEFAULT_PRODUCT_IMAGE } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -110,7 +111,7 @@ export default async function AdminProductsPage({
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
                       
-                      <img
+                      <SafeProductImage
                         src={product.images[0] || DEFAULT_PRODUCT_IMAGE}
                         alt={product.name}
                         className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0"

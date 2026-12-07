@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useCartActions } from "@/hooks/use-cart-actions";
 import WishlistToggleButton from "@/components/store/wishlist-toggle-button";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 import type { ProductDTO } from "@/lib/services/product.service";
 import { DEFAULT_PRODUCT_IMAGE } from "@/lib/format";
 
@@ -37,8 +38,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
       <div>
         <div className="relative aspect-[4/3] bg-coffee-50 overflow-hidden">
           <Link href={`/products/${product.id}`} className="block w-full h-full">
-            
-            <img
+            <SafeProductImage
               src={image}
               alt={product.name}
               loading="lazy"

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/stores/cart.store";
 import { useCartActions } from "@/hooks/use-cart-actions";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 import {
   calculateCartTotals,
   FREE_SHIPPING_THRESHOLD,
@@ -139,7 +140,7 @@ export default function CartPage() {
                     href={`/products/${item.productId}`}
                     className="w-20 h-20 rounded-xl bg-coffee-50 border border-coffee-200 overflow-hidden shrink-0"
                   >
-                    <img
+                    <SafeProductImage
                       src={item.image || DEFAULT_PRODUCT_IMAGE}
                       alt={item.name}
                       className="w-full h-full object-cover"

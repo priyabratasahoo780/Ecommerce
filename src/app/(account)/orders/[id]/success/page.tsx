@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth-helpers";
 import { getOrderForActor } from "@/lib/services/order.service";
 import ClearCartOnSuccess from "@/components/orders/clear-cart-on-success";
+import { SafeProductImage } from "@/components/ui/safe-product-image";
 
 export const dynamic = "force-dynamic";
 
@@ -100,9 +101,8 @@ export default async function OrderSuccessPage({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-12 h-12 rounded-lg border border-coffee-200 bg-white overflow-hidden shrink-0">
-                    
-                    <img
-                      src={item.image || "/images/logo.svg"}
+                    <SafeProductImage
+                      src={item.image}
                       alt={item.name}
                       className="w-full h-full object-cover"
                     />
