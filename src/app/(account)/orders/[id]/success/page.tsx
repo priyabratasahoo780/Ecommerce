@@ -184,7 +184,7 @@ export default async function OrderSuccessPage({
             href={`/orders/${order.id}`}
             className="px-5 py-2.5 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-sm font-semibold shadow-xs transition"
           >
-            Track & Manage Order →
+            View Order →
           </Link>
           <Link
             href="/products"

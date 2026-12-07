@@ -57,7 +57,7 @@ export default function CheckoutForm({
     setServerError(null);
 
     if (serverItems.length === 0 && storeItems.length > 0) {
-      await syncCartAction(
+      const syncRes = await syncCartAction(
         storeItems.map((i) => ({
           productId: i.productId,
           variant: i.variant,
@@ -65,6 +65,10 @@ export default function CheckoutForm({
         })),
         "merge"
       );
+      if (!syncRes.success) {
+        setServerError(syncRes.message || "Unable to sync cart for checkout.");
+        return;
+      }
     }
 
     const res = await placeOrderAction(values);
@@ -134,7 +138,7 @@ export default function CheckoutForm({
             className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.fullName && (
-            <p id="err-fullName" className="text-xs text-rose-600 mt-1">
+            <p id="err-fullName" role="alert" className="text-xs text-rose-600 mt-1">
               {errors.fullName.message}
             </p>
           )}
@@ -157,7 +161,7 @@ export default function CheckoutForm({
             className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.phone && (
-            <p id="err-phone" className="text-xs text-rose-600 mt-1">
+            <p id="err-phone" role="alert" className="text-xs text-rose-600 mt-1">
               {errors.phone.message}
             </p>
           )}
@@ -180,7 +184,7 @@ export default function CheckoutForm({
             className="w-full rounded-xl border border-coffee-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
           />
           {errors.addressLine && (
-            <p id="err-addressLine" className="text-xs text-rose-600 mt-1">
+            <p id="err-addressLine" role="alert" className="text-xs text-rose-600 mt-1">
               {errors.addressLine.message}
             </p>
           )}
@@ -203,7 +207,7 @@ export default function CheckoutForm({
               className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.city && (
-              <p id="err-city" className="text-xs text-rose-600 mt-1">
+              <p id="err-city" role="alert" className="text-xs text-rose-600 mt-1">
                 {errors.city.message}
               </p>
             )}
@@ -225,7 +229,7 @@ export default function CheckoutForm({
               className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.state && (
-              <p id="err-state" className="text-xs text-rose-600 mt-1">
+              <p id="err-state" role="alert" className="text-xs text-rose-600 mt-1">
                 {errors.state.message}
               </p>
             )}
@@ -247,7 +251,7 @@ export default function CheckoutForm({
               className="w-full rounded-xl border border-coffee-300 px-3 py-2 text-sm"
             />
             {errors.pincode && (
-              <p id="err-pincode" className="text-xs text-rose-600 mt-1">
+              <p id="err-pincode" role="alert" className="text-xs text-rose-600 mt-1">
                 {errors.pincode.message}
               </p>
             )}
