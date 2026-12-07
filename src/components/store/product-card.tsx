@@ -102,17 +102,17 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
         </div>
       </div>
 
-      <div className="px-4 pb-4 pt-3 border-t border-coffee-100 space-y-3">
+      <div className="px-4 pb-4 pt-3 border-t border-coffee-100/90 space-y-3 bg-gradient-to-b from-white to-coffee-50/40">
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-base font-extrabold text-coffee-950 tabular-nums">
             ${product.price.toFixed(2)}
           </span>
           <span
-            className={`text-[11px] font-semibold ${
+            className={`text-[11px] font-semibold whitespace-nowrap ${
               product.stock > 5
-                ? "text-emerald-600"
+                ? "text-emerald-700"
                 : product.stock > 0
-                ? "text-amber-600"
+                ? "text-amber-700"
                 : "text-rose-600"
             }`}
           >
@@ -124,29 +124,47 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             disabled={outOfStock || busy}
             onClick={() => void handleQuickAdd()}
-            className={`py-1.5 px-3 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`flex-1 h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               added
                 ? "bg-emerald-600 text-white"
-                : "bg-coffee-950 hover:bg-coffee-900 text-white"
+                : "bg-coffee-950 hover:bg-coffee-800 text-white"
             }`}
           >
-            {outOfStock
-              ? "Out of Stock"
-              : busy
-              ? "Adding..."
-              : added
-              ? "Added ✓"
-              : "Add to Cart"}
+            {!outOfStock && !busy && !added && (
+              <svg
+                className="w-3.5 h-3.5 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+            )}
+            <span>
+              {outOfStock
+                ? "Out of Stock"
+                : busy
+                ? "Adding..."
+                : added
+                ? "Added ✓"
+                : "Add to Cart"}
+            </span>
           </button>
 
           <Link
             href={`/products/${product.id}`}
-            className="text-center py-1.5 px-3 rounded-lg bg-coffee-700 hover:bg-coffee-800 text-white text-xs font-semibold transition"
+            className="shrink-0 h-9 px-3.5 rounded-xl border border-coffee-300 bg-white hover:bg-coffee-100 hover:border-coffee-400 text-coffee-900 text-xs font-semibold inline-flex items-center justify-center whitespace-nowrap transition"
           >
             Details
           </Link>
