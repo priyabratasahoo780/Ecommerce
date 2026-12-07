@@ -61,63 +61,60 @@ export default async function ProductDetailPage({ params }: Props) {
         <BackButton label="← Back" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div className="md:col-span-6 md:sticky md:top-24">
-          <ProductGallery
-            images={product.images}
-            name={product.name}
-            stock={product.stock}
-          />
-        </div>
-
-        <div className="md:col-span-6 space-y-5 bg-white border border-coffee-200/80 rounded-2xl p-6 shadow-xs">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="order-2 lg:order-1 lg:col-span-5 space-y-5 bg-white border border-coffee-200/90 rounded-3xl p-6 sm:p-7 shadow-xs">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-stone-400">
               <Link
                 href={`/categories/${encodeURIComponent(product.category)}`}
-                className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-coffee-100 text-coffee-800 border border-coffee-200"
+                className="hover:text-coffee-700 transition"
               >
                 {product.category}
               </Link>
+              <span>·</span>
+              <span className="text-stone-500">{product.brand}</span>
+            </div>
+
+            <span className="text-2xl sm:text-[28px] font-extrabold text-coffee-950 tabular-nums leading-none shrink-0">
+              ${product.price.toFixed(2)}
+            </span>
+          </div>
+
+          <div className="space-y-2.5">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-coffee-950 leading-tight">
+              {product.name}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1 font-bold text-coffee-800">
+                <span className="text-amber-500">★</span>
+                {product.rating.toFixed(1)}
+                <span className="font-medium text-stone-400">
+                  ({product.numReviews})
+                </span>
+              </span>
+              <span className="text-stone-300">·</span>
+              <span
+                className={`font-semibold ${
+                  product.stock > 0 ? "text-emerald-700" : "text-rose-600"
+                }`}
+              >
+                {product.stock > 0
+                  ? `${product.stock} in stock`
+                  : "Out of Stock"}
+              </span>
+              <span className="text-stone-300">·</span>
               <Link
                 href={`/categories/${encodeURIComponent(product.category)}/${encodeURIComponent(product.subCategory)}`}
-                className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-coffee-100 text-coffee-800"
+                className="font-medium text-stone-500 hover:text-coffee-800 capitalize transition"
               >
                 {product.subCategory}
               </Link>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-coffee-100 text-coffee-800">
-                {product.brand}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                ★ {product.rating.toFixed(1)} ({product.numReviews} review
-                {product.numReviews === 1 ? "" : "s"})
-              </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-coffee-950">
-              {product.name}
-            </h1>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed pt-1">
               {product.description}
             </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-coffee-50 border border-coffee-200 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-3xl font-extrabold text-coffee-950">
-              ${product.price.toFixed(2)}
-            </span>
-
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-bold border ${
-                product.stock > 0
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-rose-50 text-rose-700 border-rose-200"
-              }`}
-            >
-              {product.stock > 0
-                ? `In Stock (${product.stock} left)`
-                : "Out of Stock"}
-            </span>
           </div>
 
           <ProductPurchasePanel
@@ -128,10 +125,18 @@ export default async function ProductDetailPage({ params }: Props) {
             stock={product.stock}
             variants={product.variants}
           />
+        </div>
 
-          <StoreHighlights variant="compact" />
+        <div className="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-24">
+          <ProductGallery
+            images={product.images}
+            name={product.name}
+            stock={product.stock}
+          />
         </div>
       </div>
+
+      <StoreHighlights variant="compact" />
 
       <Suspense
         fallback={

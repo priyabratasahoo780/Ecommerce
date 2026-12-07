@@ -8,7 +8,7 @@ export default function WishlistToggleButton({
   variant = "icon",
 }: {
   productId: string;
-  variant?: "icon" | "button";
+  variant?: "icon" | "button" | "circle";
 }) {
   const hasHydrated = useWishlistStore((s) => s.hasHydrated);
   const toggleItem = useWishlistStore((s) => s.toggleItem);
@@ -17,6 +17,36 @@ export default function WishlistToggleButton({
   );
 
   const active = hasHydrated && isWishlisted;
+
+  if (variant === "circle") {
+    return (
+      <button
+        type="button"
+        onClick={() => toggleItem(productId)}
+        aria-label={active ? "Remove from wishlist" : "Add to wishlist"}
+        aria-pressed={active}
+        className={`w-11 h-11 rounded-full border flex items-center justify-center shrink-0 transition cursor-pointer ${
+          active
+            ? "border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100"
+            : "border-coffee-300 bg-white text-coffee-800 hover:bg-coffee-50 hover:border-coffee-400"
+        }`}
+      >
+        <svg
+          className="w-4 h-4"
+          fill={active ? "currentColor" : "none"}
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+          />
+        </svg>
+      </button>
+    );
+  }
 
   if (variant === "button") {
     return (

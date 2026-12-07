@@ -18,13 +18,6 @@ interface AngleFrame {
   origin: string;
 }
 
-const ANGLE_PRESETS = [
-  { label: "Front", deg: 0 },
-  { label: "Right", deg: 90 },
-  { label: "Back", deg: 180 },
-  { label: "Left", deg: 270 },
-];
-
 export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
   const validImages = useMemo(
     () => Array.from(new Set(images.filter(Boolean))),
@@ -60,7 +53,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
         },
         {
           id: "right",
-          label: "Right",
+          label: "Angle 2",
           imageIndex: 0,
           url,
           rotateY: -22,
@@ -69,21 +62,12 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
         },
         {
           id: "detail",
-          label: "Detail",
+          label: "Angle 3",
           imageIndex: 0,
           url,
           rotateY: 0,
-          scale: 1.55,
-          origin: "50% 34%",
-        },
-        {
-          id: "left",
-          label: "Left",
-          imageIndex: 0,
-          url,
-          rotateY: 22,
-          scale: 1.08,
-          origin: "32% 50%",
+          scale: 1.5,
+          origin: "50% 36%",
         },
       ];
     }
@@ -93,37 +77,13 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
         base[0],
         base[1],
         {
-          id: "detail-0",
-          label: "Detail",
-          imageIndex: 0,
-          url: base[0].url,
-          rotateY: 0,
-          scale: 1.5,
-          origin: "50% 34%",
-        },
-        {
           id: "angle-tilt",
-          label: "Side 3D",
+          label: "Angle 3",
           imageIndex: 1,
           url: base[1].url,
           rotateY: -18,
           scale: 1.06,
           origin: "60% 50%",
-        },
-      ];
-    }
-
-    if (base.length === 3) {
-      return [
-        ...base,
-        {
-          id: "detail-0",
-          label: "Detail",
-          imageIndex: 0,
-          url: base[0].url,
-          rotateY: 0,
-          scale: 1.5,
-          origin: "50% 34%",
         },
       ];
     }
@@ -141,11 +101,11 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
   const [autoSpin, setAutoSpin] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const draggingRef = useRef(false);
+  const dragMovedRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartDegRef = useRef(0);
 
-  const [zoomHover, setZoomHover] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const [zoomScale, setZoomScale] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
@@ -194,41 +154,24 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
       : Math.sin((normalizedDeg * Math.PI) / 180) * 26
     : activeFrame.rotateY;
 
-  function getAngleLabel(deg: number) {
-    if (deg < 45 || deg >= 315) return "Front View";
-    if (deg < 135) return "Right Angle";
-    if (deg < 225) return "Back View";
-    return "Left Angle";
-  }
-
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if (!spinMode) return;
     setAutoSpin(false);
     setIsDragging(true);
     draggingRef.current = true;
+    dragMovedRef.current = false;
     dragStartXRef.current = e.clientX;
     dragStartDegRef.current = angleDeg;
     e.currentTarget.setPointerCapture(e.pointerId);
   }
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    if (spinMode) {
-      if (!draggingRef.current) return;
-      const deltaX = e.clientX - dragStartXRef.current;
+    if (!draggingRef.current) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    if (Math.abs(deltaX) > 6) {
+      dragMovedRef.current = true;
+      if (!spinMode) setSpinMode(true);
       setAngleDeg(dragStartDegRef.current + deltaX * 1.1);
-      return;
     }
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(
-      0,
-      Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)
-    );
-    const y = Math.max(
-      0,
-      Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)
-    );
-    setZoomOrigin({ x, y });
   }
 
   function handlePointerUp(e: React.PointerEvent<HTMLDivElement>) {
@@ -238,6 +181,9 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
+    }
+    if (!dragMovedRef.current && !spinMode) {
+      setLightboxOpen(true);
     }
   }
 
@@ -267,275 +213,213 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
       }
     : undefined;
 
+  const combinedScale =
+    (spinMode ? 1 : activeFrame.scale) * zoomScale;
+
   const imgTransformStyle: React.CSSProperties | undefined =
-    !spinMode && zoomHover
+    combinedScale !== 1
       ? {
-          transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-          transform: `scale(${Math.max(1.85, activeFrame.scale * 1.3)})`,
-        }
-      : !spinMode && activeFrame.scale !== 1
-      ? {
-          transformOrigin: activeFrame.origin,
-          transform: `scale(${activeFrame.scale})`,
+          transformOrigin: spinMode ? "50% 50%" : activeFrame.origin,
+          transform: `scale(${combinedScale})`,
         }
       : undefined;
 
   return (
-    <div className="space-y-3">
-      
-      <div className="flex flex-col-reverse sm:flex-row gap-3 items-stretch">
-        
-        <div className="flex sm:flex-col gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 sm:w-16 shrink-0">
-          {frames.map((frame, idx) => {
-            const isActive = !spinMode && idx === activeFrameIndex;
-            const thumbUrl = failedIndexes[frame.imageIndex]
-              ? "/images/logo.svg"
-              : frame.url;
+    <div className="space-y-4">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`relative aspect-[4/3] rounded-3xl border border-coffee-200/90 bg-gradient-to-b from-coffee-50/75 via-white to-coffee-100/70 overflow-hidden shadow-xs select-none ${
+          spinMode
+            ? "cursor-grab active:cursor-grabbing"
+            : "cursor-grab active:cursor-grabbing"
+        }`}
+      >
+        <div
+          className="w-full h-full flex items-center justify-center p-6 sm:p-10"
+          style={stageTransformStyle}
+        >
+          <img
+            src={activeUrl}
+            alt={`${name} — ${activeFrame.label}`}
+            draggable={false}
+            onError={() =>
+              setFailedIndexes((prev) => ({
+                ...prev,
+                [activeFrame.imageIndex]: true,
+              }))
+            }
+            style={imgTransformStyle}
+            className="w-full h-full object-contain transition-transform duration-150"
+          />
+        </div>
 
-            return (
-              <button
-                key={frame.id}
-                type="button"
-                onClick={() => selectThumbnail(idx)}
-                onMouseEnter={() => selectThumbnail(idx)}
-                aria-label={`View ${frame.label} of ${name}`}
-                aria-pressed={isActive}
-                className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl border bg-white overflow-hidden shrink-0 transition cursor-pointer ${
-                  isActive
-                    ? "border-coffee-700 ring-2 ring-coffee-700/25 shadow-xs"
-                    : "border-coffee-200 hover:border-coffee-400 opacity-85 hover:opacity-100"
-                }`}
+        {typeof stock === "number" && stock <= 0 && (
+          <div className="absolute inset-0 bg-coffee-950/40 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
+            <span className="px-4 py-1.5 rounded-full bg-white text-coffee-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+              Out of Stock
+            </span>
+          </div>
+        )}
+
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 pointer-events-none"
+        >
+          <span className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-coffee-200/80 text-[11px] font-semibold text-coffee-900 shadow-2xs backdrop-blur-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-coffee-800" />
+            <span>Studio View · Drag to rotate angles</span>
+          </span>
+
+          <div className="pointer-events-auto inline-flex items-center rounded-full bg-white/95 border border-coffee-200/80 shadow-2xs backdrop-blur-xs overflow-hidden">
+            <button
+              type="button"
+              onClick={() =>
+                setZoomScale((z) => Math.min(2, Math.round((z + 0.25) * 100) / 100))
+              }
+              disabled={zoomScale >= 2}
+              aria-label="Zoom in"
+              className="px-2.5 py-1.5 text-xs font-bold text-coffee-900 hover:bg-coffee-100 disabled:opacity-40 cursor-pointer transition"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setZoomScale((z) => Math.max(1, Math.round((z - 0.25) * 100) / 100))
+              }
+              disabled={zoomScale <= 1}
+              aria-label="Zoom out"
+              className="px-2.5 py-1.5 text-xs font-bold text-coffee-900 hover:bg-coffee-100 disabled:opacity-40 cursor-pointer transition border-l border-coffee-200/70"
+            >
+              −
+            </button>
+          </div>
+        </div>
+
+        {frames.length > 1 && (
+          <div onPointerDown={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() =>
+                selectThumbnail(
+                  (activeFrameIndex - 1 + frames.length) % frames.length
+                )
+              }
+              aria-label="Previous product angle"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                selectThumbnail((activeFrameIndex + 1) % frames.length)
+              }
+              aria-label="Next product angle"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
+            >
+              ›
+            </button>
+          </div>
+        )}
+
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute bottom-3.5 inset-x-3.5 flex justify-center pointer-events-none"
+        >
+          <div className="pointer-events-auto inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-white/95 border border-coffee-200/90 p-1 shadow-sm backdrop-blur-xs">
+            {frames.map((frame, idx) => {
+              const isSelected = !spinMode && idx === activeFrameIndex;
+              return (
+                <button
+                  key={`${frame.id}-pill`}
+                  type="button"
+                  onClick={() => selectThumbnail(idx)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                    isSelected
+                      ? "bg-coffee-100 text-coffee-950 font-bold"
+                      : "text-stone-600 hover:text-coffee-950 hover:bg-coffee-50"
+                  }`}
+                >
+                  {frame.label}
+                </button>
+              );
+            })}
+
+            <span aria-hidden="true" className="w-px h-4 bg-coffee-200 mx-0.5" />
+
+            <button
+              type="button"
+              onClick={toggle360Mode}
+              aria-pressed={spinMode}
+              className={`px-3.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                spinMode
+                  ? "bg-coffee-700 text-white shadow-2xs"
+                  : "bg-coffee-950 text-white hover:bg-coffee-800"
+              }`}
+            >
+              {spinMode ? "Spinning" : "Spin"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3 overflow-x-auto pb-1">
+        {frames.map((frame, idx) => {
+          const isActive = !spinMode && idx === activeFrameIndex;
+          const thumbUrl = failedIndexes[frame.imageIndex]
+            ? "/images/logo.svg"
+            : frame.url;
+
+          return (
+            <button
+              key={frame.id}
+              type="button"
+              onClick={() => selectThumbnail(idx)}
+              aria-label={`View ${frame.label} of ${name}`}
+              aria-pressed={isActive}
+              className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border bg-white overflow-hidden shrink-0 transition cursor-pointer p-1.5 ${
+                isActive
+                  ? "border-coffee-900 ring-2 ring-coffee-900/20 shadow-xs"
+                  : "border-coffee-200 hover:border-coffee-400 opacity-85 hover:opacity-100"
+              }`}
+            >
+              <div
+                className="w-full h-full flex items-center justify-center"
+                style={
+                  frame.rotateY !== 0
+                    ? {
+                        transform: `perspective(400px) rotateY(${frame.rotateY}deg)`,
+                      }
+                    : undefined
+                }
               >
-                <div
-                  className="w-full h-full"
+                <img
+                  src={thumbUrl}
+                  alt={`${name} ${frame.label}`}
+                  onError={() =>
+                    setFailedIndexes((prev) => ({
+                      ...prev,
+                      [frame.imageIndex]: true,
+                    }))
+                  }
                   style={
-                    frame.rotateY !== 0
+                    frame.scale !== 1
                       ? {
-                          transform: `perspective(400px) rotateY(${frame.rotateY}deg)`,
+                          transformOrigin: frame.origin,
+                          transform: `scale(${frame.scale})`,
                         }
                       : undefined
                   }
-                >
-                  
-                  <img
-                    src={thumbUrl}
-                    alt={`${name} ${frame.label}`}
-                    onError={() =>
-                      setFailedIndexes((prev) => ({
-                        ...prev,
-                        [frame.imageIndex]: true,
-                      }))
-                    }
-                    style={
-                      frame.scale !== 1
-                        ? {
-                            transformOrigin: frame.origin,
-                            transform: `scale(${frame.scale})`,
-                          }
-                        : undefined
-                    }
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <span className="absolute bottom-0 inset-x-0 bg-coffee-950/65 text-white text-[9px] font-semibold text-center py-0.5 leading-none backdrop-blur-2xs">
-                  {frame.label}
-                </span>
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            onClick={toggle360Mode}
-            aria-pressed={spinMode}
-            className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl border flex flex-col items-center justify-center gap-0.5 shrink-0 transition cursor-pointer ${
-              spinMode
-                ? "border-coffee-700 bg-coffee-700 text-white shadow-xs ring-2 ring-coffee-700/25"
-                : "border-coffee-200 bg-coffee-50 text-coffee-800 hover:border-coffee-400 hover:bg-coffee-100 hover:text-coffee-800"
-            }`}
-          >
-            <span className="text-xs font-extrabold leading-none">360°</span>
-            <span className="text-[9px] font-semibold uppercase tracking-wide">
-              {spinMode ? "Active" : "View"}
-            </span>
-          </button>
-        </div>
-
-        <div className="flex-1 min-w-0 space-y-2.5">
-          <div
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onMouseEnter={() => {
-              if (!spinMode) setZoomHover(true);
-            }}
-            onMouseLeave={() => setZoomHover(false)}
-            className={`relative aspect-square rounded-2xl border border-coffee-200 bg-white overflow-hidden shadow-xs select-none ${
-              spinMode
-                ? "cursor-grab active:cursor-grabbing bg-gradient-to-b from-white to-coffee-50"
-                : "cursor-zoom-in"
-            }`}
-          >
-            <div
-              onClick={() => {
-                if (!spinMode) setLightboxOpen(true);
-              }}
-              className="w-full h-full flex items-center justify-center"
-              style={stageTransformStyle}
-            >
-              
-              <img
-                src={activeUrl}
-                alt={`${name} — ${activeFrame.label}`}
-                draggable={false}
-                onError={() =>
-                  setFailedIndexes((prev) => ({
-                    ...prev,
-                    [activeFrame.imageIndex]: true,
-                  }))
-                }
-                style={imgTransformStyle}
-                className="w-full h-full object-cover transition-transform duration-150"
-              />
-            </div>
-
-            {typeof stock === "number" && stock <= 0 && (
-              <div className="absolute inset-0 bg-coffee-950/40 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
-                <span className="px-4 py-1.5 rounded-full bg-white text-coffee-950 text-xs font-bold uppercase tracking-wider shadow-sm">
-                  Out of Stock
-                </span>
+                  className="w-full h-full object-contain rounded-lg"
+                />
               </div>
-            )}
-
-            <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggle360Mode();
-                }}
-                className={`pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs backdrop-blur-xs transition cursor-pointer ${
-                  spinMode
-                    ? "bg-coffee-700 text-white"
-                    : "bg-white/90 text-coffee-900 border border-coffee-200 hover:bg-white"
-                }`}
-              >
-                <span>↻</span>
-                <span>{spinMode ? "Exit 360°" : "360° View"}</span>
-              </button>
-
-              {!spinMode && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxOpen(true);
-                  }}
-                  aria-label="Open fullscreen zoom"
-                  className="pointer-events-auto px-2.5 py-1 rounded-full bg-white/90 border border-coffee-200 text-coffee-800 hover:bg-white text-[11px] font-semibold shadow-xs backdrop-blur-xs transition cursor-pointer"
-                >
-                  Zoom ⤢
-                </button>
-              )}
-            </div>
-
-            {!spinMode && frames.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    selectThumbnail(
-                      (activeFrameIndex - 1 + frames.length) % frames.length
-                    );
-                  }}
-                  aria-label="Previous product angle"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    selectThumbnail((activeFrameIndex + 1) % frames.length);
-                  }}
-                  aria-label="Next product angle"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-coffee-200 text-coffee-800 flex items-center justify-center shadow-xs transition cursor-pointer"
-                >
-                  ›
-                </button>
-              </>
-            )}
-
-            {spinMode ? (
-              <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none">
-                <span className="px-2.5 py-1 rounded-full bg-coffee-950/75 text-white text-[11px] font-semibold backdrop-blur-xs">
-                  {getAngleLabel(normalizedDeg)} · {Math.round(normalizedDeg)}°
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-white/90 text-coffee-800 text-[10px] font-semibold border border-coffee-200">
-                  Drag left/right to rotate
-                </span>
-              </div>
-            ) : (
-              <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none">
-                <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/90 border border-coffee-200 text-stone-600 text-[10px] font-medium">
-                  Hover to zoom · Click to expand
-                </span>
-                <span className="ml-auto px-2.5 py-1 rounded-full bg-coffee-950/75 text-white text-[11px] font-semibold backdrop-blur-xs tabular-nums">
-                  {activeFrame.label} ({activeFrameIndex + 1}/{frames.length})
-                </span>
-              </div>
-            )}
-          </div>
-
-          {spinMode && (
-            <div className="rounded-xl border border-coffee-200 bg-coffee-100/70 p-3 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-coffee-800 tabular-nums">
-                  360° Turntable · {Math.round(normalizedDeg)}°
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setAutoSpin((s) => !s)}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-coffee-200 text-coffee-800 hover:bg-coffee-200 text-[11px] font-bold transition cursor-pointer"
-                >
-                  {autoSpin ? "Pause ❚❚" : "Auto Spin ↻"}
-                </button>
-              </div>
-
-              <input
-                type="range"
-                min={0}
-                max={359}
-                value={Math.round(normalizedDeg)}
-                aria-label="Rotate product 360 degrees"
-                onChange={(e) => {
-                  setAutoSpin(false);
-                  setAngleDeg(Number(e.target.value));
-                }}
-                className="w-full accent-coffee-700 cursor-pointer"
-              />
-
-              <div className="grid grid-cols-4 gap-1.5">
-                {ANGLE_PRESETS.map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => {
-                      setAutoSpin(false);
-                      setAngleDeg(preset.deg);
-                    }}
-                    className="py-1 rounded-lg bg-white border border-coffee-200 hover:border-coffee-400 text-[11px] font-semibold text-coffee-800 transition cursor-pointer"
-                  >
-                    {preset.label} ({preset.deg}°)
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+            </button>
+          );
+        })}
       </div>
 
       {lightboxOpen && (
@@ -557,10 +441,12 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full aspect-square max-h-[75vh] rounded-2xl overflow-hidden bg-white flex items-center justify-center"
+            className="relative max-w-3xl w-full aspect-square max-h-[75vh] rounded-2xl overflow-hidden bg-white flex items-center justify-center p-6"
           >
-            <div className="w-full h-full flex items-center justify-center" style={stageTransformStyle}>
-              
+            <div
+              className="w-full h-full flex items-center justify-center"
+              style={stageTransformStyle}
+            >
               <img
                 src={activeUrl}
                 alt={`${name} — ${activeFrame.label}`}
@@ -586,13 +472,12 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                 key={`${frame.id}-lb`}
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
-                className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 transition cursor-pointer ${
+                className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 bg-white p-1 transition cursor-pointer ${
                   idx === activeFrameIndex
-                    ? "border-coffee-600 scale-105"
+                    ? "border-coffee-500 scale-105"
                     : "border-white/30 opacity-70 hover:opacity-100"
                 }`}
               >
-                
                 <img
                   src={
                     failedIndexes[frame.imageIndex]
@@ -600,7 +485,7 @@ export function ProductGallery({ images, name, stock }: ProductGalleryProps) {
                       : frame.url
                   }
                   alt={`${name} ${frame.label}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </button>
             ))}
