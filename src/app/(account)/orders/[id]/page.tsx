@@ -102,7 +102,7 @@ export default async function OrderDetailPage({
               </span>
             </div>
             <div className="flex justify-between font-extrabold text-coffee-950 text-base pt-1">
-              <span>Total (COD)</span>
+              <span>Total ({order.paymentMethod})</span>
               <span>${order.total.toFixed(2)}</span>
             </div>
           </div>
@@ -122,6 +122,15 @@ export default async function OrderDetailPage({
               {order.shippingAddress.pincode}
             </p>
             <p className="text-stone-500">Phone: {order.shippingAddress.phone}</p>
+            <p className="text-coffee-800 font-semibold pt-1">
+              Payment:{" "}
+              {order.paymentMethod === "UPI"
+                ? "UPI"
+                : order.paymentMethod === "CARD"
+                ? "Credit / Debit Card"
+                : "Cash on Delivery"}
+              {order.paymentReference ? ` (${order.paymentReference})` : ""}
+            </p>
           </div>
 
           <div className="rounded-2xl border border-coffee-200 bg-white p-5 space-y-3 shadow-xs">

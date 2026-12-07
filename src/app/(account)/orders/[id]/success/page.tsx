@@ -142,7 +142,15 @@ export default async function OrderSuccessPage({
               </span>
             </div>
             <div className="pt-2 border-t border-coffee-200 flex justify-between text-base font-extrabold text-coffee-950 tabular-nums">
-              <span>Total (Cash on Delivery)</span>
+              <span>
+                Total (
+                {order.paymentMethod === "UPI"
+                  ? "UPI"
+                  : order.paymentMethod === "CARD"
+                  ? "Card"
+                  : "Cash on Delivery"}
+                )
+              </span>
               <span>${order.total.toFixed(2)}</span>
             </div>
           </div>
@@ -168,10 +176,16 @@ export default async function OrderSuccessPage({
               Payment & Delivery
             </p>
             <p className="font-semibold text-coffee-950 text-sm">
-              Cash on Delivery ({order.paymentMethod})
+              {order.paymentMethod === "UPI"
+                ? "UPI Payment"
+                : order.paymentMethod === "CARD"
+                ? "Credit / Debit Card"
+                : "Cash on Delivery"}
+              {order.paymentReference ? ` (${order.paymentReference})` : ""}
             </p>
             <p>
-              Pay <span className="font-bold text-coffee-950">${order.total.toFixed(2)}</span> upon delivery.
+              Order total:{" "}
+              <span className="font-bold text-coffee-950">${order.total.toFixed(2)}</span>
             </p>
             <p className="text-stone-500">
               You can cancel this order anytime before it is confirmed or shipped.

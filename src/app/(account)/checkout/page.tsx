@@ -13,7 +13,7 @@ export default async function CheckoutPage() {
       <div>
         <h1 className="text-2xl font-bold text-coffee-950">Checkout</h1>
         <p className="text-sm text-stone-500">
-          Complete your Cash on Delivery shipping details to place your order.
+          Complete your shipping address and payment method to place your order.
         </p>
       </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { placeOrderAction } from "@/actions/order.actions";
 import { syncCartAction } from "@/actions/cart.actions";
@@ -39,6 +39,7 @@ export default function CheckoutForm({
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormValues>({
@@ -50,8 +51,35 @@ export default function CheckoutForm({
       city: "",
       state: "",
       pincode: "",
+      paymentMethod: "COD",
+      upiId: "",
+      cardName: "",
+      cardLast4: "",
     },
   });
+
+  const selectedPayment = useWatch({ control, name: "paymentMethod" }) ?? "COD";
+
+  const PAYMENT_OPTIONS = [
+    {
+      value: "COD" as const,
+      badge: "CASH",
+      title: "Cash on delivery",
+      description: "Pay in cash when your order arrives.",
+    },
+    {
+      value: "UPI" as const,
+      badge: "UPI",
+      title: "UPI",
+      description: "Enter your UPI ID or linked mobile number.",
+    },
+    {
+      value: "CARD" as const,
+      badge: "CARD",
+      title: "Credit or debit card",
+      description: "Enter a card name and a four-digit reference.",
+    },
+  ];
 
   async function onSubmit(values: CheckoutFormValues) {
     setServerError(null);
@@ -105,12 +133,12 @@ export default function CheckoutForm({
         className="lg:col-span-7 rounded-2xl border border-coffee-200 bg-white p-6 space-y-4 shadow-xs"
       >
         <div className="border-b border-coffee-100 pb-3">
-          <h2 className="text-lg font-bold text-coffee-950">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-coffee-700">
+            Step 1 · Shipping
+          </p>
+          <h2 className="text-lg font-bold text-coffee-950 mt-0.5">
             Delivery Address
           </h2>
-          <p className="text-xs text-stone-500">
-            Payment Method: <span className="font-semibold text-coffee-800">Cash on Delivery (COD)</span>
-          </p>
         </div>
 
         {serverError && (
@@ -258,6 +286,154 @@ export default function CheckoutForm({
           </div>
         </div>
 
+        <div className="pt-4 border-t border-coffee-100 space-y-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-coffee-700">
+              Step 2 · Payment
+            </p>
+            <h2 className="text-lg font-bold text-coffee-950 mt-0.5">
+              Payment method
+            </h2>
+            <p className="text-xs text-stone-500 mt-0.5">
+              Choose how you would like to pay
+            </p>
+          </div>
+
+          <div
+            role="radiogroup"
+            aria-label="Payment method"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+          >
+            {PAYMENT_OPTIONS.map((opt) => {
+              const active = selectedPayment === opt.value;
+              return (
+                <label
+                  key={opt.value}
+                  className={`relative flex flex-col justify-between rounded-2xl border p-4 cursor-pointer transition-all ${
+                    active
+                      ? "border-coffee-700 bg-coffee-50/70 ring-1 ring-coffee-700 shadow-xs"
+                      : "border-coffee-200 bg-white hover:border-coffee-300"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    value={opt.value}
+                    {...register("paymentMethod")}
+                    className="sr-only"
+                  />
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wider uppercase ${
+                        active
+                          ? "bg-coffee-700 text-white"
+                          : "bg-coffee-100 text-coffee-700"
+                      }`}
+                    >
+                      {opt.badge}
+                    </span>
+                    <span
+                      className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                        active
+                          ? "border-coffee-700"
+                          : "border-stone-400"
+                      }`}
+                    >
+                      {active && (
+                        <span className="w-2 h-2 rounded-full bg-coffee-700" />
+                      )}
+                    </span>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-bold text-coffee-950">
+                      {opt.title}
+                    </p>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      {opt.description}
+                    </p>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+
+          {selectedPayment === "UPI" && (
+            <div className="rounded-xl border border-coffee-200 bg-coffee-50/60 p-4 space-y-1.5">
+              <label
+                htmlFor="checkout-upiId"
+                className="block text-xs font-semibold text-coffee-800"
+              >
+                UPI ID or Linked Mobile Number
+              </label>
+              <input
+                id="checkout-upiId"
+                type="text"
+                placeholder="e.g. name@okaxis or 9876543210"
+                {...register("upiId")}
+                aria-invalid={Boolean(errors.upiId)}
+                aria-describedby={errors.upiId ? "err-upiId" : undefined}
+                className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
+              />
+              {errors.upiId && (
+                <p id="err-upiId" role="alert" className="text-xs text-rose-600 mt-1">
+                  {errors.upiId.message}
+                </p>
+              )}
+            </div>
+          )}
+
+          {selectedPayment === "CARD" && (
+            <div className="rounded-xl border border-coffee-200 bg-coffee-50/60 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="checkout-cardName"
+                  className="block text-xs font-semibold text-coffee-800 mb-1"
+                >
+                  Name on Card
+                </label>
+                <input
+                  id="checkout-cardName"
+                  type="text"
+                  placeholder="Alex Rivera"
+                  {...register("cardName")}
+                  aria-invalid={Boolean(errors.cardName)}
+                  aria-describedby={errors.cardName ? "err-cardName" : undefined}
+                  className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
+                />
+                {errors.cardName && (
+                  <p id="err-cardName" role="alert" className="text-xs text-rose-600 mt-1">
+                    {errors.cardName.message}
+                  </p>
+                )}
+              </div>
+              <div>
+                <label
+                  htmlFor="checkout-cardLast4"
+                  className="block text-xs font-semibold text-coffee-800 mb-1"
+                >
+                  Last 4 Digits
+                </label>
+                <input
+                  id="checkout-cardLast4"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={4}
+                  placeholder="4242"
+                  {...register("cardLast4")}
+                  aria-invalid={Boolean(errors.cardLast4)}
+                  aria-describedby={errors.cardLast4 ? "err-cardLast4" : undefined}
+                  className="w-full rounded-xl border border-coffee-300 bg-white px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
+                />
+                {errors.cardLast4 && (
+                  <p id="err-cardLast4" role="alert" className="text-xs text-rose-600 mt-1">
+                    {errors.cardLast4.message}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
         <button
           type="submit"
           disabled={isSubmitting}
@@ -265,7 +441,13 @@ export default function CheckoutForm({
         >
           {isSubmitting
             ? "Placing Order..."
-            : `Place Order (Cash on Delivery • $${total.toFixed(2)})`}
+            : `Place Order (${
+                selectedPayment === "UPI"
+                  ? "UPI"
+                  : selectedPayment === "CARD"
+                  ? "Card"
+                  : "Cash on Delivery"
+              } • $${total.toFixed(2)})`}
         </button>
       </form>
 

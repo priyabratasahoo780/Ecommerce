@@ -3,7 +3,11 @@ import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
 import Cart from "@/models/Cart";
 import Product from "@/models/Product";
-import Order, { type IOrderDocument, type IShippingAddress } from "@/models/Order";
+import Order, {
+  type IOrderDocument,
+  type IShippingAddress,
+  type PaymentMethod,
+} from "@/models/Order";
 import RevenueEntry from "@/models/RevenueEntry";
 import {
   findTransitionRule,
@@ -32,7 +36,8 @@ export interface SerializedOrder {
   subtotal: number;
   shippingFee: number;
   total: number;
-  paymentMethod: "COD";
+  paymentMethod: PaymentMethod;
+  paymentReference?: string;
   status: OrderStatus;
   statusHistory: Array<{
     status: OrderStatus;
@@ -79,7 +84,8 @@ export function serializeOrder(doc: IOrderDocument | Record<string, unknown>): S
     subtotal: Number(raw.subtotal ?? 0),
     shippingFee: Number(raw.shippingFee ?? 0),
     total: Number(raw.total ?? 0),
-    paymentMethod: "COD",
+    paymentMethod: (raw.paymentMethod as PaymentMethod) || "COD",
+    paymentReference: raw.paymentReference ? String(raw.paymentReference) : undefined,
     status: (raw.status as OrderStatus) ?? "PENDING",
     statusHistory: history.map((h: Record<string, unknown>) => ({
       status: h.status as OrderStatus,
@@ -103,7 +109,8 @@ function generateOrderNumber(): string {
 
 export async function placeOrderFromDbCart(
   userId: string,
-  shippingAddress: IShippingAddress
+  shippingAddress: IShippingAddress,
+  payment?: { paymentMethod: PaymentMethod; paymentReference?: string }
 ): Promise<
   | { ok: true; order: SerializedOrder }
   | { ok: false; status: number; error: string }
@@ -190,6 +197,15 @@ export async function placeOrderFromDbCart(
     subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
   const total = Math.round((subtotal + shippingFee) * 100) / 100;
 
+  const paymentMethod: PaymentMethod = payment?.paymentMethod ?? "COD";
+  const paymentReference = payment?.paymentReference?.trim() || undefined;
+  const methodLabel =
+    paymentMethod === "UPI"
+      ? `UPI${paymentReference ? ` (${paymentReference})` : ""}`
+      : paymentMethod === "CARD"
+      ? `Card${paymentReference ? ` (${paymentReference})` : ""}`
+      : "Cash on Delivery";
+
   const order = await Order.create({
     orderNumber: generateOrderNumber(),
     user: userId,
@@ -198,14 +214,15 @@ export async function placeOrderFromDbCart(
     subtotal,
     shippingFee,
     total,
-    paymentMethod: "COD",
+    paymentMethod,
+    paymentReference,
     status: "PENDING",
     statusHistory: [
       {
         status: "PENDING",
         changedBy: new mongoose.Types.ObjectId(userId),
         role: "USER",
-        note: "Order placed (Cash on Delivery)",
+        note: `Order placed (${methodLabel})`,
         changedAt: new Date(),
       },
     ],

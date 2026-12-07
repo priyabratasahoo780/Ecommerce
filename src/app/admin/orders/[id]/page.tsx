@@ -80,7 +80,7 @@ export default async function AdminOrderDetailPage({
             ))}
           </div>
           <div className="pt-3 border-t border-slate-100 flex justify-between text-base font-extrabold text-slate-900">
-            <span>Total (COD)</span>
+            <span>Total ({order.paymentMethod})</span>
             <span>${order.total.toFixed(2)}</span>
           </div>
         </div>
@@ -102,6 +102,10 @@ export default async function AdminOrderDetailPage({
               {order.shippingAddress.pincode}
             </p>
             <p className="text-slate-500">Phone: {order.shippingAddress.phone}</p>
+            <p className="text-slate-700 font-semibold pt-1">
+              Payment: {order.paymentMethod}
+              {order.paymentReference ? ` (${order.paymentReference})` : ""}
+            </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-2xs">

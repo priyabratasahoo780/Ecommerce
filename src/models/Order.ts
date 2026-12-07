@@ -1,6 +1,9 @@
 import mongoose, { Document, Model, Schema } from "mongoose";
 import { ORDER_STATUSES, type ActorRole, type OrderStatus } from "@/lib/order-status";
 
+export const PAYMENT_METHODS = ["COD", "UPI", "CARD"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
 export interface IOrderItemSnapshot {
   product: mongoose.Types.ObjectId;
   name: string;
@@ -35,7 +38,8 @@ export interface IOrder {
   subtotal: number;
   shippingFee: number;
   total: number;
-  paymentMethod: "COD";
+  paymentMethod: PaymentMethod;
+  paymentReference?: string;
   status: OrderStatus;
   statusHistory: IStatusHistoryEntry[];
   deliveredAt?: Date;
@@ -107,8 +111,12 @@ const orderSchema = new Schema<IOrderDocument>(
     total: { type: Number, required: true, min: 0 },
     paymentMethod: {
       type: String,
-      enum: ["COD"],
+      enum: PAYMENT_METHODS,
       default: "COD",
+    },
+    paymentReference: {
+      type: String,
+      trim: true,
     },
     status: {
       type: String,

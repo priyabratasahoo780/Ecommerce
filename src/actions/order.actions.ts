@@ -40,7 +40,28 @@ export async function placeOrderAction(
 
   let createdOrderId = "";
   try {
-    const result = await placeOrderFromDbCart(user.id, parsed.data);
+    const paymentReference =
+      parsed.data.paymentMethod === "UPI"
+        ? parsed.data.upiId?.trim()
+        : parsed.data.paymentMethod === "CARD"
+        ? `${parsed.data.cardName?.trim()} •••• ${parsed.data.cardLast4?.trim()}`
+        : undefined;
+
+    const result = await placeOrderFromDbCart(
+      user.id,
+      {
+        fullName: parsed.data.fullName,
+        phone: parsed.data.phone,
+        addressLine: parsed.data.addressLine,
+        city: parsed.data.city,
+        state: parsed.data.state,
+        pincode: parsed.data.pincode,
+      },
+      {
+        paymentMethod: parsed.data.paymentMethod,
+        paymentReference,
+      }
+    );
     if (!result.ok) {
       return { success: false, message: result.error };
     }
