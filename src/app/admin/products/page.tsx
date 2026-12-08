@@ -109,7 +109,7 @@ export default async function AdminProductsPage({
             </thead>
             <tbody className="divide-y divide-slate-100">
               {products.map((product) => (
-                <tr key={product.id} className="hover:bg-slate-50">
+                <tr key={product.id} className="hover:bg-orange-50/40 transition">
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
                       

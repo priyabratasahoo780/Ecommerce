@@ -43,9 +43,14 @@ export default async function AdminUsersPage() {
               {users.map((u) => {
                 const id = u._id.toString();
                 return (
-                  <tr key={id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-bold text-slate-900">
-                      {u.name}
+                  <tr key={id} className="hover:bg-orange-50/40 transition">
+                    <td className="py-3 px-4 font-bold text-stone-900">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-orange-100 text-orange-700 text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                          {u.name.charAt(0).toUpperCase()}
+                        </span>
+                        <span>{u.name}</span>
+                      </div>
                     </td>
                     <td className="py-3 px-4 text-slate-600">{u.email}</td>
                     <td className="py-3 px-4">
