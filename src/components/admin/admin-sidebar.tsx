@@ -74,22 +74,22 @@ export function AdminSidebar({ userName, userEmail }: AdminSidebarProps) {
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <aside className="w-full md:w-64 md:min-h-screen md:sticky md:top-0 bg-gradient-to-b from-orange-50 via-orange-50/90 to-amber-50/75 text-stone-800 shrink-0 flex flex-col justify-between p-4 sm:p-5 border-b md:border-b-0 md:border-r border-orange-200/80">
-      <div className="space-y-4 md:space-y-6">
-        <div className="flex items-center justify-between gap-3">
+    <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:z-30 md:overflow-y-auto bg-gradient-to-b from-[#FFF7ED] via-[#FFEDD5]/70 to-[#FEF3C7]/45 text-stone-800 shrink-0 flex flex-col justify-between p-4 sm:p-5 border-b md:border-b-0 md:border-r border-orange-200/90">
+      <div className="space-y-5">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 border border-orange-200/80 p-2.5 shadow-2xs">
           <Link
             href="/admin"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5"
+            className="flex items-center gap-2.5 min-w-0"
           >
             <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white font-extrabold flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/25">
               N
             </span>
-            <div>
-              <p className="text-sm font-extrabold text-stone-900 leading-tight">
+            <div className="min-w-0">
+              <p className="text-sm font-extrabold text-stone-900 leading-tight truncate">
                 NovaMart Admin
               </p>
-              <p className="text-[11px] font-semibold text-orange-600">
+              <p className="text-[11px] font-semibold text-orange-600 truncate">
                 Control Center
               </p>
             </div>
@@ -118,6 +118,9 @@ export function AdminSidebar({ userName, userEmail }: AdminSidebarProps) {
           aria-label="Admin navigation"
           className={`${mobileOpen ? "flex" : "hidden"} md:flex flex-col gap-1.5`}
         >
+          <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-orange-700/70">
+            Menu
+          </p>
           {ADMIN_NAV.map((item) => {
             const active = isActive(item.href, item.exact);
             return (
