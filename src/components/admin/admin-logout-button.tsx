@@ -18,7 +18,7 @@ export default function AdminLogoutButton() {
     <button
       type="button"
       onClick={() => void handleLogout()}
-      className="w-full py-2 rounded-xl bg-rose-600/20 border border-rose-500/30 text-rose-300 hover:bg-rose-600 hover:text-white text-xs font-semibold transition cursor-pointer"
+      className="w-full py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-semibold transition cursor-pointer"
     >
       Sign Out
     </button>

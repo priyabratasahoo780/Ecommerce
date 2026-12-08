@@ -55,7 +55,7 @@ export default async function AdminProductsPage({
 
         <Link
           href="/admin/products/new"
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition"
+          className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition shadow-2xs"
         >
           + Add Product
         </Link>
@@ -64,7 +64,7 @@ export default async function AdminProductsPage({
       <form
         action="/admin/products"
         method="GET"
-        className="flex flex-wrap gap-3 p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs"
+        className="flex flex-wrap gap-3 p-4 rounded-2xl border border-orange-200/80 bg-white shadow-2xs"
       >
         <input
           type="text"
@@ -87,16 +87,16 @@ export default async function AdminProductsPage({
         </select>
         <button
           type="submit"
-          className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold cursor-pointer transition"
         >
           Filter
         </button>
       </form>
 
-      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <div className="rounded-2xl border border-orange-200/80 bg-white overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+            <thead className="bg-orange-50/70 border-b border-orange-200/80 text-stone-500 uppercase">
               <tr>
                 <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4">Category</th>
@@ -156,7 +156,7 @@ export default async function AdminProductsPage({
                   <td className="py-3 px-4 text-right space-x-2">
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white text-[11px] font-semibold transition"
+                      className="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 border border-orange-200/70 hover:bg-orange-500 hover:text-white text-[11px] font-semibold transition"
                     >
                       Edit
                     </Link>

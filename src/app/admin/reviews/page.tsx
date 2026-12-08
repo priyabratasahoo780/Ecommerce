@@ -18,7 +18,7 @@ export default async function AdminReviewsPage() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <div className="rounded-2xl border border-orange-200/80 bg-white overflow-hidden shadow-2xs">
         {reviews.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">
             No reviews submitted yet.
@@ -26,7 +26,7 @@ export default async function AdminReviewsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <thead className="bg-orange-50/70 border-b border-orange-200/80 text-stone-500 uppercase">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Customer</th>
@@ -41,7 +41,7 @@ export default async function AdminReviewsPage() {
                     <td className="py-3 px-4 font-semibold text-slate-900">
                       <Link
                         href={`/products/${r.productId}`}
-                        className="hover:text-indigo-600 hover:underline"
+                        className="hover:text-orange-600 hover:underline"
                       >
                         {r.productName}
                       </Link>

@@ -11,7 +11,7 @@ export default async function NewProductPage() {
       <div>
         <Link
           href="/admin/products"
-          className="text-xs font-semibold text-indigo-600 hover:underline"
+          className="text-xs font-semibold text-orange-600 hover:underline"
         >
           ← Back to Products
         </Link>

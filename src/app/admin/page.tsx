@@ -10,9 +10,9 @@ async function AdminDashboardContent() {
   const stats = await getAdminStats();
 
   const orderCards = [
-    { label: "Total Orders", value: stats.orders.total, tone: "text-slate-900" },
-    { label: "Pending Orders", value: stats.orders.pending, tone: "text-amber-600" },
-    { label: "In Progress", value: stats.orders.inProgress, tone: "text-blue-600" },
+    { label: "Total Orders", value: stats.orders.total, tone: "text-stone-900" },
+    { label: "Pending Orders", value: stats.orders.pending, tone: "text-orange-600" },
+    { label: "In Progress", value: stats.orders.inProgress, tone: "text-amber-600" },
     { label: "Delivered", value: stats.orders.delivered, tone: "text-emerald-600" },
     { label: "Cancelled / Rejected", value: stats.orders.cancelledOrRejected, tone: "text-rose-600" },
     { label: "Return Requests", value: stats.orders.returnRequested, tone: "text-purple-600" },
@@ -38,10 +38,10 @@ async function AdminDashboardContent() {
           {revenueCards.map((card) => (
             <div
               key={card.label}
-              className="p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs"
+              className="p-5 rounded-2xl border border-orange-200/80 bg-gradient-to-br from-white via-white to-orange-50/70 shadow-2xs hover:border-orange-300 hover:shadow-sm transition"
             >
-              <p className="text-xs font-semibold text-slate-500">{card.label}</p>
-              <p className="text-2xl font-extrabold text-slate-900 mt-1">
+              <p className="text-xs font-semibold text-stone-500">{card.label}</p>
+              <p className="text-2xl font-extrabold text-stone-900 mt-1 tabular-nums">
                 ${card.value.toFixed(2)}
               </p>
             </div>
@@ -57,23 +57,23 @@ async function AdminDashboardContent() {
           {orderCards.map((card) => (
             <div
               key={card.label}
-              className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs"
+              className="p-4 rounded-2xl border border-orange-200/75 bg-white shadow-2xs hover:border-orange-300 transition"
             >
-              <p className="text-xs font-semibold text-slate-500">{card.label}</p>
-              <p className={`text-2xl font-extrabold mt-1 ${card.tone}`}>
+              <p className="text-xs font-semibold text-stone-500">{card.label}</p>
+              <p className={`text-2xl font-extrabold mt-1 tabular-nums ${card.tone}`}>
                 {card.value}
               </p>
             </div>
           ))}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs">
-            <p className="text-xs font-semibold text-slate-500">Active Products</p>
-            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+          <div className="p-4 rounded-2xl border border-orange-200/75 bg-white shadow-2xs">
+            <p className="text-xs font-semibold text-stone-500">Active Products</p>
+            <p className="text-2xl font-extrabold text-stone-900 mt-1 tabular-nums">
               {stats.counts.totalProducts}
             </p>
           </div>
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs">
-            <p className="text-xs font-semibold text-slate-500">Customers</p>
-            <p className="text-2xl font-extrabold text-slate-900 mt-1">
+          <div className="p-4 rounded-2xl border border-orange-200/75 bg-white shadow-2xs">
+            <p className="text-xs font-semibold text-stone-500">Customers</p>
+            <p className="text-2xl font-extrabold text-stone-900 mt-1 tabular-nums">
               {stats.counts.totalCustomers}
             </p>
           </div>
@@ -81,12 +81,12 @@ async function AdminDashboardContent() {
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs">
+        <div className="lg:col-span-8 rounded-2xl border border-orange-200/80 bg-white p-5 space-y-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">Recent Orders</h2>
+            <h2 className="text-base font-bold text-stone-900">Recent Orders</h2>
             <Link
               href="/admin/orders"
-              className="text-xs font-semibold text-indigo-600 hover:underline"
+              className="text-xs font-semibold text-orange-600 hover:underline"
             >
               Manage Orders →
             </Link>
@@ -94,7 +94,7 @@ async function AdminDashboardContent() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-400 uppercase">
+              <thead className="border-b border-orange-200/70 text-stone-400 uppercase">
                 <tr>
                   <th className="py-2 pr-3">Order</th>
                   <th className="py-2 pr-3">Customer</th>
@@ -102,21 +102,21 @@ async function AdminDashboardContent() {
                   <th className="py-2 text-right">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-orange-100/80">
                 {stats.recentOrders.map((order) => {
                   const customerName =
                     typeof order.user === "object" ? order.user.name : "User";
                   return (
-                    <tr key={order.id} className="hover:bg-slate-50">
+                    <tr key={order.id} className="hover:bg-orange-50/40">
                       <td className="py-2.5 pr-3 font-mono font-bold">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="text-indigo-600 hover:underline"
+                          className="text-orange-600 hover:underline"
                         >
                           {order.orderNumber}
                         </Link>
                       </td>
-                      <td className="py-2.5 pr-3 text-slate-700">{customerName}</td>
+                      <td className="py-2.5 pr-3 text-stone-700">{customerName}</td>
                       <td className="py-2.5 pr-3">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadgeClasses(
@@ -126,7 +126,7 @@ async function AdminDashboardContent() {
                           {order.status}
                         </span>
                       </td>
-                      <td className="py-2.5 text-right font-bold text-slate-900">
+                      <td className="py-2.5 text-right font-bold text-stone-900">
                         ${order.total.toFixed(2)}
                       </td>
                     </tr>
@@ -137,31 +137,31 @@ async function AdminDashboardContent() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs">
+        <div className="lg:col-span-4 rounded-2xl border border-orange-200/80 bg-white p-5 space-y-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-stone-900">
               Low Stock (≤ 5)
             </h2>
             <Link
               href="/admin/products"
-              className="text-xs font-semibold text-indigo-600 hover:underline"
+              className="text-xs font-semibold text-orange-600 hover:underline"
             >
               Inventory →
             </Link>
           </div>
 
           {stats.lowStockProducts.length === 0 ? (
-            <p className="text-xs text-slate-500">All products are well stocked.</p>
+            <p className="text-xs text-stone-500">All products are well stocked.</p>
           ) : (
             <ul className="space-y-2.5">
               {stats.lowStockProducts.map((p) => (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between gap-2 text-xs border-b border-slate-100 pb-2"
+                  className="flex items-center justify-between gap-2 text-xs border-b border-orange-100/80 pb-2"
                 >
                   <Link
                     href={`/admin/products/${p.id}/edit`}
-                    className="font-semibold text-slate-800 hover:text-indigo-600 truncate"
+                    className="font-semibold text-stone-800 hover:text-orange-600 truncate"
                   >
                     {p.name}
                   </Link>

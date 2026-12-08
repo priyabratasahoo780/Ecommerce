@@ -51,20 +51,21 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-orange-50/45 flex flex-col md:flex-row">
       <AdminSidebar userName={user.name} userEmail={user.email} />
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+        <header className="bg-white/95 backdrop-blur-xs border-b border-orange-200/80 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
               Admin Workspace
             </span>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <Link
               href="/admin/products/new"
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition"
+              className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-2xs transition"
             >
               + New Product
             </Link>

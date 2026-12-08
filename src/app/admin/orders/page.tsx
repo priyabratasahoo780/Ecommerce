@@ -65,7 +65,7 @@ export default async function AdminOrdersPage({
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold cursor-pointer transition"
           >
             Search
           </button>
@@ -81,8 +81,8 @@ export default async function AdminOrdersPage({
               href={buildHref(tab.key, 1)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
                 active
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  ? "bg-orange-500 text-white border-orange-500 shadow-2xs"
+                  : "bg-white text-stone-600 border-orange-200/80 hover:bg-orange-50"
               }`}
             >
               {tab.label}
@@ -91,7 +91,7 @@ export default async function AdminOrdersPage({
         })}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <div className="rounded-2xl border border-orange-200/80 bg-white overflow-hidden shadow-2xs">
         {orders.length === 0 ? (
           <div className="p-10 text-center text-sm text-slate-500">
             No orders found for status <span className="font-semibold">{status}</span>.
@@ -99,7 +99,7 @@ export default async function AdminOrdersPage({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <thead className="bg-orange-50/70 border-b border-orange-200/80 text-stone-500 uppercase">
                 <tr>
                   <th className="py-3 px-4">Order #</th>
                   <th className="py-3 px-4">Customer</th>
@@ -149,7 +149,7 @@ export default async function AdminOrdersPage({
                       <td className="py-3 px-4 text-right">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white font-semibold transition"
+                          className="px-3 py-1.5 rounded-lg bg-orange-50 text-orange-700 border border-orange-200/70 hover:bg-orange-500 hover:text-white font-semibold transition"
                         >
                           Manage →
                         </Link>

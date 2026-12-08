@@ -27,10 +27,10 @@ export default async function AdminUsersPage() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <div className="rounded-2xl border border-orange-200/80 bg-white overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+            <thead className="bg-orange-50/70 border-b border-orange-200/80 text-stone-500 uppercase">
               <tr>
                 <th className="py-3 px-4">Name</th>
                 <th className="py-3 px-4">Email</th>
@@ -52,8 +52,8 @@ export default async function AdminUsersPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                           u.role === "ADMIN"
-                            ? "bg-indigo-50 text-indigo-700 border-indigo-200"
-                            : "bg-slate-100 text-slate-700 border-slate-200"
+                            ? "bg-orange-50 text-orange-700 border-orange-200"
+                            : "bg-stone-100 text-stone-700 border-stone-200"
                         }`}
                       >
                         {u.role}

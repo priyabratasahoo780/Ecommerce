@@ -31,7 +31,7 @@ export default async function AdminOrderDetailPage({
         <div>
           <Link
             href="/admin/orders"
-            className="text-xs font-semibold text-indigo-600 hover:underline"
+            className="text-xs font-semibold text-orange-600 hover:underline"
           >
             ← Back to Orders
           </Link>
@@ -115,7 +115,7 @@ export default async function AdminOrderDetailPage({
             <ol className="space-y-3 border-l-2 border-slate-200 pl-4">
               {order.statusHistory.map((entry, idx) => (
                 <li key={idx} className="relative text-xs space-y-0.5">
-                  <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-indigo-600 ring-2 ring-white" />
+                  <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-orange-500 ring-2 ring-white" />
                   <p className="font-bold text-slate-900">
                     {entry.status} ({entry.role})
                   </p>
