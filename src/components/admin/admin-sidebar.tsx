@@ -74,7 +74,7 @@ export function AdminSidebar({ userName, userEmail }: AdminSidebarProps) {
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <aside className="w-full md:w-64 md:fixed md:inset-y-0 md:left-0 md:z-30 md:overflow-y-auto bg-gradient-to-b from-[#FFF7ED] via-[#FFEDD5]/70 to-[#FEF3C7]/45 text-stone-800 shrink-0 flex flex-col justify-between p-4 sm:p-5 border-b md:border-b-0 md:border-r border-orange-200/90">
+    <aside className="w-full md:w-64 md:h-full md:overflow-y-auto bg-[#FFF7ED] text-stone-800 shrink-0 flex flex-col justify-between p-4 sm:p-5 border-b md:border-b-0 md:border-r border-orange-200/90">
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 border border-orange-200/80 p-2.5 shadow-2xs">
           <Link

@@ -51,10 +51,10 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-orange-50/45 flex flex-col md:block">
+    <div className="min-h-screen md:h-screen md:overflow-hidden bg-[#FFF9F2] flex flex-col md:flex-row">
       <AdminSidebar userName={user.name} userEmail={user.email} />
 
-      <div className="flex-1 min-w-0 flex flex-col md:pl-64 min-h-screen">
+      <div className="flex-1 min-w-0 flex flex-col md:h-full md:overflow-y-auto">
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b border-orange-200/80 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] font-bold uppercase tracking-wider text-orange-700">
