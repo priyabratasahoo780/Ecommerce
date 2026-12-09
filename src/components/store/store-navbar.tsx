@@ -48,8 +48,18 @@ export default function StoreNavbar() {
   const cartItems = useCartStore((s) => s.items);
   const cartHydrated = useCartStore((s) => s.hasHydrated);
   const clearCart = useCartStore((s) => s.clearCart);
+  const lastAddedItem = useCartStore((s) => s.lastAddedItem);
+  const clearLastAdded = useCartStore((s) => s.clearLastAdded);
   const wishlistIds = useWishlistStore((s) => s.productIds);
   const wishlistHydrated = useWishlistStore((s) => s.hasHydrated);
+
+  useEffect(() => {
+    if (!lastAddedItem) return;
+    const timer = window.setTimeout(() => {
+      clearLastAdded();
+    }, 3200);
+    return () => window.clearTimeout(timer);
+  }, [lastAddedItem, clearLastAdded]);
 
   if (pathname.startsWith("/admin")) {
     return null;
@@ -161,29 +171,98 @@ export default function StoreNavbar() {
             )}
           </Link>
 
-          <Link
-            href="/cart"
-            aria-label="Shopping cart"
-            className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-coffee-200 bg-coffee-50 hover:bg-coffee-100 text-sm font-semibold text-coffee-900 transition"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
+          <div className="relative">
+            <Link
+              href="/cart"
+              aria-label="Shopping cart"
+              className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all duration-300 ${
+                lastAddedItem
+                  ? "border-coffee-600 bg-coffee-100 text-coffee-950 ring-2 ring-coffee-500/35 scale-105 shadow-sm"
+                  : "border-coffee-200 bg-coffee-50 hover:bg-coffee-100 text-coffee-900"
+              }`}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-              />
-            </svg>
-            <span className="hidden sm:inline">Cart</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-coffee-700 text-white text-[11px] font-bold min-w-[20px] text-center">
-              {cartCount}
-            </span>
-          </Link>
+              <svg
+                className={`w-4 h-4 transition-transform duration-300 ${
+                  lastAddedItem ? "-rotate-6 scale-110 text-coffee-800" : ""
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"
+                />
+              </svg>
+              <span className="hidden sm:inline">Bag</span>
+              <span className="relative px-1.5 py-0.5 rounded-full bg-coffee-700 text-white text-[11px] font-bold min-w-[20px] text-center tabular-nums">
+                {cartCount}
+                {lastAddedItem && (
+                  <span className="absolute -inset-0.5 rounded-full bg-emerald-400/50 animate-ping pointer-events-none" />
+                )}
+              </span>
+            </Link>
+
+            {lastAddedItem && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full sm:mt-2.5 w-[calc(100vw-1.5rem)] sm:w-80 rounded-2xl border border-coffee-200 bg-white p-3.5 shadow-xl z-50 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                    <span className="w-4 h-4 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[10px]">
+                      ✓
+                    </span>
+                    <span>Added to your bag</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearLastAdded}
+                    aria-label="Dismiss notification"
+                    className="text-stone-400 hover:text-coffee-900 text-xs font-bold px-1 cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl bg-coffee-50/80 border border-coffee-100 p-2.5">
+                  <img
+                    src={lastAddedItem.image || "/images/logo.svg"}
+                    alt={lastAddedItem.name}
+                    className="w-12 h-12 rounded-lg object-cover border border-coffee-200 bg-white shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-coffee-950 truncate">
+                      {lastAddedItem.name}
+                    </p>
+                    <p className="text-[11px] text-stone-500 mt-0.5">
+                      {lastAddedItem.variant} · Qty +{lastAddedItem.quantity}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/cart"
+                    onClick={clearLastAdded}
+                    className="py-2 rounded-xl border border-coffee-300 bg-white hover:bg-coffee-50 text-center text-xs font-bold text-coffee-900 transition"
+                  >
+                    View Bag ({cartCount})
+                  </Link>
+                  <Link
+                    href="/checkout"
+                    onClick={clearLastAdded}
+                    className="py-2 rounded-xl bg-coffee-950 hover:bg-coffee-800 text-center text-xs font-bold text-white transition"
+                  >
+                    Checkout →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
 
           {authLoading ? (
             <div className="hidden md:block w-28 h-9 rounded-xl bg-coffee-100 animate-pulse" />

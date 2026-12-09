@@ -11,10 +11,20 @@ export interface CartItem {
   stock: number;
 }
 
+export interface LastAddedCartNotice {
+  name: string;
+  image: string;
+  variant: string;
+  quantity: number;
+  at: number;
+}
+
 interface CartStoreState {
   items: CartItem[];
   hasHydrated: boolean;
+  lastAddedItem: LastAddedCartNotice | null;
   setHasHydrated: (hydrated: boolean) => void;
+  clearLastAdded: () => void;
   addItem: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
   removeItem: (productId: string, variant: string) => void;
   increaseQuantity: (productId: string, variant: string) => void;
@@ -28,18 +38,28 @@ export const useCartStore = create<CartStoreState>()(
     (set) => ({
       items: [],
       hasHydrated: false,
+      lastAddedItem: null,
       setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
+      clearLastAdded: () => set({ lastAddedItem: null }),
       addItem: (incoming) =>
         set((state) => {
           const variant = incoming.variant || "Standard";
           const addQty = Math.max(1, incoming.quantity ?? 1);
           const maxStock = Math.max(1, incoming.stock);
+          const notice: LastAddedCartNotice = {
+            name: incoming.name,
+            image: incoming.image,
+            variant,
+            quantity: addQty,
+            at: Date.now(),
+          };
           const existing = state.items.find(
             (i) => i.productId === incoming.productId && i.variant === variant
           );
 
           if (existing) {
             return {
+              lastAddedItem: notice,
               items: state.items.map((i) =>
                 i.productId === incoming.productId && i.variant === variant
                   ? {
@@ -54,6 +74,7 @@ export const useCartStore = create<CartStoreState>()(
           }
 
           return {
+            lastAddedItem: notice,
             items: [
               ...state.items,
               {
