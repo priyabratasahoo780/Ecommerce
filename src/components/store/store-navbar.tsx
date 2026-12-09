@@ -92,7 +92,7 @@ export default function StoreNavbar() {
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-coffee-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#232F3E] bg-[#131921] text-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
@@ -105,7 +105,7 @@ export default function StoreNavbar() {
             className="w-9 h-9 rounded-xl shadow-xs"
           />
           <div>
-            <span className="text-lg font-extrabold tracking-tight text-coffee-950">
+            <span className="text-lg font-extrabold tracking-tight text-white">
               {process.env.NEXT_PUBLIC_STORE_NAME || "Velora"}
             </span>
           </div>
@@ -121,8 +121,8 @@ export default function StoreNavbar() {
               href={link.href}
               className={`px-3 py-2 rounded-xl text-sm font-medium transition ${
                 isActive(link.href)
-                  ? "bg-coffee-100 text-coffee-800 font-semibold"
-                  : "text-stone-600 hover:text-coffee-950 hover:bg-coffee-100"
+                  ? "bg-[#232F3E] text-[#E69F00] font-semibold"
+                  : "text-slate-200 hover:text-white hover:bg-[#232F3E]"
               }`}
             >
               {link.label}
@@ -138,9 +138,9 @@ export default function StoreNavbar() {
           <input
             type="search"
             name="search"
-            placeholder="Search products..."
+            placeholder="Search Velora..."
             aria-label="Search products"
-            className="w-full rounded-xl border border-coffee-200 bg-coffee-50 px-3.5 py-1.5 text-sm text-coffee-950 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-coffee-700/20 focus:border-coffee-700"
+            className="w-full rounded-xl border-2 border-transparent bg-white px-3.5 py-1.5 text-sm text-[#0F1111] placeholder:text-slate-500 focus:outline-none focus:border-[#E69F00]"
           />
         </form>
 
@@ -149,7 +149,7 @@ export default function StoreNavbar() {
           <Link
             href="/wishlist"
             aria-label="Wishlist"
-            className="relative p-2 rounded-xl text-stone-600 hover:bg-coffee-100 hover:text-coffee-950 transition"
+            className="relative p-2 rounded-xl text-slate-200 hover:bg-[#232F3E] hover:text-[#E69F00] transition"
           >
             <svg
               className="w-5 h-5"
@@ -177,13 +177,13 @@ export default function StoreNavbar() {
               aria-label="Shopping cart"
               className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all duration-300 ${
                 lastAddedItem
-                  ? "border-coffee-600 bg-coffee-100 text-coffee-950 ring-2 ring-coffee-500/35 scale-105 shadow-sm"
-                  : "border-coffee-200 bg-coffee-50 hover:bg-coffee-100 text-coffee-900"
+                  ? "border-[#E69F00] bg-[#232F3E] text-white ring-2 ring-[#E69F00]/45 scale-105 shadow-sm"
+                  : "border-[#232F3E] bg-[#232F3E] hover:bg-[#37475A] text-white"
               }`}
             >
               <svg
                 className={`w-4 h-4 transition-transform duration-300 ${
-                  lastAddedItem ? "-rotate-6 scale-110 text-coffee-800" : ""
+                  lastAddedItem ? "-rotate-6 scale-110 text-[#E69F00]" : "text-[#E69F00]"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -197,7 +197,7 @@ export default function StoreNavbar() {
                 />
               </svg>
               <span className="hidden sm:inline">Bag</span>
-              <span className="relative px-1.5 py-0.5 rounded-full bg-coffee-700 text-white text-[11px] font-bold min-w-[20px] text-center tabular-nums">
+              <span className="relative px-1.5 py-0.5 rounded-full bg-[#E69F00] text-[#131921] text-[11px] font-extrabold min-w-[20px] text-center tabular-nums">
                 {cartCount}
                 {lastAddedItem && (
                   <span className="absolute -inset-0.5 rounded-full bg-emerald-400/50 animate-ping pointer-events-none" />
@@ -273,14 +273,14 @@ export default function StoreNavbar() {
                 aria-expanded={userDropdownOpen}
                 aria-haspopup="menu"
                 onClick={() => setUserDropdownOpen((o) => !o)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-coffee-200 bg-white hover:bg-coffee-50 text-sm font-semibold text-coffee-900 transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#232F3E] bg-[#232F3E] hover:bg-[#37475A] text-sm font-semibold text-white transition cursor-pointer"
               >
-                <span className="w-6 h-6 rounded-full bg-coffee-700 text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#E69F00] text-[#131921] text-xs font-extrabold flex items-center justify-center">
                   {user.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="max-w-[110px] truncate">{user.name}</span>
                 {user.role === "ADMIN" && (
-                  <span className="px-1.5 py-0.5 rounded bg-coffee-200 text-coffee-800 text-[10px] font-bold">
+                  <span className="px-1.5 py-0.5 rounded bg-[#E69F00]/20 text-[#E69F00] text-[10px] font-bold">
                     ADMIN
                   </span>
                 )}
@@ -354,13 +354,13 @@ export default function StoreNavbar() {
             <div className="hidden md:flex items-center gap-1.5">
               <Link
                 href="/login"
-                className="px-3.5 py-2 rounded-xl text-sm font-semibold text-coffee-800 hover:bg-coffee-100 transition"
+                className="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-[#232F3E] hover:text-white transition"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="px-3.5 py-2 rounded-xl text-sm font-semibold bg-coffee-700 hover:bg-coffee-800 text-white shadow-xs transition"
+                className="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E69F00] hover:bg-[#F59E0B] text-[#131921] shadow-xs transition"
               >
                 Register
               </Link>
@@ -372,7 +372,7 @@ export default function StoreNavbar() {
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
-            className="md:hidden p-2 rounded-xl border border-coffee-200 text-coffee-800 hover:bg-coffee-100 cursor-pointer"
+            className="md:hidden p-2 rounded-xl border border-[#232F3E] bg-[#232F3E] text-white hover:bg-[#37475A] cursor-pointer"
           >
             {menuOpen ? (
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

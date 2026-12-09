@@ -18,6 +18,14 @@ interface ReviewFormProps {
   onChanged?: () => void;
 }
 
+const RATING_LABELS: Record<number, string> = {
+  1: "Poor",
+  2: "Fair",
+  3: "Good",
+  4: "Very Good",
+  5: "Excellent",
+};
+
 export default function ReviewForm({
   productId,
   existingReview,
@@ -25,6 +33,7 @@ export default function ReviewForm({
 }: ReviewFormProps) {
   const router = useRouter();
   const [rating, setRating] = useState(existingReview?.rating ?? 5);
+  const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [comment, setComment] = useState(existingReview?.comment ?? "");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -110,25 +119,45 @@ export default function ReviewForm({
       )}
 
       <div>
-        <label
-          htmlFor="review-rating"
-          className="block text-xs font-semibold text-coffee-800 mb-1"
+        <span
+          id="review-rating-label"
+          className="block text-xs font-semibold text-coffee-800 mb-1.5"
         >
-          Rating (1 to 5)
-        </label>
-        <select
-          id="review-rating"
-          value={rating}
-          onChange={(e) => setRating(Number(e.target.value))}
-          disabled={pending}
-          className="rounded-xl border border-coffee-300 bg-white px-3 py-2 text-sm text-coffee-950"
-        >
-          {[5, 4, 3, 2, 1].map((n) => (
-            <option key={n} value={n}>
-              {"★".repeat(n)} ({n}/5)
-            </option>
-          ))}
-        </select>
+          Your Rating
+        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="radiogroup"
+            aria-labelledby="review-rating-label"
+            className="inline-flex items-center gap-1 rounded-xl border border-coffee-200 bg-white px-2.5 py-1.5 shadow-2xs"
+            onMouseLeave={() => setHoverRating(null)}
+          >
+            {[1, 2, 3, 4, 5].map((star) => {
+              const activeValue = hoverRating ?? rating;
+              const filled = star <= activeValue;
+              return (
+                <button
+                  key={star}
+                  type="button"
+                  role="radio"
+                  aria-checked={rating === star}
+                  aria-label={`${star} star${star > 1 ? "s" : ""} — ${RATING_LABELS[star]}`}
+                  disabled={pending}
+                  onMouseEnter={() => setHoverRating(star)}
+                  onClick={() => setRating(star)}
+                  className={`text-xl leading-none px-0.5 transition-transform cursor-pointer hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-coffee-700/40 rounded ${
+                    filled ? "text-amber-500" : "text-coffee-200"
+                  }`}
+                >
+                  ★
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-xs font-semibold text-coffee-900">
+            {(hoverRating ?? rating)}/5 · {RATING_LABELS[hoverRating ?? rating]}
+          </span>
+        </div>
       </div>
 
       <div>

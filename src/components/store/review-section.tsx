@@ -19,10 +19,27 @@ export default async function ReviewSection({
           <h2 className="text-xl font-bold text-coffee-950">
             Customer Reviews ({numReviews})
           </h2>
-          <p className="text-sm text-stone-500">
-            Average rating:{" "}
-            <span className="font-bold text-amber-600">
-              ★ {averageRating.toFixed(1)} / 5
+          <p className="text-sm text-stone-500 flex items-center gap-2 mt-0.5">
+            <span>Average rating:</span>
+            <span
+              className="inline-flex items-center gap-0.5 text-amber-500"
+              aria-label={`Average rating ${averageRating.toFixed(1)} out of 5`}
+            >
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span
+                  key={star}
+                  className={
+                    star <= Math.round(averageRating)
+                      ? "text-amber-500"
+                      : "text-coffee-200"
+                  }
+                >
+                  ★
+                </span>
+              ))}
+            </span>
+            <span className="font-bold text-amber-600 tabular-nums">
+              {averageRating.toFixed(1)} / 5
             </span>
           </p>
         </div>
@@ -46,8 +63,25 @@ export default async function ReviewSection({
                     Verified Purchase
                   </span>
                 </div>
-                <span className="text-xs font-bold text-amber-600">
-                  ★ {review.rating}/5
+                <span
+                  className="inline-flex items-center gap-0.5 text-xs font-bold text-amber-500"
+                  aria-label={`Rated ${review.rating} out of 5`}
+                >
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span
+                      key={star}
+                      className={
+                        star <= review.rating
+                          ? "text-amber-500"
+                          : "text-coffee-200"
+                      }
+                    >
+                      ★
+                    </span>
+                  ))}
+                  <span className="ml-1 text-amber-700 tabular-nums">
+                    {review.rating}/5
+                  </span>
                 </span>
               </div>
               <p className="text-sm text-stone-600 leading-relaxed">

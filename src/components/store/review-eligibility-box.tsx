@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useSession } from "next-auth/react";
 import ReviewForm from "@/components/store/review-form";
 
@@ -75,10 +76,22 @@ export function ReviewEligibilityBox({ productId }: ReviewEligibilityBoxProps) {
   }
 
   return (
-    <div className="p-4 rounded-xl border border-coffee-200 bg-coffee-50 text-xs text-stone-600">
-      {status === "authenticated"
-        ? "Reviews are limited to verified buyers who have a delivered order containing this product."
-        : "Sign in with an account that has received this product to write a verified buyer review."}
+    <div className="p-4 rounded-2xl border border-coffee-200 bg-coffee-50/80 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+      <span>
+        {status === "authenticated"
+          ? "Rating & reviews unlock automatically once you have a Delivered order containing this product."
+          : "Sign in with a verified buyer account to rate (1–5★) and review this product."}
+      </span>
+      <Link
+        href={
+          status === "authenticated"
+            ? "/orders"
+            : `/login?callbackUrl=${encodeURIComponent(`/products/${productId}`)}`
+        }
+        className="px-3.5 py-1.5 rounded-xl bg-coffee-950 hover:bg-coffee-800 text-white font-semibold transition shrink-0"
+      >
+        {status === "authenticated" ? "View My Orders →" : "Sign in to Rate →"}
+      </Link>
     </div>
   );
 }

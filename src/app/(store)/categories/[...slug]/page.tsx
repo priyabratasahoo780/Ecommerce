@@ -45,30 +45,56 @@ export default async function CategoryCatchAllPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-xs text-stone-500">
-        <Link href="/categories" className="text-coffee-700 hover:underline font-medium">
-          Categories
-        </Link>
-        <span>/</span>
+      <nav
+        aria-label="Breadcrumb"
+        className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#D5D9D9] bg-white px-3.5 py-2 text-xs shadow-2xs"
+      >
         <Link
-          href={`/categories/${encodeURIComponent(category)}`}
-          className={
-            subCategory
-              ? "text-coffee-700 hover:underline font-medium"
-              : "font-semibold text-coffee-800"
-          }
+          href="/categories"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[#007185] hover:bg-[#EAEDED] hover:text-[#C7511F] font-semibold transition"
         >
-          {category}
+          <svg
+            className="w-3.5 h-3.5 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+            />
+          </svg>
+          <span>Categories</span>
         </Link>
-        {subCategory && (
+
+        <span className="text-slate-400 font-bold" aria-hidden="true">
+          ›
+        </span>
+
+        {subCategory ? (
           <>
-            <span>/</span>
-            <span className="font-semibold text-coffee-800">
+            <Link
+              href={`/categories/${encodeURIComponent(category)}`}
+              className="px-2 py-0.5 rounded-lg text-[#007185] hover:bg-[#EAEDED] hover:text-[#C7511F] font-semibold transition"
+            >
+              {category}
+            </Link>
+            <span className="text-slate-400 font-bold" aria-hidden="true">
+              ›
+            </span>
+            <span className="px-2.5 py-0.5 rounded-lg bg-[#131921] text-[#E69F00] font-bold">
               {formatSlugLabel(subCategory)}
             </span>
           </>
+        ) : (
+          <span className="px-2.5 py-0.5 rounded-lg bg-[#131921] text-[#E69F00] font-bold">
+            {category}
+          </span>
         )}
-      </div>
+      </nav>
 
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-coffee-200/80 pb-4">
         <div>

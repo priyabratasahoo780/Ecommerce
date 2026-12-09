@@ -4,17 +4,17 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-coffee-50: #faf6f1;
-  --color-coffee-100: #f3eae0;
-  --color-coffee-200: #e6d5c3;
-  --color-coffee-300: #d2b69a;
-  --color-coffee-400: #b88c65;
-  --color-coffee-500: #9b6b43;
-  --color-coffee-600: #7c4f2d;
-  --color-coffee-700: #633d22;
-  --color-coffee-800: #4a2d19;
-  --color-coffee-900: #331e11;
-  --color-coffee-950: #1f1109;
+  --color-coffee-50: #f3f4f6;
+  --color-coffee-100: #eaeded;
+  --color-coffee-200: #d5d9d9;
+  --color-coffee-300: #94a3b8;
+  --color-coffee-400: #f59e0b;
+  --color-coffee-500: #e69f00;
+  --color-coffee-600: #d97706;
+  --color-coffee-700: #b45309;
+  --color-coffee-800: #232f3e;
+  --color-coffee-900: #1a222d;
+  --color-coffee-950: #131921;
 }
 
 html {
@@ -23,7 +23,7 @@ html {
 
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  background-color: #faf6f1;
-  color: #231710;
+  background-color: #eaeded;
+  color: #0f1111;
   overflow-x: clip;
 }

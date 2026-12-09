@@ -31,12 +31,21 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-12">
-      
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coffee-950 via-coffee-900 to-coffee-800 text-white p-5 sm:p-8 lg:p-10 shadow-lg">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="relative overflow-hidden rounded-3xl bg-[#131921] text-white p-5 sm:p-8 lg:p-10 shadow-lg">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#131921]/92 via-[#131921]/65 to-[#232F3E]/35"
+        />
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 border border-white/15 px-3 py-1 rounded-full text-coffee-200">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 border border-white/20 px-3 py-1 rounded-full text-slate-100">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E69F00]" />
               New Season Collection • {categories.length} Departments
             </span>
 
@@ -44,7 +53,7 @@ export default async function HomePage() {
               Discover everyday essentials, built for modern living.
             </h1>
 
-            <p className="text-coffee-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
               Shop curated electronics, apparel, fitness, and home essentials with verified buyer reviews, instant wishlist saving, and Cash on Delivery checkout.
             </p>
 
@@ -57,11 +66,11 @@ export default async function HomePage() {
                 type="text"
                 name="search"
                 placeholder="Search products, brands, categories..."
-                className="flex-1 rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder:text-coffee-200 focus:outline-none focus:ring-2 focus:ring-coffee-400 focus:bg-white/15"
+                className="flex-1 rounded-xl bg-white/12 border border-white/25 px-4 py-3 text-sm text-white placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#E69F00] focus:bg-white/18"
               />
               <button
                 type="submit"
-                className="px-5 py-3 rounded-xl bg-coffee-500 hover:bg-coffee-400 text-white text-sm font-semibold shadow-sm transition shrink-0"
+                className="px-5 py-3 rounded-xl bg-[#E69F00] hover:bg-[#F59E0B] text-[#131921] text-sm font-bold shadow-sm transition shrink-0 cursor-pointer"
               >
                 Search Store
               </button>
@@ -70,13 +79,13 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/products"
-                className="px-5 py-2.5 rounded-xl bg-white text-coffee-950 hover:bg-coffee-100 text-sm font-semibold transition shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-white text-[#131921] hover:bg-slate-100 text-sm font-semibold transition shadow-xs"
               >
                 Shop All Products →
               </Link>
               <Link
                 href="/categories"
-                className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold transition"
+                className="px-5 py-2.5 rounded-xl bg-[#232F3E]/85 hover:bg-[#37475A] border border-white/20 text-white text-sm font-semibold transition"
               >
                 Browse Categories
               </Link>
@@ -87,24 +96,24 @@ export default async function HomePage() {
             <div className="lg:col-span-5">
               <Link
                 href={`/products/${spotlight.id}`}
-                className="block rounded-2xl bg-white text-coffee-950 p-5 shadow-xl hover:-translate-y-0.5 transition-transform"
+                className="group block rounded-2xl bg-white border border-[#D5D9D9] text-[#0F1111] p-5 shadow-xl hover:-translate-y-0.5 transition-transform"
               >
                 <div className="flex items-center justify-between text-xs mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-coffee-100 text-coffee-800 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E69F00]/15 border border-[#E69F00]/40 text-[#B45309] font-bold">
                     Featured Spotlight
                   </span>
                   {spotlight.numReviews > 0 ? (
-                    <span className="font-semibold text-amber-600 tabular-nums">
+                    <span className="font-semibold text-[#E69F00] tabular-nums">
                       ★ {spotlight.rating.toFixed(1)} ({spotlight.numReviews})
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#E69F00]/15 text-[#B45309] border border-[#E69F00]/30 font-semibold">
                       New Arrival
                     </span>
                   )}
                 </div>
 
-                <div className="aspect-[4/3] rounded-xl bg-coffee-50 overflow-hidden mb-4">
+                <div className="aspect-[4/3] rounded-xl bg-[#F3F4F6] border border-[#D5D9D9]/70 overflow-hidden mb-4">
                   <SafeProductImage
                     src={spotlight.images[0] || DEFAULT_PRODUCT_IMAGE}
                     alt={spotlight.name}
@@ -113,18 +122,18 @@ export default async function HomePage() {
                   />
                 </div>
 
-                <h2 className="text-base font-bold text-coffee-950 line-clamp-1">
+                <h2 className="text-base font-bold text-[#0F1111] line-clamp-1">
                   {spotlight.name}
                 </h2>
                 <p className="text-xs text-stone-500 line-clamp-2 mt-1">
                   {spotlight.description}
                 </p>
 
-                <div className="mt-4 pt-3 border-t border-coffee-100 flex items-center justify-between">
-                  <span className="text-lg font-extrabold text-coffee-950">
+                <div className="mt-4 pt-3 border-t border-[#D5D9D9] flex items-center justify-between">
+                  <span className="text-lg font-extrabold text-[#0F1111]">
                     ${spotlight.price.toFixed(2)}
                   </span>
-                  <span className="text-xs font-semibold text-coffee-700">
+                  <span className="text-xs font-bold text-[#007185] group-hover:text-[#C7511F] transition-colors">
                     View Product →
                   </span>
                 </div>
@@ -139,14 +148,14 @@ export default async function HomePage() {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-coffee-950">Shop by Category</h2>
+            <h2 className="text-xl font-bold text-[#0F1111]">Shop by Category</h2>
             <p className="text-sm text-stone-500">
               Explore curated departments across our catalog
             </p>
           </div>
           <Link
             href="/categories"
-            className="text-xs font-semibold text-coffee-700 hover:underline shrink-0"
+            className="text-xs font-bold text-[#007185] hover:text-[#C7511F] hover:underline shrink-0 transition-colors"
           >
             View All ({categories.length}) →
           </Link>
@@ -157,9 +166,9 @@ export default async function HomePage() {
             <Link
               key={cat.name}
               href={`/categories/${encodeURIComponent(cat.name)}`}
-              className="group rounded-2xl border border-coffee-200 bg-white p-2 shadow-xs hover:border-coffee-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              className="group rounded-2xl border border-[#D5D9D9] bg-white p-2 shadow-xs hover:border-[#E69F00] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
             >
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-b from-coffee-50 to-coffee-100">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F3F4F6]">
                 <SafeProductImage
                   src={cat.image}
                   alt={cat.name}
@@ -167,17 +176,17 @@ export default async function HomePage() {
                   className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-coffee-950/85 via-coffee-950/45 to-transparent p-3.5 pt-10 flex items-end justify-between gap-2">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#131921]/90 via-[#131921]/45 to-transparent p-3.5 pt-10 flex items-end justify-between gap-2">
                   <div className="min-w-0">
                     <h3 className="text-sm sm:text-base font-bold text-white leading-tight truncate">
                       {cat.name}
                     </h3>
-                    <p className="text-[11px] text-coffee-100/90 mt-0.5 tabular-nums">
+                    <p className="text-[11px] text-slate-200 mt-0.5 tabular-nums">
                       {cat.count} product{cat.count === 1 ? "" : "s"}
                     </p>
                   </div>
 
-                  <span className="w-8 h-8 rounded-full bg-white text-coffee-900 group-hover:bg-coffee-700 group-hover:text-white flex items-center justify-center text-sm font-bold shadow-xs shrink-0 transition-colors">
+                  <span className="w-8 h-8 rounded-full bg-[#E69F00] text-[#131921] group-hover:bg-[#F59E0B] flex items-center justify-center text-sm font-extrabold shadow-xs shrink-0 transition-colors">
                     →
                   </span>
                 </div>
@@ -191,14 +200,14 @@ export default async function HomePage() {
         <section className="space-y-4">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold text-coffee-950">Featured Picks</h2>
+              <h2 className="text-xl font-bold text-[#0F1111]">Featured Picks</h2>
               <p className="text-sm text-stone-500">
                 Handpicked favorites across top categories
               </p>
             </div>
             <Link
               href="/products?sort=rating_desc"
-              className="text-xs font-semibold text-coffee-700 hover:underline shrink-0"
+              className="text-xs font-bold text-[#007185] hover:text-[#C7511F] hover:underline shrink-0 transition-colors"
             >
               See All →
             </Link>
@@ -215,14 +224,14 @@ export default async function HomePage() {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-coffee-950">New Arrivals</h2>
+            <h2 className="text-xl font-bold text-[#0F1111]">New Arrivals</h2>
             <p className="text-sm text-stone-500">
               Latest additions to our catalog
             </p>
           </div>
           <Link
             href="/products?sort=newest"
-            className="text-xs font-semibold text-coffee-700 hover:underline shrink-0"
+            className="text-xs font-bold text-[#007185] hover:text-[#C7511F] hover:underline shrink-0 transition-colors"
           >
             Browse All →
           </Link>

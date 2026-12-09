@@ -34,9 +34,9 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
   }
 
   return (
-    <div className="group flex flex-col justify-between rounded-2xl border border-coffee-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-coffee-300 transition-all duration-200">
+    <div className="group flex flex-col justify-between rounded-2xl border border-[#D5D9D9] bg-white overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#E69F00] transition-all duration-200">
       <div>
-        <div className="relative aspect-[4/3] bg-coffee-50 overflow-hidden">
+        <div className="relative aspect-[4/3] bg-[#F3F4F6] overflow-hidden">
           <Link href={`/products/${product.id}`} className="block w-full h-full">
             <SafeProductImage
               src={image}
@@ -55,27 +55,17 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
               Out of Stock
             </span>
           ) : product.isFeatured ? (
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coffee-700 text-white shadow-xs">
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#E69F00] text-[#131921] shadow-xs">
               Featured
             </span>
           ) : null}
-
-          {added && (
-            <Link
-              href="/cart"
-              className="absolute bottom-2.5 inset-x-3 py-1.5 px-3 rounded-xl bg-emerald-600/95 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-between shadow-sm backdrop-blur-xs transition"
-            >
-              <span>Added to Cart ✓</span>
-              <span className="underline">View Cart →</span>
-            </Link>
-          )}
         </div>
 
         <div className="p-4 space-y-2">
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <Link
               href={`/products?category=${encodeURIComponent(product.category)}`}
-              className="font-semibold uppercase tracking-wide text-coffee-700 hover:underline truncate"
+              className="font-semibold uppercase tracking-wide text-[#007185] hover:text-[#C7511F] hover:underline truncate transition-colors"
             >
               {product.category}
             </Link>
@@ -102,7 +92,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
         </div>
       </div>
 
-      <div className="px-4 pb-4 pt-3 border-t border-coffee-100/90 space-y-3 bg-gradient-to-b from-white to-coffee-50/40">
+      <div className="px-4 pb-4 pt-3 border-t border-[#D5D9D9] space-y-3 bg-gradient-to-b from-white to-[#F8F9FA]">
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-base font-extrabold text-coffee-950 tabular-nums">
             ${product.price.toFixed(2)}
@@ -129,10 +119,10 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
             type="button"
             disabled={outOfStock || busy}
             onClick={() => void handleQuickAdd()}
-            className={`flex-1 h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`flex-1 h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               added
                 ? "bg-emerald-600 text-white"
-                : "bg-coffee-950 hover:bg-coffee-800 text-white"
+                : "bg-[#E69F00] hover:bg-[#F59E0B] text-[#131921]"
             }`}
           >
             {!outOfStock && !busy && !added && (
@@ -164,7 +154,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
 
           <Link
             href={`/products/${product.id}`}
-            className="shrink-0 h-9 px-3.5 rounded-xl border border-coffee-300 bg-white hover:bg-coffee-100 hover:border-coffee-400 text-coffee-900 text-xs font-semibold inline-flex items-center justify-center whitespace-nowrap transition"
+            className="shrink-0 h-9 px-3.5 rounded-xl border border-[#D5D9D9] bg-[#F3F4F6] hover:bg-[#232F3E] hover:border-[#232F3E] hover:text-white text-[#0F1111] text-xs font-semibold inline-flex items-center justify-center whitespace-nowrap transition"
           >
             Details
           </Link>

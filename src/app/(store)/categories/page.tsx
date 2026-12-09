@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-coffee-950/92 via-coffee-900/78 to-coffee-950/55"
+          className="absolute inset-0 bg-gradient-to-r from-coffee-950/88 via-coffee-950/60 to-coffee-950/35"
         />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
