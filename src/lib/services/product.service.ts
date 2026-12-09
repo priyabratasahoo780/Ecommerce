@@ -32,7 +32,7 @@ export function serializeProduct(doc: IProductDocument | (Record<string, unknown
     stock: Number(doc.stock ?? 0),
     category: String(doc.category ?? ""),
     subCategory: String(doc.subCategory ?? "general"),
-    brand: String(doc.brand ?? "NovaMart"),
+    brand: String(doc.brand ?? "Velora"),
     images: Array.isArray(doc.images) ? doc.images.map(String) : [],
     variants: Array.isArray(doc.variants) && doc.variants.length > 0 ? doc.variants.map(String) : ["Standard"],
     rating: Number(doc.rating ?? 0),

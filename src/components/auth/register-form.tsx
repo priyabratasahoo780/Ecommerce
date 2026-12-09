@@ -99,7 +99,7 @@ export default function RegisterForm({
     <AuthShell
       mode="register"
       title="Create your account"
-      subtitle="Join NovaMart to check out, track orders, and write verified reviews"
+      subtitle="Join Velora to check out, track orders, and write verified reviews"
       redirect={callbackParam}
     >
       {error && (

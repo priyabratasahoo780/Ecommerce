@@ -89,14 +89,14 @@ export default function StoreNavbar() {
           
           <img
             src="/images/logo.svg"
-            alt="NovaMart Logo"
+            alt="Velora Logo"
             width={36}
             height={36}
             className="w-9 h-9 rounded-xl shadow-xs"
           />
           <div>
             <span className="text-lg font-extrabold tracking-tight text-coffee-950">
-              {process.env.NEXT_PUBLIC_STORE_NAME || "NovaMart"}
+              {process.env.NEXT_PUBLIC_STORE_NAME || "Velora"}
             </span>
           </div>
         </Link>

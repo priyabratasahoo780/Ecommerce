@@ -83,11 +83,11 @@ export function AdminSidebar({ userName, userEmail }: AdminSidebarProps) {
             className="flex items-center gap-2.5 min-w-0"
           >
             <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white font-extrabold flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/25">
-              N
+              V
             </span>
             <div className="min-w-0">
               <p className="text-sm font-extrabold text-stone-900 leading-tight truncate">
-                NovaMart Admin
+                Velora Admin
               </p>
               <p className="text-[11px] font-semibold text-orange-600 truncate">
                 Control Center

@@ -48,7 +48,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <p className="text-xs font-bold text-coffee-950">Email Support</p>
-                  <p className="text-xs text-stone-500">support@novamart.com</p>
+                  <p className="text-xs text-stone-500">support@velora.store</p>
                   <p className="text-[11px] text-stone-400 mt-0.5">
                     Typical reply within 24 hours
                   </p>

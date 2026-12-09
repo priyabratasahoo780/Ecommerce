@@ -4,7 +4,7 @@ const POLICIES = [
   {
     num: "01",
     title: "Orders & Cash on Delivery",
-    body: "All orders placed on NovaMart are confirmed subject to live stock availability and fulfilled via Cash on Delivery. Customers can cancel any order directly from their order details page while it remains in Pending or Confirmed status, which automatically restores product stock.",
+    body: "All orders placed on Velora are confirmed subject to live stock availability and fulfilled via Cash on Delivery, UPI, or Card reference. Customers can cancel any order directly from their order details page while it remains in Pending or Confirmed status, which automatically restores product stock.",
   },
   {
     num: "02",

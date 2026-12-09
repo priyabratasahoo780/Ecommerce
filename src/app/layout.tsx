@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NovaMart — Full-Stack E-Commerce Store",
+  title: "Velora — Curated Full-Stack Storefront",
   description: "Shop electronics, fashion, home essentials, and more.",
 };
 

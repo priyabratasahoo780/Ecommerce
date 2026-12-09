@@ -110,7 +110,7 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-3xl space-y-5">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-white/10 border border-white/15 px-3 py-1 rounded-full text-coffee-200">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            About NovaMart
+            About Velora
           </span>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-coffee-100/90 text-sm sm:text-base leading-relaxed">
-            NovaMart brings together quality electronics, fashion, home essentials, and lifestyle gear with transparent pricing, verified buyer reviews, and hassle-free Cash on Delivery checkout.
+            Velora brings together quality electronics, fashion, home essentials, and lifestyle gear with transparent pricing, verified buyer reviews, and hassle-free Cash on Delivery checkout.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -173,7 +173,7 @@ export default function AboutPage() {
               Designed for speed, clarity, and trust.
             </h2>
             <p className="text-sm text-stone-600 leading-relaxed">
-              Whether you are browsing anonymously as a guest or signing in to manage past deliveries, NovaMart keeps your cart and wishlist seamlessly preserved.
+              Whether you are browsing anonymously as a guest or signing in to manage past deliveries, Velora keeps your cart and wishlist seamlessly preserved.
             </p>
 
             <ul className="space-y-2.5 pt-2">

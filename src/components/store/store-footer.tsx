@@ -19,13 +19,13 @@ export default function StoreFooter() {
               
               <img
                 src="/images/logo.svg"
-                alt="NovaMart Logo"
+                alt="Velora Logo"
                 width={32}
                 height={32}
                 className="w-8 h-8 rounded-lg"
               />
               <span className="text-base font-extrabold tracking-tight text-coffee-950">
-                {process.env.NEXT_PUBLIC_STORE_NAME || "NovaMart"}
+                {process.env.NEXT_PUBLIC_STORE_NAME || "Velora"}
               </span>
             </Link>
             <p className="text-xs text-stone-500 max-w-sm leading-relaxed">
@@ -106,7 +106,7 @@ export default function StoreFooter() {
         </div>
 
         <div className="pt-6 border-t border-coffee-100 flex flex-wrap items-center justify-between gap-3 text-[11px] text-stone-400">
-          <p>NovaMart Storefront • Cash on Delivery &amp; 7-Day Returns</p>
+          <p>Velora Storefront • Cash on Delivery &amp; 7-Day Returns</p>
           <p>Free shipping on orders over $50</p>
         </div>
       </div>

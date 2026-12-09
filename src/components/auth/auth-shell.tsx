@@ -85,7 +85,7 @@ export default function AuthShell({
 
         <div className="flex items-center justify-between text-xs text-stone-400 px-1">
           <Link href="/" className="text-stone-500 hover:text-coffee-900 font-medium">
-            ← Back to NovaMart
+            ← Back to Velora
           </Link>
           <Link href="/terms" className="text-stone-500 hover:text-coffee-900 underline">
             Terms & Privacy

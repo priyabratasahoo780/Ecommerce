@@ -44,7 +44,7 @@ export const productApiSchema = z.object({
   stock: z.coerce.number().int().min(0),
   category: z.string().trim().min(2),
   subCategory: z.string().trim().min(1).default("general"),
-  brand: z.string().trim().min(1).default("NovaMart"),
+  brand: z.string().trim().min(1).default("Velora"),
   images: z.array(z.string().trim().url("Each image must be a valid URL.")).min(1),
   variants: z.array(z.string().trim().min(1)).min(1).default(["Standard"]),
   isFeatured: z.boolean().optional().default(false),

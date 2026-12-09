@@ -66,7 +66,7 @@ const productSchema = new Schema<IProductDocument>(
     },
     brand: {
       type: String,
-      default: "NovaMart",
+      default: "Velora",
       trim: true,
       index: true,
     },

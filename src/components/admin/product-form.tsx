@@ -37,7 +37,7 @@ export default function ProductForm({
       stock: initialProduct?.stock ?? 20,
       category: initialProduct?.category ?? "Electronics",
       subCategory: initialProduct?.subCategory ?? "mobile",
-      brand: initialProduct?.brand ?? "NovaMart",
+      brand: initialProduct?.brand ?? "Velora",
       imagesText:
         initialProduct?.images.join("\n") ??
         "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=600&fit=crop&auto=format&q=80",

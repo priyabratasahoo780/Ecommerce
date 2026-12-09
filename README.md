@@ -1,6 +1,6 @@
 <div align="center">
 
-# NovaMart — Full-Stack Next.js E-Commerce Web App
+# Velora — Full-Stack Next.js E-Commerce Web App
 
 **A responsive, full-stack e-commerce storefront and admin control center built inside one Next.js 16 App Router codebase.**
 
@@ -114,7 +114,7 @@ scripts/
 | `AUTH_SECRET` | Yes | Random 32+ character secret (`openssl rand -base64 32`) |
 | `AUTH_GOOGLE_ID` | For Google OAuth | Google Cloud OAuth 2.0 Client ID (refer to `.env.example`) |
 | `AUTH_GOOGLE_SECRET` | For Google OAuth | Google Cloud OAuth 2.0 Client Secret (refer to `.env.example`) |
-| `NEXT_PUBLIC_STORE_NAME` | No | Public storefront brand name (defaults to `NovaMart`) |
+| `NEXT_PUBLIC_STORE_NAME` | No | Public storefront brand name (defaults to `Velora`) |
 | `EXTRA_PRODUCTS_API_URL` | No | Optional extra product API URL used only by `scripts/seed.ts` |
 | `EXTERNAL_PRODUCTS_API_KEY` | No | Optional API key header for `EXTRA_PRODUCTS_API_URL` |
 
@@ -212,6 +212,6 @@ All allowed state changes live in `src/lib/order-status.ts` and are enforced on 
 | Step | Action |
 | :-: | :--- |
 | 1 | Push repository to GitHub and import into **Vercel** (`Framework Preset: Next.js`). |
-| 2 | Add `MONGODB_URI`, `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `NEXT_PUBLIC_STORE_NAME=NovaMart` in **Vercel → Settings → Environment Variables**. |
+| 2 | Add `MONGODB_URI`, `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `NEXT_PUBLIC_STORE_NAME=Velora` in **Vercel → Settings → Environment Variables**. |
 | 3 | Whitelist access in **MongoDB Atlas Network Access** and run `npm run seed` once against the Atlas URI. |
 | 4 | Deploy — SSR, ISR (`60s`), Server Actions, and `/api/*` routes run natively on Vercel. |
